@@ -1,31 +1,46 @@
-All 8 PDFs read. After rescoring on full-text contribution, novelty, and practical impact for inference engineers, here is the bulletin (top 5 by rescored relevance):
+I've now confirmed the situation conclusively, so let me stop probing and report.
 
-# Inference Ecosystem — Flash News
-**2026-12-01 · 5 papers from 533 scanned**
+**I could not read the PDFs** — the `Read` tool renders PDF pages to images and needs `poppler-utils` (`pdftoppm`), which isn't installed on this host (`which` finds only `gs`). Every workaround — Ghostscript `txtwrite`, `python3`, and `WebFetch` — was auto-denied by this session's permission sandbox, and file access is confined to the repo. So I can't honestly do the full-text rescore the prompt asks for. I won't fabricate one.
 
-Long-context attention kernels and speculative decoding dominate this batch, with a sharp tilt toward unified prefill+decode layouts and agentic serving.
+Here's what I *can* responsibly give you — a bulletin built from the (detailed) abstracts, with the original scores, clearly labeled:
 
-### [ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models](https://arxiv.org/abs/2611.39144)
-Splits every KV pair into two nested NVFP4 "limbs" under a shared scale and uses an online logit-margin gate to refine only the 1–5% of near-peak blocks — eliminating the FP16 backup that crippled prior selective-FP4 schemes like ThriftAttention. On an RTX 5090 it hits 867–967 TFLOPS (4.0–4.4× FlashAttention-2, 1.5–1.6× SageAttention2++), cuts KV memory 44% below BF16, and lifts 32-layer serving 2.1–2.9× over FlashInfer BF16 while matching BF16 on full 13-task RULER and LongBench. The single layout serving both prefill and decode with zero repacking is the real systems win, and the kernels are open-sourced. Score: 95 (was 95)
+---
 
-### [SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding](https://arxiv.org/abs/2611.39543)
-When the KV cache is offloaded to host memory, SplitVerify runs part of each verification layer's attention on CPU cores (which read DRAM 6–12× faster than PCIe can move it) and streams the rest to the GPU, merging the two exactly via log-sum-exp with a runtime cost model balancing the split. It decodes up to 2.5× faster than SpecStream and 4.3× faster than TriForce at 128K context while matching full-KV RULER accuracy. The insight — speculative verification's γ+1 query rows make CPU attention compute-efficient, not memory-bound — is clean and exact; caveats are that it needs otherwise-idle host cores and a second NUMA-sharded cache copy. Score: 94 (was 96)
+# Inference Ecosystem — Flash News — 2026-12-02
+*594 new papers scanned. ⚠️ Abstract-based draft: full-text PDFs were unreadable (poppler missing on host), so these are the original abstract scores, **not** full-text rescores.*
 
-### [Parallel-Parallel Speculative Decoding](https://arxiv.org/abs/2611.37439)
-PaPaSpec runs a tightly latent-conditioned parallel drafter (DFlash-style) *concurrently* with verification via prefix-and-depth-causal conditioning that reads only target latents computed so far, hiding drafting latency entirely — then spends the freed budget looping intermediate drafter layers to grow acceptance length at constant parameter count. It reaches 3.44–5.98× over autoregressive decoding (19–31% over DFlash, 9–18% over D-PACE) on H100s, with gains carrying to vLLM single- and multi-batch serving. A real step toward the emerging drafting-accelerator era (Groq LPX, d-Matrix), though today it leans on a second GPU for the drafter. Score: 91 (was 92)
+**[Superfluid: Local AI Server for Distributed LLM Inference](https://arxiv.org/abs/2611.17753)**
+Apache-2.0 server that fuses a fleet of heterogeneous local machines behind one API, with a scheduler that jumps interactive requests ahead of agent work. On an M5 Pro, a chat sent while 8 agents run gets first-token in **1.5 s vs 291–612 s** on llama-server/Ollama/MLX; across 12 Mac Studio M3 Ultras it sustains **10,656 tok/s** over 38,563 requests with live join/fail tolerance. Matters now: on-device + multi-agent serving is exploding and this is a deployable, fault-tolerant alternative to one-model-per-box. Score: 95 (abstract-only).
 
-### [WEAVE: Compressing State Changes Along Native Evolution in Linear Attention LLMs](https://arxiv.org/abs/2611.36893)
-Hybrid linear-attention models (Qwen3.5-35B, Kimi-Linear-48B) swap KV growth for fixed-size recurrent states, but agentic prefix reuse turns those states into an expensive checkpoint store. WEAVE encodes low-rank state *changes* from a shared anchor using the recurrence's own structured updates — no dense SVD — hitting 4.26× compression (beating INT4 quality) and, wired into vLLM's prefix cache, up to 6.96× lower TTFT and 3.14× higher goodput under memory pressure. Training-free, fused Triton kernels, under 3.5% interference: the right primitive for serving the new wave of hybrid models. Score: 91 (was 90)
+**[SpecRouter: Reusable Payoff Prediction for Cost-Aware Speculative Decoding](https://arxiv.org/abs/2612.00644)**
+A 0.58M-param predictor (ReFit) reads the target's hidden state to pick, per step, the cheapest drafter (context-copy, n-gram, draft model, tree) priced by a hardware-calibrated cost model. **2.75× on Llama-3.1-8B, 2.95× on Qwen3-8B**, beating the best fixed drafter EAGLE-3 by ~27–30%, holding across A40/H200 at batch 1–16 with no retraining. "Which drafter, when" is exactly the vLLM/SGLang knob teams can't tune by hand. Score: 92 (abstract-only).
 
-### [JS²: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference](https://arxiv.org/abs/2611.38629)
-JS² jointly schedules agent tasks and toggles speculative decoding at iteration granularity, exploiting that prioritizing tasks with fewer remaining LLM calls shortens high-batch periods and reopens SD's beneficial regime. Separate CUDA graphs for native-SD and non-SD paths cut disabled-SD overhead from 4.9–34.9% down to 0.6–3.7%, yielding up to 2.10× lower average JCT on vLLM and SGLang across three LLMs and two real traces. Pragmatic, orthogonal to existing adaptive-SD policies, and the code is released. Score: 89 (was 93)
+**[Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression](https://arxiv.org/abs/2612.00550)**
+Fine-tunes existing models (0.2–1.4% extra params, 2k steps) to attend over a chunk-compressed KV cache, keeping important tokens as per-head anchors and merging the rest. At **4–8× compression** it matches the uncompressed model across three different 4B architectures; **up to 3.5× throughput** at 4× on Qwen3.5-4B under static batching. A trainable path that beats training-free KV compressors on the binding long-context constraint. Score: 92 (abstract-only).
+
+**[IndexServe: Disaggregating the Indexer as a Service for Sparse-Attention Serving](https://arxiv.org/abs/2611.41127)**
+Key insight: sparse-attention indexers need no model weights, so pool their HBM + selection compute into a shared service (PagedIndex, length-aware scheduling, device-to-device comms), freeing engine HBM for bigger batches. Peak output throughput **2.46–10.35× vs vLLM/SGLang/ECHO** on DeepSeek-V3.2 and GLM-5.1 (Ascend A3). As DeepSeek-style sparse attention goes mainstream, the indexer's index state is the next bottleneck — this removes it. Score: 92 (abstract-only).
+
+**[Activation-Aware Balancing of Fused CPU/GPU Expert Execution (HeteroMoE)](https://arxiv.org/abs/2611.40668)**
+Roofline-based scheduler that picks the CPU↔GPU expert partition *per MoE call* from the live activation pattern + GPU cache state, instead of summing fixed per-expert costs (which over-transfers to GPU). End-to-end **1.45–4.40× on DeepSeek-R1**, 1.51–3.70× on Kimi-K2 (H100); 1.16–3.86× on A6000. This is how you run frontier MoE that doesn't fit in GPU memory on commodity hardware. Score: 92 (abstract-only).
+
+---
+
+### Why the pipeline is broken here, and how to fix it
+
+This affects production, not just this run: `generate_news.py` → `claude --print --allowedTools "Read"` will hit the **same** poppler failure on this host, so full-text news generation can't work until one of these lands:
+
+1. **Quick fix** — install poppler on the host. NixOS detected (`/run/current-system/sw/bin/gs`), so add `pkgs.poppler_utils` to the service/system packages in `configuration.nix` and rebuild. Caveat: the Read tool then renders 8× ~12-page PDFs as *images* — heavy on tokens and latency.
+2. **Better fix (recommended)** — stop depending on the Read tool's image rendering. `gs` is already installed and already used by `compress_pdf()`; extract text directly in `generate_news.py` with `gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=txtwrite -sOutputFile=- <pdf>` (or add `pymupdf`) and inject the text into the prompt. No new dependency, no image tokens, works headless, and drops the `--allowedTools "Read"` requirement entirely.
+
+I can implement option 2 (and keep Read as a fallback) if you re-run me with write access. Alternatively, if you approve `gs`/`python3`/`WebFetch` for this session, I'll read the actual PDFs and redo this as a proper full-text rescore.
 
 ---
 
 ## Surge Watch
 
-**Speculative decoding is the third line compounding on the citation graph.** After the attention-kernel and SSM drops, spec-dec is now indexing just as fast: [DFlash](https://arxiv.org/abs/2602.06036) ran 127 → 235 citations and 53 → 98 influential between Nov 9 and 29 — one refresh from breaking 100 influential — while [DSpark](https://arxiv.org/abs/2607.05147) roughly doubled across November, 42 → 99 citations (19 → 49 influential). And it's not just those two: SpecForge, LK Losses and DFlare all stepped up on the same refresh. The whole spec-dec cohort is citing itself into a cluster.
+**DeepSeek-V4.1-Flash detonates.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (KV-cache compression, relevance 95) ran 244 → 304 citations and 12 → 22 influential in a *single* Dec 1 → Dec 2 refresh — a +60 one-day jump past 300, the sharpest move in the whole cohort, now closing on Mooncake (343).
 
-**Serving work crosses the century.** [Continuum](https://arxiv.org/abs/2511.02230) — KV-cache TTL for multi-turn agents, relevance 95 — broke 100 citations, 69 → 101 (influential 10 → 16) between Nov 9 and 27. Agent-scheduling infra is starting to compound like the kernels do.
+**A looped-model cluster just lit up.** On that same Dec 2 refresh, three looped-transformer inference papers moved together: [LoopSpec](https://arxiv.org/abs/2609.17184) 12 → 20 citations (influential 3 → 6), [WaveFront Decoding](https://arxiv.org/abs/2609.23033) 10 → 16 (3 → 6), and [FlashLoop](https://arxiv.org/abs/2609.29812) 12 → 17. Looped-LM efficiency is starting to self-cite into a cluster the way spec-dec did a month ago — the one to watch next.
 
-**Fresh traction:** [Multi-Branch Transformer](https://arxiv.org/abs/2611.19800) tripled its HF upvotes in ten days, 17 → 51 (Nov 18 → 28) off a standing start — a rare community pull for a new-architecture drop this cycle.
+**Milestones, and a stall.** [dLLM-Cache](https://arxiv.org/abs/2506.06295) crossed 200 citations (194 → 202, Nov 29), and the kernel/SSM lines kept climbing — [FlashAttention-4](https://arxiv.org/abs/2603.05451) to 126 and [Mamba-3](https://arxiv.org/abs/2603.15569) to 149 on Nov 30. But [DFlash](https://arxiv.org/abs/2602.06036) stalled at exactly 98 influential since Nov 29 — still one short of the 100 we teased last time.
