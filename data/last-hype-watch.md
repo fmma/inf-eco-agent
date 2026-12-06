@@ -1,7 +1,7 @@
-**DFlash clears the bar we set.** [DFlash](https://arxiv.org/abs/2602.06036) sat at exactly 98 influential citations since Nov 29 — then the Dec 5 refresh blew it straight past 100 to **111** (citations 235 → 258). The milestone we teased last time didn't just land, it overshot.
+**HiSparse is the sleeper accelerator.** [HiSparse](https://arxiv.org/abs/2608.07009) (hierarchical KV-cache sparse-attention decoding, relevance 95) has climbed 4 → 9 → 15 → **19** citations since early Nov, influential cites riding 1 → 7 — one of the steepest sustained curves not yet on our radar.
 
-**DeepSeek-V4.1-Flash is about to take the crown.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) ran another 304 → 335 citations (Dec 2 → Dec 5), now just **8 behind** [Mooncake](https://arxiv.org/abs/2407.00079) (343) — poised to become the single most-cited paper in the whole cohort within a refresh or two.
+**StreamingVLM keeps compounding.** [StreamingVLM](https://arxiv.org/abs/2510.09608) booked **+12 citations in three days** (132 → 144, Dec 2 → Dec 5) — the infinite-video-stream line just won't slow.
 
-**A fresh spec-dec mover.** [DSpark](https://arxiv.org/abs/2607.05147) (confidence-scheduled speculative decoding, relevance 92) cleared 100 citations and 56 influential on Dec 5 (99 → 115, 49 → 56) — one of the sharpest climbers not yet on our radar. Meanwhile the looped cluster we flagged as "one to watch" cooled after its Dec 2 pop ([LoopSpec](https://arxiv.org/abs/2609.17184) only 20 → 23).
+**Two systems-side climbers behind the DSpark spec-dec story.** [Domino](https://arxiv.org/abs/2605.29707) (decoupled drafting, relevance 93) ran 64 → 70 citations and 15 → 17 influential (Dec 2 → Dec 5), while [FlashAccel](https://arxiv.org/abs/2607.10186) (flash-backed serving) **doubled** its influential cites 3 → 6 on the Dec 5 refresh (14 → 20 total).
 
-**Milestone:** [Mamba-3](https://arxiv.org/abs/2603.15569) crossed 150 (149 → 160, influential 28 → 34) and [FlashAttention-4](https://arxiv.org/abs/2603.05451) kept pace at 136 — the kernel/SSM lines keep compounding.
+**On the cusp:** Kimi's [Attention Residuals](https://arxiv.org/abs/2603.15031) is parked at exactly **99** citations (influential 28) — one short of the century, almost certain to tip over next refresh.
