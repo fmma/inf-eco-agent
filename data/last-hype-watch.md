@@ -1,7 +1,9 @@
-**HiSparse is the sleeper accelerator.** [HiSparse](https://arxiv.org/abs/2608.07009) (hierarchical KV-cache sparse-attention decoding, relevance 95) has climbed 4 → 9 → 15 → **19** citations since early Nov, influential cites riding 1 → 7 — one of the steepest sustained curves not yet on our radar.
+**DeepSeek-V4.1-Flash is the runaway story.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (KV-cache compression, relevance 95) exploded **244 → 304 → 335 citations across Dec 1 → 2 → 5** (+91 in four days), influential cites 12 → 24 — by far the steepest curve on the board right now.
 
-**StreamingVLM keeps compounding.** [StreamingVLM](https://arxiv.org/abs/2510.09608) booked **+12 citations in three days** (132 → 144, Dec 2 → Dec 5) — the infinite-video-stream line just won't slow.
+**Two spec-decoding papers crossed the century on the Dec 5 refresh.** [DFlash](https://arxiv.org/abs/2602.06036) cleared **100 influential citations** (98 → 110, 235 → 257 total), while [DSpark](https://arxiv.org/abs/2607.05147) tipped past **100 total** (99 → 115, influential 49 → 56).
 
-**Two systems-side climbers behind the DSpark spec-dec story.** [Domino](https://arxiv.org/abs/2605.29707) (decoupled drafting, relevance 93) ran 64 → 70 citations and 15 → 17 influential (Dec 2 → Dec 5), while [FlashAccel](https://arxiv.org/abs/2607.10186) (flash-backed serving) **doubled** its influential cites 3 → 6 on the Dec 5 refresh (14 → 20 total).
+**Looped self-speculative decoding is quietly compounding.** [LoopSpec](https://arxiv.org/abs/2609.17184) (12 → 23 cites, influential 3 → 7) and [WaveFront Decoding](https://arxiv.org/abs/2609.23033) (10 → 17, influential 3 → 7) both roughly doubled in the Dec 2–5 window — a thin-signal corner finally catching.
 
-**On the cusp:** Kimi's [Attention Residuals](https://arxiv.org/abs/2603.15031) is parked at exactly **99** citations (influential 28) — one short of the century, almost certain to tip over next refresh.
+**Mamba-3 keeps grinding:** [Mamba-3](https://arxiv.org/abs/2603.15569) ran 149 → 162 citations (influential 28 → 34) since Nov 30.
+
+**Called it:** Kimi's [Attention Residuals](https://arxiv.org/abs/2603.15031) tipped to exactly **100** citations (influential 28), right on the cusp we flagged last time.
