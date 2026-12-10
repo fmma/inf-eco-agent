@@ -1,7 +1,7 @@
-**NVIDIA's hybrid Nemotrons are the new citation engine** now that DeepSeek-V4.1-Flash has gone quiet (no refresh since Dec 5). [Nemotron 3.5 Super & Lightning](https://arxiv.org/abs/2610.38095) roughly tripled on the Dec 9 tick — **8 → 26 citations, influential 2 → 9** since Nov 30 — the steepest fresh climb on the board. Its predecessor [Nemotron 3 Super](https://arxiv.org/abs/2604.12374) added **61 → 69** (influential 9 → 10) in the same window.
+**Speculative decoding is the citation battleground right now.** [DFlash](https://arxiv.org/abs/2602.06036) blew past 250 — **235 → 258 citations, influential 98 → 111** since Nov 30, one of the steepest influential-citation ratios on the board (~43%). [DSpark](https://arxiv.org/abs/2607.05147) cleared the century in the same window: **99 → 115 citations, influential 49 → 56.** Both are diffusion/semi-AR drafters — the subfield is compounding fastest of anything tracked.
 
-**Mooncake crossed 350.** The foundational [Mooncake](https://arxiv.org/abs/2407.00079) KVCache-disaggregation paper (relevance 97) ran **343 → 357 citations** since Nov 30 — still compounding 2+ years out.
+**Mamba-3 crossed 150.** [Mamba-3](https://arxiv.org/abs/2603.15569) ran **149 → 162 citations (influential 28 → 34)** since Nov 30 and is still refreshing through Dec 10 — the SSM line keeps accruing toward canonical.
 
-**FlashAttention-4 is quietly piling up cites:** [FA-4](https://arxiv.org/abs/2603.05451) went **126 → 138 citations (influential 24 → 27)** Nov 30 → Dec 9 — well past the century and becoming canonical without ever trending on HF (stuck at 2 upvotes).
+**An old router catches a second wind:** [A Unified Approach to Routing and Cascading](https://arxiv.org/abs/2410.10347), a 2024 paper, jumped **129 → 146 citations in ten days** — and +3 on the Dec 10 tick alone, so it's still climbing. Worth a look next cycle.
 
-**One to watch:** [Visual Jev](https://arxiv.org/abs/2609.25845) leapt **18 → 32 citations** on the Dec 9 refresh — real traction or a Semantic Scholar backfill blip; worth a second look next cycle.
+**Meanwhile HF is flat:** upvote counts are stagnant-to-down across nearly every paper this cycle — all the real movement is in citations, not community votes.
