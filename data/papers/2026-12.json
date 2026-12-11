@@ -19082,6 +19082,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -19307,12 +19314,19 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 0,
+      "hf_upvotes": 1,
       "github_stars": 0
     }
   },
@@ -23608,7 +23622,22 @@
     "published": "2026-12-06T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.09588",
     "abstract": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation. We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that attention consumes, eliminating prediction-induced corrections and creating separate windows for selection and fetching. Learned index compression and a shared, page-aligned KV representation reduce the work within these windows: the index stays in HBM, and each missing KV block requires one 4 KiB SSD read. To bound misses per window, a cache planner shares one exact-LRU HBM pool per GPU across layers and requests and warms it from prefill selections. A GPU-driven transport then batches asynchronous accesses for the remaining misses to local and remote SSDs without per-I/O CPU work at either endpoint. We apply MFlashKV to the 3T-parameter-class production model MiniMax-M4. MFlashKV preserves model accuracy and achieves HBM-level throughput while storing KV on SSDs. Compared with Janus, the state-of-the-art speculative prefetching system, MFlashKV delivers $1.5\\text{--}1.8\\times$ the output throughput and reduces latency per output token by 48-52%.",
-    "scored_date": "2026-12-08"
+    "scored_date": "2026-12-08",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 5,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 5,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.09590",
@@ -24745,7 +24774,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.10261",
     "abstract": "Video large language models (Video-LLMs) turn every sampled frame into hundreds of visual tokens, which the language model must prefill before it answers, with an attention cost that grows quadratically with their number. Training-free token compression reduces them to a fixed budget without touching any model weight. Existing methods differ mainly in how they choose the tokens that represent the rest, yet every delivered token still counts as one token in attention, so the language model cannot tell how much of the video each one stands for. We start from a simple identity: $m$ tokens that share a key and value are attended exactly as one of them with its attention score raised by $\\log m$, for any query, including question tokens the compressor never sees. On this identity we build MassVID, a training-free compressor in which every visual token is counted. MassVID measures distances in the first-layer key/value space of the language model and splits the budget across frames with Curve-based Budget Allocation (CBA). It quantizes each frame into groups, each delivered as one token at its centroid, and Mass-Preserving Delivery (MPD) adds the log of each group's size to its attention scores. Experiments with Qwen2.5-VL-7B and Qwen3-VL-8B on four video benchmarks show that MassVID achieves the best average score at every retention ratio from 10% to 25%. With only 10% of the visual tokens, MassVID preserves 97.6% and 97.5% of the vanilla model's performance on Qwen2.5-VL-7B and Qwen3-VL-8B, respectively.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 1,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.10269",
@@ -27223,7 +27267,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.10955",
     "abstract": "In multi-agent workflows, transferring internal states during cross-model communication can spare the receiving model from repeating prefill over context already processed by the sender. For hybrid models, however, existing transfer methods require recurrent states that may be unavailable at intermediate prefix boundaries. We present CrossReplay, to our knowledge the first framework for cross-model prefix caching in hybrid models that reconstructs the recurrent cache on demand at matched prefix boundaries without stored checkpoints. CrossReplay exploits heterogeneity in model computational cost and task accuracy by jointly designing what to transfer and where to reconstruct. Source Replay replays sparse hidden anchors on the source model, then transfers and maps the resulting recurrent cache state. Target Replay transfers the selected anchors, maps them into the target model's hidden space, and replays them on the target. Across seven long-context tasks on Qwen3.5 4B<->9B, the two paths achieve median utility of 98.8-99.8% for 4B->9B and 94.5% for 9B->4B relative to full target prefill. With source caches available, reconstruction of synthetic 64K-token prefixes achieves 91-98x and 68-73x speedups in cache-ready latency over target prefill in the two directions, respectively.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 2,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 2,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.10961",
@@ -28640,7 +28699,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.11484",
     "abstract": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window. To continue scaling model intelligence, we maximize compute efficiency through deep model-system co-design while expanding our usable compute capacity across a broader range of accelerators. Through hardware-aware model design, we push training and inference workloads to the hardware power wall, achieving high compute utilization. To mitigate HBM capacity constraints across diverse hardware, we introduce MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV, enabling runtime KV caches to be offloaded directly to SSDs without compromising latency. Building on these foundations, we adopt a scale-out-then-scale-in strategy to scale the compute devoted to reinforcement learning (RL): we scale out across multiple clusters, collaborating with domain experts to train specialized models in parallel, and then scale in by consolidating their capabilities into a single unified model via multi-teacher on-policy distillation (MOPD). Evaluations show that M4 advances the intelligence frontier of open-weight models, demonstrating competitive performance on long-horizon coding and agentic tasks. At the same time, it delivers high inference efficiency -- on the Ascend 950DT accelerator, M4 achieves higher throughput and lower latency than many smaller open-weight models running on GB300.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 16,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 16,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.11487",
@@ -28783,7 +28857,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.11533",
     "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 53,
+        "github_stars": 75
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 53,
+      "github_stars": 75
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.11536",
@@ -28864,7 +28953,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.11567",
     "abstract": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement (VRSI). In Armil, a self-hosted optimizer improves its own execution stack and continues on each promoted version only after independent operator verification by Aritheia and promotion by Armil's automated controller. In serving, DeepSeek V4.1 Flash ran on and autonomously improved its own eight-GPU stack across 11 promoted versions while preserving a 1M-token context. Throughput rose 10.17x under adaptive trial lengths (75.40 to 766.51 correct answers per minute at concurrency 128), and replay time across 128 of the optimizer's own tasks fell by 88.5% (493.3 to 56.7 s, 8.70x). In training, Claude Fable 5.1 accelerated two of four TPU workloads by 1.61x to 1.64x while passing gradient and validation-loss checks. On VRSI-Bench, four controlled faulty candidates passed replay or output tolerances but failed Aritheia, while both accepted the valid fusion. Across three generations, replay screening promoted a faulty backward kernel and its compiled form, then rejected the correct repair at 0.96x speed, raising final validation loss by 9.1-9.5%, whereas Aritheia rejected the fault in generation 1 and matched baseline loss. Together, these results show that pairing closed-loop self-hosted optimization with independent verification and automated promotion enables an optimizer to safely compound its own execution speed across generations.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 37,
+        "github_stars": 74
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 37,
+      "github_stars": 74
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.11568",
@@ -29623,7 +29727,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2605.24168",
     "abstract": "Sparsity has long been a central theme in LLM efficiency, but its role in context processing remains unresolved. As LLM workloads shift toward longer contexts and agentic interactions, the compute and memory bottlenecks of attention become increasingly critical, raising the question of whether these constraints are fundamental. Our position is that these constraints are artificial and unnecessary, and that the future of LLM inference lies in extreme but principled sparsity along the context dimension. This position is supported by several strands of empirical and theoretical evidence. First, we find the insistence on dense attention unreasonable, since in a long context a query effectively projects O(N) attention information into a hidden space of dimension d << N, making the process inherently lossy. Second, we perform an extensive study of sparsity in LLMs spanning 20 models across five model families, varying context lengths, and different sparsity levels. We empirically demonstrate a strong trend: current LLMs, despite not being trained for context sparsity, are remarkably robust to inference-time decode sparsity across tasks of varying complexity, including retrieval, multi-hop QA, mathematical reasoning, and agentic coding. Importantly, we also show that current hardware is already sufficient to realize substantial gains from this sparsity. For example, our sparse decode kernels accelerate large-context processing by up to 10x over FlashInfer at 50x sparsity levels on hardware such as the H100. Overall, these results position extreme context sparsity not as a heuristic, but as a principled foundation for LLM inference, training, and architecture design: one that is both feasible and beneficial, and a compelling direction for future systems.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 1,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2606.30625",
@@ -29713,7 +29832,22 @@
     "published": "2026-12-08T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2611.27891",
     "abstract": "Speculative decoding accelerates language-model inference by preparing candidate continuations before the target model generates them. Its efficiency depends on how well limited drafting computation anticipates the path the target will actually follow. Anticipating this path involves two sources of uncertainty: the target model's predictions and the randomness of sampling. Yet the former requires a target-model forward pass, while the latter can be fixed before drafting. Building on this observation, we introduce DICE (Draw-Informed Candidate Selection), which pre-samples and synchronizes verification randomness across drafting and verification. By combining these known draws with predictions from an existing drafter, DICE allocates computation toward continuations more likely to be used in the current sampling run. This principle guides node selection throughout draft-tree construction and extends to asynchronous prefetching, where DICE predicts which next-round drafts to prepare. Without additional drafter training or changes to the target sampling distribution, DICE achieves state-of-the-art decoding throughput across diverse settings, with speedups of up to 24.3% over strong baselines.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 0,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2611.35206",
@@ -30147,7 +30281,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.11997",
     "abstract": "Compressed reasoning models are usually validated by one accuracy value at one generation budget, which hides how long chain-of-thought breaks. We study 84 compressed variant-task combinations of six reasoning models from three families, on math, science, general reasoning and code. Severe compression (3-bit weights or 50% sparsity) raises non-termination in 48 of 49 combinations (Holm-corrected), in two forms. Pruning and uncalibrated 3-bit quantization mostly produce token-periodic loops, of which doubling the budget resolves 1%; GPTQ at 3 bits mostly produces long traces without a loop, many of which end within a doubled budget. Forcing an answer recovers a median of 20% of the loss, so the failure is not mainly one of stopping. Real llama.cpp kernels reproduce it, including total non-termination in a 1-bit format. Practical guidance follows: calibrated 4-bit quantization of a larger model is close to a smaller dense model at equal weight memory while 3-bit is not, calibration length matters for 3-bit GPTQ, and a causal loop detector approaches the accuracy of forcing an answer with 29-64% fewer tokens for loop-dominated compressors. Compression does not make repetition more self-reinforcing; compressed models start loops from states that the dense model leaves.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 1,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.12009",
@@ -30218,7 +30367,22 @@
     "published": "2026-12-07T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.12029",
     "abstract": "We present TileKV, a new KV cache for prefix caching in LLM serving on CPUs with matrix engines. Unlike existing KV caches for GPUs, TileKV targets the time of reading cached KV, not only its size, because CPUs read cached KV at a far lower rate than GPUs. On such CPUs, 1) a hit request is expensive because existing attention kernels read its cached prefix many times, and 2) a quantized KV format is not always faster because of type conversion at every read. Specifically, TileKV first ensures that the attention computations of a hit request share each read of its cached prefix, so that the request reads the prefix only a few times. Second, to reduce the number of bytes to read, TileKV stores cached KV as INT8, a type that the matrix engine can multiply directly without type conversion. Lastly, TileKV forms each step based on the predicted time of reading cached KV, to keep decode requests within their TPOT SLO. We implement TileKV in vLLM on CPUs with Intel AMX. Experiments show that TileKV improves goodput over vLLM by up to 48.3x.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 1,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.12036",
@@ -33651,7 +33815,22 @@
     "published": "2026-12-08T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.12957",
     "abstract": "Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26$\\times$ on the RTX PRO 6000 and NVIDIA's NVFP4 by 1.23$\\times$ on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 5,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 5,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.12960",
@@ -34423,7 +34602,22 @@
     "published": "2026-12-08T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.13265",
     "abstract": "Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing. Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.",
-    "scored_date": "2026-12-09"
+    "scored_date": "2026-12-09",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 2,
+        "github_stars": 2
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 2,
+      "github_stars": 2
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.13272",
@@ -35937,7 +36131,22 @@
     "published": "2026-12-08T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.13983",
     "abstract": "Serial residual vector quantization (RVQ) decoding takes 65% of static-KV CUDA graph latency in Qwen3-Omni-30B-A3B, 82% in Sesame CSM-1B, and up to 89% under fused vLLM-Omni Talker decoding. Naive truncation breaks closed-loop generation; single-space resynthesis and isotropic L2 bridges degrade at shallow depths. Jacobian analysis identifies two causes: consumers respond on low-rank slices (1.9-36.4x effective-rank compression) with 33%-93% disjoint subspaces, while 90%-98% of dropped variance is unpredictable ($R^2 < 0.10$), shrinking L2 norms to 0.33x. We introduce DCMD-Bridge, pairing two stateless single-frame heads with optional frozen linear anchors trained via end-to-end nonlinear distillation through each frozen consumer. With pretrained weights frozen, each truncated frame compiles into a single full-frame static CUDA graph. On Qwen3-Omni, K=4 accelerates standalone graphs 1.9x and fused vLLM-Omni Talker decoding 2.1x-2.8x with near-native automated quality on bilingual (4.20 vs. 4.27 UTMOS; 3.8% vs. 3.3% word/character error rate, ERR) and zero-shot multimodal speech (4.18 vs. 4.25 UTMOS; 0.8% ERR). On 32-codebook CSM-1B across 31 unseen speakers, K=8/4 reach 2.5x/3.3x speedups, outperforming tuned L2 MLPs by up to +1.93 UTMOS; omitting only the backbone anchor (Asym-Skip) cuts bridge weights, eliminates runaways (100% EOS), reaches 3.74/3.52 UTMOS (3.76 native; 2.25%/1.72% WER), and transfers zero-shot to expressive bilingual prosody and 3-turn conversations.",
-    "scored_date": "2026-12-10"
+    "scored_date": "2026-12-10",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 0,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.13986",
@@ -37554,7 +37763,22 @@
     "published": "2026-12-09T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.14415",
     "abstract": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking and +19.33 over LLMLingua-2 at identical token counts; the gains hold on a 14B decoder. Removing one link at equal bytes costs 10.6-15.6 F1 across MuSiQue, HotpotQA, and 2WikiMultiHopQA. Reusing the index across queries makes end-to-end serving 1.16-1.84x faster than full context.",
-    "scored_date": "2026-12-10"
+    "scored_date": "2026-12-10",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 2,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 2,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.14417",
@@ -38134,7 +38358,22 @@
     "published": "2026-12-09T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.14598",
     "abstract": "Recent works accelerate vision-language generation via speculative decoding with lightweight feature-level drafters. However, we find that directly applying existing drafters to long-horizon multimodal agents suffers from steady speedup erosion as interaction turns accumulate. We further analyze the causes of this degradation through controlled experiments, tracing it to unpruned drafter caches with rotary position gaps and past-image shifts in target hidden features. Based on these findings, we introduce VistaSpec, a lossless, retraining-free framework that manages agent history along two dimensions: drafter context and feature alignment. For drafter context, we propose Turn-Aware Context Compaction, which physically prunes distant turns from the draft cache into contiguous gap-free positions to bound latency and restore local attention. For feature alignment, we propose Visually Gated Feature Rectification, which gates a low-rank multi-depth residual on hidden-history target attention mass to realign shifted target features without environment labels. Experiments across three target architectures, seven drafters, and four long-horizon benchmarks show that VistaSpec eliminates trajectory erosion with exact greedy outputs, achieving up to 5.79x decode speedup over autoregressive decoding and 2.29x --2.86x over native drafters. Code is available at https://github.com/Senmo996/VistaSpec-official-code.",
-    "scored_date": "2026-12-10"
+    "scored_date": "2026-12-10",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 0,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.14604",
@@ -40725,7 +40964,22 @@
     "published": "2026-12-09T00:00:00+00:00",
     "pdf_url": "https://arxiv.org/pdf/2612.15467",
     "abstract": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
-    "scored_date": "2026-12-11"
+    "scored_date": "2026-12-11",
+    "hype_signal_history": [
+      {
+        "date": "2026-12-11",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 5,
+        "github_stars": 0
+      }
+    ],
+    "hype_signals": {
+      "citations": 0,
+      "influential_citations": 0,
+      "hf_upvotes": 5,
+      "github_stars": 0
+    }
   },
   {
     "id": "http://arxiv.org/abs/2612.15470",
