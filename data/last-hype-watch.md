@@ -1,7 +1,9 @@
-**Citation momentum rotated to attention architectures this week.** [FlashAttention-4](https://arxiv.org/abs/2603.05451) has quietly become a heavyweight — **77 → 149 citations (influential 11 → 29) since mid-November**, one of the fastest steady climbers on the board.
+**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is the board's most-cited paper now — not flat after all.** It ran **364 → 374 citations (Dec 11–13)**, edging past [Mooncake](https://arxiv.org/abs/2407.00079) (363) for the top slot. KV-cache compression still owns the citation ceiling.
 
-**Linear/SSM attention is the fresh acceleration thread** (last cycle it was looped transformers): [Mamba-3](https://arxiv.org/abs/2603.15569) ran **105 → 168 citations (influential 18 → 35) since October**, now among the highest-cited papers tracked, and [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) jumped **48 → 80 (influential 9 → 15) since Nov 12.**
+**Routing & cascading is the fresh thread this cycle.** [A Unified Approach to Routing and Cascading](https://arxiv.org/abs/2410.10347) climbed **129 → 149 (Nov 30 → Dec 12)**, one of the steadiest movers tracked, with the [Dynamic Routing & Cascading survey](https://arxiv.org/abs/2603.04445) trailing **38 → 44**.
 
-**Serving-systems papers are climbing too:** [ServeGen](https://arxiv.org/abs/2505.09999) **53 → 90 (influential 11 → 21)**, [Continuum](https://arxiv.org/abs/2511.02230) pushed past 100 to **112**, and [HERMES](https://arxiv.org/abs/2601.14724) spiking **54 → 78** on streaming-video KV cache.
+**MoE compression is accelerating:** [REAP the Experts](https://arxiv.org/abs/2510.13999) hit **77 → 84 (influential 36 → 41 — nearly half)**, and [Nemotron 3.5 Super](https://arxiv.org/abs/2610.38095) rocketed **8 → 26 (influential 2 → 9) in ~10 days.**
 
-By contrast last cycle's KV-cache leaders have stalled — [Mooncake](https://arxiv.org/abs/2407.00079) inched 360 → 363, [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) flat since Dec 11. **HF upvotes stay dead; citations are the whole story again.**
+**Looped transformers are back** (two cycles after their first run): [Memory-Efficient Looped Transformer](https://arxiv.org/abs/2605.07721) jumped **29 → 38 on Dec 12**, [LoopSpec](https://arxiv.org/abs/2609.17184) **20 → 28**, [WaveFront Decoding](https://arxiv.org/abs/2609.23033) **16 → 20** — the self-speculative-loop subgenre is compounding.
+
+By contrast, **last cycle's leaders have all plateaued** in the last 48h — FlashAttention-4 (149), Mamba-3 (168), Gated DeltaNet-2 (80), HERMES (78) dead flat. **HF upvotes remain a non-signal; citations are still the whole story.**
