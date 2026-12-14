@@ -1,16 +1,12 @@
 # Inference Ecosystem — Flash News
-**2026-12-13** — No new papers today.
+**2026-12-14** — No new papers today.
 
 ---
 
 ## Surge Watch
 
-**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is the board's most-cited paper now — not flat after all.** It ran **364 → 374 citations (Dec 11–13)**, edging past [Mooncake](https://arxiv.org/abs/2407.00079) (363) for the top slot. KV-cache compression still owns the citation ceiling.
+**Serving-systems papers are the fresh thread this cycle — the Dec 12 citation batch finally hit the infrastructure work, not just the architectures.** [ServeGen](https://arxiv.org/abs/2505.09999) jumped **79 → 90 citations (influential 17 → 21)** and [Continuum](https://arxiv.org/abs/2511.02230)'s agentic KV-cache-TTL scheduling ran **101 → 112**, both on Dec 12. After weeks of attention/MoE/looped-transformer papers owning the citation ceiling, the actual serving and workload papers are now compounding — a more on-topic signal than anything last cycle flagged.
 
-**Routing & cascading is the fresh thread this cycle.** [A Unified Approach to Routing and Cascading](https://arxiv.org/abs/2410.10347) climbed **129 → 149 (Nov 30 → Dec 12)**, one of the steadiest movers tracked, with the [Dynamic Routing & Cascading survey](https://arxiv.org/abs/2603.04445) trailing **38 → 44**.
+**Kimi's [Attention Residuals](https://arxiv.org/abs/2603.15031) crossed into the top tier**, **100 → 107 (influential 28 → 31, Dec 11–14)** — steady rather than spiky, and one of the only architecture papers still inching up while the rest stalled.
 
-**MoE compression is accelerating:** [REAP the Experts](https://arxiv.org/abs/2510.13999) hit **77 → 84 (influential 36 → 41 — nearly half)**, and [Nemotron 3.5 Super](https://arxiv.org/abs/2610.38095) rocketed **8 → 26 (influential 2 → 9) in ~10 days.**
-
-**Looped transformers are back** (two cycles after their first run): [Memory-Efficient Looped Transformer](https://arxiv.org/abs/2605.07721) jumped **29 → 38 on Dec 12**, [LoopSpec](https://arxiv.org/abs/2609.17184) **20 → 28**, [WaveFront Decoding](https://arxiv.org/abs/2609.23033) **16 → 20** — the self-speculative-loop subgenre is compounding.
-
-By contrast, **last cycle's leaders have all plateaued** in the last 48h — FlashAttention-4 (149), Mamba-3 (168), Gated DeltaNet-2 (80), HERMES (78) dead flat. **HF upvotes remain a non-signal; citations are still the whole story.**
+**The last 48h are otherwise flat.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) holds the top slot at 374 while [Mooncake](https://arxiv.org/abs/2407.00079) stalled at 363, and last cycle's Dec-12 surge papers (Mamba-3 168, FlashAttention-4 149, Gated DeltaNet-2 80, HERMES 78) are dead flat. Citations remain the whole story; HF upvotes haven't moved anywhere.
