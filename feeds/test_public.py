@@ -109,6 +109,8 @@ async def tools_over_http(url):
             err, text = await call(s, name, args)
             assert err or text == "No item matches.", (name, args, text[:200])
             assert "Traceback" not in text and "duckdb" not in text.lower() and "/home/" not in text, text[:300]
+            # the caller reads why the call failed, and not only that it failed
+            assert text == "No item matches." or len(text) > len(f"Error executing tool {name}: "), (name, args, text)
         err, text = await call(s, "search", {"text": "cache", "limit": 100000})
         hits = [x for x in text.splitlines() if not x.startswith(("    ", "#", "["))]
         assert not err and 20 <= len(hits) <= 50 and len(text) <= ps.MAX_CHARS, (len(hits), len(text))
