@@ -550,6 +550,45 @@ class RateLimit:
         await self.app(scope, receive, send)
 
 
+PAGE = """inf-eco-feeds
+
+This address is an MCP server and not a web page. It gives read access to the public activity of open source
+projects in LLM inference: commits, pull requests, issues, releases and blog posts, with a digest per project.
+
+Connect an MCP client to this address over HTTP, for example:
+
+    claude mcp add --transport http inf-eco-feeds https://{host}{path}
+
+Tools: about, projects, digest, digest_entry, timeline, search, items, item, body, count, ranking.
+Call `about` first.
+"""
+
+
+class Page:
+    """Answers a browser. An MCP client posts its calls. This server has nothing to send by itself, so it offers
+    no stream, and an open stream would only hold a connection."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] == "POST":
+            return await self.app(scope, receive, send)
+        headers = dict(scope["headers"])
+        wants_stream = b"text/event-stream" in headers.get(b"accept", b"") and b"text/html" not in headers.get(b"accept", b"")
+        if scope["method"] not in ("GET", "HEAD") or wants_stream or scope["path"].rstrip("/") != PATH.rstrip("/"):
+            status = 404 if scope["path"].rstrip("/") != PATH.rstrip("/") else 405
+            await send({"type": "http.response.start", "status": status,
+                        "headers": [(b"content-type", b"application/json"), (b"allow", b"POST")]})
+            await send({"type": "http.response.body", "body": b'{"error": "Post MCP calls to this address."}'})
+            return
+        host = headers.get(b"host", b"").decode("latin-1")
+        text = PAGE.format(host=host if host in HOSTS else HOSTS[0], path=PATH).encode()
+        await send({"type": "http.response.start", "status": 200,
+                    "headers": [(b"content-type", b"text/plain; charset=utf-8"), (b"content-length", str(len(text)).encode())]})
+        await send({"type": "http.response.body", "body": b"" if scope["method"] == "HEAD" else text})
+
+
 def app():
     hosts = HOSTS + [f"127.0.0.1:{PORT}", f"localhost:{PORT}"]
     origins = [f"https://{h}" for h in HOSTS]
@@ -557,7 +596,7 @@ def app():
         streamable_http_path=PATH, json_response=True, stateless_http=True, max_request_body_size=65536,
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=hosts,
                                                      allowed_origins=origins))
-    return RateLimit(inner)
+    return RateLimit(Page(inner))
 
 
 if __name__ == "__main__":

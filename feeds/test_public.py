@@ -149,6 +149,14 @@ def main():
         assert post(url, "evil.example") in (400, 403, 421), post(url, "evil.example")
         assert post(url, "snesl.dk") not in (403, 421)
         assert post(f"http://127.0.0.1:{port}/other", "snesl.dk") == 404
+        page = urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "text/html"}), timeout=5)
+        assert page.status == 200 and b"MCP server" in page.read()
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "text/event-stream"}), timeout=5)
+            raise AssertionError("a stream was opened")
+        except urllib.error.HTTPError as e:
+            assert e.code == 405, e.code
+        print("browser: a plain page says what the address is, and no stream is held open")
         print("host check: a call with another host name is refused, and only the one path answers")
     finally:
         proc.terminate()
