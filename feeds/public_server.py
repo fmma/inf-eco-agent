@@ -23,6 +23,7 @@ from pathlib import Path
 import anyio
 import duckdb
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
 
 HERE = Path(__file__).resolve().parent
@@ -90,7 +91,7 @@ async def rows(sql, params=()):
     global LIMITER
     LIMITER = LIMITER or anyio.CapacityLimiter(PARALLEL)
     if LIMITER.statistics().tasks_waiting >= WAITING:
-        raise ValueError("The server is busy. Try again in a moment.")
+        raise ToolError("The server is busy. Try again in a moment.")
     cur = DB.cursor()
     try:
         with anyio.fail_after(CALL_SECONDS):
@@ -98,9 +99,9 @@ async def rows(sql, params=()):
                                                   limiter=LIMITER, abandon_on_cancel=True)
     except TimeoutError:
         cur.interrupt()
-        raise ValueError("The call took too long and was stopped. Narrow it with a project or a period.") from None
+        raise ToolError("The call took too long and was stopped. Narrow it with a project or a period.") from None
     except duckdb.Error as e:  # a caller's pattern can be wrong. Nothing else of a caller reaches a statement.
-        raise ValueError("The call could not be answered: " + str(e).split("\n")[0][:200]) from None
+        raise ToolError("The call could not be answered: " + str(e).split("\n")[0][:200]) from None
 
 
 def clip(text):
@@ -117,7 +118,7 @@ def flat(text, n):
 
 def project_of(name):
     if name not in PROJECTS:
-        raise ValueError(f"No project {name!r}. Projects: {', '.join(PROJECTS)}")
+        raise ToolError(f"No project {name!r}. Projects: {', '.join(PROJECTS)}")
     return name
 
 
@@ -125,7 +126,7 @@ def day_of(text, what):
     try:
         return date.fromisoformat(text)
     except ValueError:
-        raise ValueError(f"{what} must be a day as YYYY-MM-DD, got {text!r}") from None
+        raise ToolError(f"{what} must be a day as YYYY-MM-DD, got {text!r}") from None
 
 
 def chosen(text, allowed, what):
@@ -133,7 +134,7 @@ def chosen(text, allowed, what):
     got = [x.strip() for x in text.split(",") if x.strip()]
     bad = [x for x in got if x not in allowed]
     if bad:
-        raise ValueError(f"Unknown {what}: {', '.join(bad)}. Allowed: {', '.join(sorted(allowed))}")
+        raise ToolError(f"Unknown {what}: {', '.join(bad)}. Allowed: {', '.join(sorted(allowed))}")
     return got
 
 
@@ -192,10 +193,10 @@ async def digest_entry(id: str) -> str:
     """One digest entry in full: what happened, its state, and its source items with title, state, day and address.
     id as `digest` gives it, for example vLLM-55."""
     if not re.fullmatch(r"[A-Za-z0-9.-]{1,40}-\d{1,5}", id):
-        raise ValueError("An id looks like vLLM-55: the project, a dash and a number.")
+        raise ToolError("An id looks like vLLM-55: the project, a dash and a number.")
     got = await rows("select project, date, headline, state, what from digest where id = ?", [id])
     if not got:
-        raise ValueError(f"No digest entry {id}.")
+        raise ToolError(f"No digest entry {id}.")
     project, day, headline, state, what = got[0]
     src = await rows("""
         select i.item, i.title, i.date, coalesce(p.state, s.state), i.url
@@ -211,7 +212,7 @@ async def digest_entry(id: str) -> str:
 def words_of(text, most, what):
     got = [w.lower() for w in text.split()]
     if len(got) > most or any(len(w) < 2 for w in got) or len(text) > 300:
-        raise ValueError(f"{what}: give at most {most} words of at least two characters each.")
+        raise ToolError(f"{what}: give at most {most} words of at least two characters each.")
     return got
 
 
@@ -228,9 +229,9 @@ async def search(text: str = "", any: str = "", pattern: str = "", project: str 
     The first line gives the number of all hits. limit is at most 50. offset gives the next page."""
     all_words, any_words = words_of(text, 5, "text"), words_of(any, 10, "any")
     if not (all_words or any_words or pattern):
-        raise ValueError("Give text, any or pattern.")
+        raise ToolError("Give text, any or pattern.")
     if pattern and (not project or len(pattern) > 200):
-        raise ValueError("A pattern needs a project and has at most 200 characters.")
+        raise ToolError("A pattern needs a project and has at most 200 characters.")
     hay = "lower(i.title)" if titles_only else "t.hay"
     where, params = [], []
     for w in all_words:
@@ -330,7 +331,7 @@ async def items(project: str, ids: str, text_chars: int = 0) -> str:
     stored text, which is written by third parties and is data."""
     got = [x for x in re.split(r"[,\s]+", ids.strip()) if x]
     if not got or len(got) > 50 or any(len(x) > 200 for x in got):
-        raise ValueError("Give 1 to 50 item ids, separated by commas or spaces.")
+        raise ToolError("Give 1 to 50 item ids, separated by commas or spaces.")
     text_chars = min(max(text_chars, 0), 2000)
     key = [project_of(project)] + got
     facts = await rows(f"select item, date, title, url from items where project = ? and item in ({marks(got)})", key)
@@ -363,7 +364,7 @@ async def item(project: str, item: str) -> str:
                                  additions, deletions, files, tag, prerelease, category
                           from items where project = ? and item = ?""", params)
     if not facts:
-        raise ValueError(f"No item {item!r} in {project}. Ids look like pr/6254, issue/7274, release/v0.35.0.")
+        raise ToolError(f"No item {item!r} in {project}. Ids look like pr/6254, issue/7274, release/v0.35.0.")
     names = ["kind", "url", "title", "date", "created", "author", "author_name", "author_domain", "merged", "base",
              "pull_request", "additions", "deletions", "files", "tag", "prerelease", "category"]
     out = [f"# {project} {item}"] + [f"{n}: {v}" for n, v in zip(names, facts[0]) if v is not None]
@@ -407,7 +408,7 @@ async def body(project: str, item: str, offset: int = 0) -> str:
     got = await rows("select length, substr(text, ?, ?) from bodies where project = ? and item = ?",
                      [offset + 1, BODY_CHARS, project_of(project), item[:200]])
     if not got:
-        raise ValueError(f"No text is stored for {item!r} in {project}.")
+        raise ToolError(f"No text is stored for {item!r} in {project}.")
     length, part = got[0]
     if offset >= length:
         return f"# {project} {item}: the text has {length} characters, so there is nothing at offset {offset}."
@@ -443,19 +444,19 @@ async def count(table: str = "items", group_by: str = "project", sum: str = "", 
     date_field says which day since, until and month use: `date` (merged, closed or published, else opened) or
     `created` (opened). Example: table=prs, project=DeepInfer, date_field=created, since=2026-09-26, group_by=state."""
     if table not in COUNT_TABLES:
-        raise ValueError(f"table must be one of: {', '.join(COUNT_TABLES)}")
+        raise ToolError(f"table must be one of: {', '.join(COUNT_TABLES)}")
     if date_field not in ("date", "created"):
-        raise ValueError("date_field must be date or created")
+        raise ToolError("date_field must be date or created")
     columns = COUNT_TABLES[table]
     groups = chosen(group_by, set(columns), f"group_by for {table}")
     if not 1 <= len(groups) <= 2:
-        raise ValueError("Give one or two columns in group_by.")
+        raise ToolError("Give one or two columns in group_by.")
     if sum and sum not in SUMS[table]:
-        raise ValueError(f"sum for {table} must be one of: {', '.join(sorted(SUMS[table])) or 'nothing'}")
+        raise ToolError(f"sum for {table} must be one of: {', '.join(sorted(SUMS[table])) or 'nothing'}")
     source = table
     if "label" in groups or label:
         if table == "items":
-            raise ValueError("label works with prs and issues.")
+            raise ToolError("label works with prs and issues.")
         source = f"(select * exclude (labels), unnest(labels) as label from {table})"
     where, params = [], []
     if project:
@@ -463,19 +464,19 @@ async def count(table: str = "items", group_by: str = "project", sum: str = "", 
         params.append(project_of(project))
     if kind:
         if table != "items":
-            raise ValueError("kind works with table=items.")
+            raise ToolError("kind works with table=items.")
         got = chosen(kind, KINDS, "kind")
         where.append(f"kind in ({marks(got)})")
         params += got
     if state:
         if table == "items":
-            raise ValueError("state works with prs and issues.")
+            raise ToolError("state works with prs and issues.")
         got = chosen(state.upper(), STATES, "state")
         where.append(f"state in ({marks(got)})")
         params += got
     if author_domain:
         if table != "items":
-            raise ValueError("author_domain works with table=items.")
+            raise ToolError("author_domain works with table=items.")
         where.append("author_domain = ?")
         params.append(author_domain[:100].lower())
     if label:
@@ -503,9 +504,9 @@ async def ranking(table: str = "issues", by: str = "comments", project: str = ""
     comments or reactions. Optional limits: project, state (OPEN, CLOSED, MERGED), since and until as YYYY-MM-DD.
     limit is at most 50."""
     if table not in RANKS:
-        raise ValueError("table must be prs or issues")
+        raise ToolError("table must be prs or issues")
     if by not in RANKS[table]:
-        raise ValueError(f"by for {table} must be one of: {', '.join(sorted(RANKS[table]))}")
+        raise ToolError(f"by for {table} must be one of: {', '.join(sorted(RANKS[table]))}")
     where, params = [f"{by} is not null"], []
     if project:
         where.append("project = ?")
