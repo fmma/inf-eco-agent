@@ -70,6 +70,7 @@ Edit `config.json` to change the topic, arXiv categories, keywords, or relevance
 │   ├── generate_news.py       # PDF rescore + flash news in one Claude call
 │   ├── parse_scores.py        # Shared JSON parsing with error handling
 │   └── papers_store.py        # Load and save the paper database
+├── feeds/                     # inf-eco-feeds-mcp: project feeds store, agents and MCP server (see feeds/README.md)
 ├── data/
 │   └── papers/                # Source of truth: all scored papers, one file per month
 ├── news.md                    # Generated: flash-news bulletin (+ Surge Watch)
