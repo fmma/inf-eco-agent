@@ -1,0 +1,116 @@
+# Locations, and one line about each project. The collector reads every item of every stream and filters nothing.
+#
+# about         one line on what the project is, for the prompts of the agents
+# repo          the repository of the project
+# clone         name of its clone under feeds/.repo-clones, when it differs from org_repo
+# owner_files   files that list owners or maintainers
+# extra_repos   other repositories that hold documents of this project. Item ids get the prefix "org/repo:".
+# feeds         RSS or Atom feeds
+# blog_index    a blog with no feed: index (the page), item (a pattern for one post record in the page, with
+#               the groups date, title and what the address needs), url (address of a post with {fields})
+# discourse     Discourse forums
+
+[LMCache]
+about = "LMCache/LMCache, a KV cache layer that sits between inference engines such as vLLM and SGLang and storage backends, for KV cache offloading, prefix reuse and prefill/decode disaggregation across storage tiers"
+repo = "LMCache/LMCache"
+owner_files = ["MAINTAINERS.md", ".github/CODEOWNERS"]
+feeds = ["https://blog.lmcache.ai/en/feed/"]
+
+[vLLM]
+about = "vllm-project/vllm, a high-throughput inference and serving engine for LLMs"
+repo = "vllm-project/vllm"
+owner_files = [".github/CODEOWNERS", "docs/governance/committers.md"]
+feeds = ["https://vllm.ai/blog/rss.xml"]
+
+[SGLang]
+about = "sgl-project/sglang, a fast serving framework for LLMs and vision-language models, developed by the LMSYS team"
+repo = "sgl-project/sglang"
+owner_files = [".github/CODEOWNERS", ".github/MAINTAINER.md"]
+[[SGLang.blog_index]]
+index = "https://lmsys.org/blog/"
+item = '"slug":"(?P<slug>[^"]+)","title":"(?P<title>[^"]+)","author":"[^"]*","authorHtml":"[^"]*","date":"(?P<date>[^"]+)"'
+url = "https://lmsys.org/blog/{slug}/"
+
+[Mooncake]
+about = "kvcache-ai/Mooncake, a KV cache centric disaggregated architecture for LLM serving with a transfer engine and a distributed store, used in production at Kimi (Moonshot AI) and part of the PyTorch ecosystem"
+repo = "kvcache-ai/Mooncake"
+owner_files = ["MAINTAINERS.md", ".github/CODEOWNERS"]
+extra_repos = ["kvcache-ai/kvcache-blog"]
+
+[NIXL]
+about = "ai-dynamo/nixl, the NVIDIA Inference Transfer Library: a point-to-point library that moves KV cache and other inference data between memory tiers, storage and the network"
+repo = "ai-dynamo/nixl"
+owner_files = ["CODEOWNERS"]
+# The NVIDIA blog feed holds the newest 100 posts of all NVIDIA topics, about 65 days.
+feeds = ["https://developer.nvidia.com/blog/feed/"]
+
+[PyTorch]
+about = "pytorch/pytorch, the open source machine learning framework that most LLM inference software builds on"
+repo = "pytorch/pytorch"
+owner_files = ["scripts/codeowners/CODEOWNERS", "OWNERSHIP.yaml", "docs/source/community/persons_of_interest.md"]
+extra_repos = ["pytorch/rfcs"]
+feeds = ["https://pytorch.org/blog/feed/"]
+discourse = ["https://dev-discuss.pytorch.org"]
+
+["llama.cpp"]
+about = "ggml-org/llama.cpp, a C/C++ implementation of LLM inference that runs on servers, laptops and phones"
+repo = "ggml-org/llama.cpp"
+clone = "ggerganov_llama.cpp"
+owner_files = ["CODEOWNERS"]
+[["llama.cpp".blog_index]]
+index = "https://huggingface.co/organizations/ggml-org/activity/articles"
+item = '"publishedAt":"(?P<date>\d{4}-\d\d-\d\d)[^"]*","editedAt":"[^"]*","slug":"(?P<slug>[^"]+)","title":"(?P<title>[^"]+)"'
+url = "https://huggingface.co/blog/ggml-org/{slug}"
+
+[Triton]
+about = "triton-lang/triton, a language and compiler for writing GPU kernels in Python, developed by OpenAI"
+repo = "triton-lang/triton"
+owner_files = [".github/CODEOWNERS"]
+
+["3FS"]
+about = "deepseek-ai/3FS, a distributed file system by DeepSeek for training and inference clusters, built on SSDs and RDMA networks"
+repo = "deepseek-ai/3FS"
+
+[Dynamo]
+about = "ai-dynamo/dynamo, NVIDIA Dynamo: an open source orchestration layer above inference engines such as vLLM, SGLang and TensorRT-LLM, with disaggregated serving, KV-aware routing, multi-tier KV caching and automatic scaling"
+repo = "ai-dynamo/dynamo"
+owner_files = ["CODEOWNERS"]
+# The NVIDIA blog feed holds the newest 100 posts of all NVIDIA topics, about 65 days.
+feeds = ["https://developer.nvidia.com/blog/feed/"]
+
+[llm-d]
+about = "llm-d/llm-d, a Kubernetes-native distributed inference stack above model servers such as vLLM and SGLang, with a scheduler that routes by KV cache locality and load, prefill/decode disaggregation, wide expert parallelism and tiered KV cache offload (CNCF Sandbox, started by Red Hat with Google Cloud, IBM Research, CoreWeave and NVIDIA)"
+repo = "llm-d/llm-d"
+owner_files = ["MAINTAINERS.md", "OWNERS"]
+# The router and the KV cache index have repositories of their own. Other llm-d repositories are not read.
+extra_repos = ["llm-d/llm-d-router", "llm-d/llm-d-kv-cache"]
+feeds = ["https://llm-d.ai/blog/rss.xml"]
+
+[ATOM]
+about = "ROCm/ATOM, AMD's LLM inference engine for Instinct GPUs, a lightweight vLLM-like engine built on the AITER kernel library"
+repo = "ROCm/ATOM"
+owner_files = [".github/CODEOWNERS"]
+# The ROCm blog feed holds the newest 10 posts of all ROCm topics.
+feeds = ["https://rocm.blogs.amd.com/blog/atom.xml"]
+
+[DeepInfer]
+about = "deepseek-ai/DeepInfer, the inference framework behind DeepSeek's production API, published as open source in October 2026"
+repo = "deepseek-ai/DeepInfer"
+
+[MFlashKV]
+about = "MiniMax-AI/MFlashKV, a library by MiniMax that lets accelerator kernels read and write 4 KiB blocks on NVMe SSDs with no CPU work per I/O, the transport of a design that serves sparse attention with the KV history on SSDs"
+repo = "MiniMax-AI/MFlashKV"
+
+[ROCm-XIO]
+about = "ROCm/rocm-xio, AMD's library for accelerator-initiated I/O, which lets a GPU issue I/O from device code to NVMe controllers, network adapters and DMA engines without the host CPU"
+repo = "ROCm/rocm-xio"
+owner_files = [".github/CODEOWNERS"]
+
+[ROCm-AIC]
+about = "ROCm/rocm-aic, AMD Infinity Context: AMD's shared KV cache tier for distributed inference on Instinct GPUs, on RDMA-capable network storage below GPU memory and host memory"
+repo = "ROCm/rocm-aic"
+owner_files = [".github/CODEOWNERS"]
+
+[OpenDS]
+about = "xnvme/opends, a vendor-neutral direct storage API for accelerators modeled on NVIDIA's cuFile, whose AiSIO backend moves data between an NVMe SSD and GPU memory by PCIe peer-to-peer DMA"
+repo = "xnvme/opends"

@@ -55,6 +55,7 @@ The fetch step uses arXiv's **OAI-PMH** endpoint (`https://export.arxiv.org/oai2
 - `src/generate_news.py` — Downloads PDFs, rescores relevance via Claude (`--allowedTools "Read"`), generates flash news
 - `src/parse_scores.py` — Shared helper: strips markdown fences, parses and validates score JSON
 - `tests/` — Unit tests, run with `python3 -m unittest discover -s tests`
+- `feeds/` — inf-eco-feeds-mcp, a separate tool: a store of project feeds with a grader, a digest agent and an MCP server. The scan does not use it. See `feeds/README.md`. Its data is not in git (`feeds/store`)
 - `score-prompt.md` — The prompt used when invoking Claude Code for scoring (JSON output only)
 - `news-prompt.md` — The prompt used for PDF rescore + news generation
 - `surge-prompt.md` — The prompt used for "Surge Watch" — Claude analyzes signal timelines and decides what's noteworthy
