@@ -45,21 +45,22 @@ def build(out):
     tmp.unlink(missing_ok=True)
     con = tools.connect()
     con.execute(f"attach '{tmp}' as pub")
-    for name, sql in TABLES.items():
-        con.execute(f"create table pub.{name} as {sql}")
+    for name, sql in TABLES.items():  # sorted, so that a lookup of one item reads a small part of a table
+        con.execute(f"create table pub.{name} as select * from ({sql}) order by 1, 2")
     with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
         for project in tools.projects():
             for x in tools._lines(project)[1]:
                 f.write(json.dumps({"project": project, "n": x["n"], "item": x["item"], "day": x["day"],
                                     "text": x["text"]}) + "\n")
     con.execute(f"create table pub.lines as select project, n, item, cast(day as date) as day, text "
-                f"from read_json_auto('{f.name}')")
+                f"from read_json_auto('{f.name}') order by project, n")
     os.unlink(f.name)
     # one lower-case text per line for the search tool, so that a search does not fold the case of every text
     con.execute("""create table pub.search_text as
                    select l.project, l.item, lower(coalesce(i.title, '')) || chr(10) || lower(coalesce(b.text, '')) as hay
                    from pub.lines l join pub.items i on i.project = l.project and i.item = l.item
-                   left join pub.bodies b on b.project = l.project and b.item = l.item""")
+                   left join pub.bodies b on b.project = l.project and b.item = l.item
+                   order by 1, 2""")
     con.execute("create table pub.meta as select $1::varchar as built_at", [datetime.now(timezone.utc).isoformat(timespec="seconds")])
     counts = {name: con.execute(f"select count(*) from pub.{name}").fetchone()[0] for name in [*TABLES, "lines"]}
     con.execute("detach pub")

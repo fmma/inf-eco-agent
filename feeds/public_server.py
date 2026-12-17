@@ -255,20 +255,22 @@ async def search(text: str = "", any: str = "", pattern: str = "", project: str 
         params += got
     period(since, until, "l.day", where, params)
     limit, offset = min(max(limit, 1), 50), min(max(offset, 0), 5000)
-    # the hits of one page first, then their texts: the place of a match is cut out for these few items only
+    # the hits of one page first. Their texts are then read by key, which touches a small part of the table.
     data = await rows(f"""
-        with hits as materialized (
-            select l.project, l.item, l.day, l.n, l.text as line, i.url, count(*) over () as total
-            from lines l join items i on i.project = l.project and i.item = l.item
-            {'' if titles_only else 'join search_text t on t.project = l.project and t.item = l.item'}
-            left join prs p on p.project = l.project and p.item = l.item
-            left join issues s on s.project = l.project and s.item = l.item
-            where {' and '.join(where)}
-            order by l.day desc, l.project, l.n desc limit {limit} offset {offset})
-        select h.project, h.day, h.line, h.url, h.total, left(b.text, 60000),
-               {"regexp_extract(left(b.text, 60000), ?, 0, 'i')" if pattern else "''"}
-        from hits h left join bodies b on b.project = h.project and b.item = h.item
-        order by h.day desc, h.project, h.n desc""", params + ([pattern] if pattern else []))
+        select l.project, l.item, l.day, l.text, i.url, count(*) over () as total
+        from lines l join items i on i.project = l.project and i.item = l.item
+        {'' if titles_only else 'join search_text t on t.project = l.project and t.item = l.item'}
+        {'left join prs p on p.project = l.project and p.item = l.item left join issues s on s.project = l.project and s.item = l.item' if state else ''}
+        where {' and '.join(where)}
+        order by l.day desc, l.project, l.n desc limit {limit} offset {offset}""", params)
+    texts = {}
+    if data:
+        keys = sorted({r[0] for r in data}), sorted({r[1] for r in data})
+        got = await rows(f"""select project, item, left(text, 60000), {"regexp_extract(left(text, 60000), ?, 0, 'i')" if pattern else "''"}
+                             from bodies where project in ({marks(keys[0])}) and item in ({marks(keys[1])})""",
+                         ([pattern] if pattern else []) + keys[0] + keys[1])
+        texts = {(p, i): (body_text, matched) for p, i, body_text, matched in got}
+    data = [(p, d, line, url, total, *texts.get((p, i), ("", ""))) for p, i, d, line, url, total in data]
     if not data:
         return "No item matches."
     total, out, size, shown = data[0][4], [], 0, 0
@@ -330,13 +332,12 @@ async def items(project: str, ids: str, text_chars: int = 0) -> str:
     if not got or len(got) > 50 or any(len(x) > 200 for x in got):
         raise ValueError("Give 1 to 50 item ids, separated by commas or spaces.")
     text_chars = min(max(text_chars, 0), 2000)
-    data = await rows(f"""
-        select i.item, coalesce(l.day, i.date), coalesce(l.text, i.item || ' | ' || coalesce(i.title, '')), i.url, s.labels,
-               left(b.text, {text_chars})
-        from items i left join lines l on l.project = i.project and l.item = i.item
-        left join state s on s.project = i.project and s.item = i.item
-        left join bodies b on b.project = i.project and b.item = i.item
-        where i.project = ? and i.item in ({marks(got)})""", [project_of(project)] + got)
+    key = [project_of(project)] + got
+    facts = await rows(f"select item, date, title, url from items where project = ? and item in ({marks(got)})", key)
+    lines = dict(await rows(f"select item, text from lines where project = ? and item in ({marks(got)})", key))
+    labels_of = dict(await rows(f"select item, labels from state where project = ? and item in ({marks(got)})", key))
+    starts = dict(await rows(f"select item, left(text, {text_chars}) from bodies where project = ? and item in ({marks(got)})", key)) if text_chars else {}
+    data = [(i, day, lines.get(i) or f"{i} | {title or ''}", url, labels_of.get(i), starts.get(i)) for i, day, title, url in facts]
     found = {r[0]: r for r in data}
     out = []
     for x in got:
