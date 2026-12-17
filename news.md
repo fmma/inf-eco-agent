@@ -1,39 +1,35 @@
-All 8 PDFs read. Based on the full texts I rescored each paper for relevance to inference engineers (weighting measured-system impact, novelty, and deployability over abstract promise). Notable moves: **Page Parcels** drops sharply (90→73) — its speedups are explicitly roofline *projections*, "not measurements of an integrated system," requiring unbuilt OS+hardware support; **BigRabbit** eases down (95→90) for its narrower consumer-MoE niche and anonymization artifacts; the deployed, bit-exact systems (**ZipFusion**, **CoKV**, **Coda**) and **SoloSpec** hold at the top. Top 5 (all ≥70) below.
+All 8 PDFs read. Based on the full texts, here is my rescoring and the flash-news bulletin.
 
 # Inference Ecosystem — Flash News
+### 2026-12-17 · Top 5 of 274 new papers scanned
 
-*2026-12-16 · 536 papers scanned*
+KV cache is the bottleneck everywhere this batch — eviction, capacity, sparsity, and placement — with agentic workloads and frontier MoE serving driving nearly all of it.
 
-Lossless is having a moment: this batch turns bit-exact compression and smarter KV movement into *measured* decode speedups, not just capacity wins.
+[Rethinking KV Cache Eviction for Agentic LLM Serving](https://arxiv.org/abs/2611.00391)
+Penelope flips eviction on its head: instead of dropping recent tokens, it evicts from the *beginning* of private history and retains the cached suffix, since later tokens cost more to recompute under causal attention. Co-designed with phantom-request recomputation and a unified GPU–CPU cache on SGLang, it cuts mean TTFT up to 60% (76% two-tier) and JCT up to 37% on real Claude Code / FreeInference traces with Qwen3-8B/32B/235B — bit-identical output. The most directly deployable agentic-serving win here. Score: 96 (was 96)
 
-### [ZipFusion: From Memory Savings to Decoding Speedups](https://arxiv.org/abs/2610.33719)
+[PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving](https://arxiv.org/abs/2612.26609)
+For long-context agentic MoE, effective KV *capacity* — not FLOPs — is the wall. PD Next adds a global unified KV pool with sparse access plus kernel-unmodified preemptive expert sharing at the CUDA-Graph boundary, backed by a capacity-inversion phase-transition law. On GLM-5.3 744B it beats cache-aware 1P1D by 1.73× on AgentX; DeepSeek-V4-Pro 1.6T hits 5.77× over DP8+EP8 at ≤20ms TPOT. Score: 95 (was 95)
 
-The standout. It losslessly compresses *both* weights (~25%) and KV cache (~22%) bit-exact, then cracks the real bottleneck everyone else hit: fused decompressors saturate INT32 units on HBM GPUs. Its 4-bit "nibble" codewords ("one more bit is faster") decode 8 BF16 values in 12 instructions via fused NibbleGEMM/NibbleAttention, hitting 3.33× (H100) / 2.40× (GB200) peak decode throughput over SGLang and 2.6–13.7× online SLO goodput. Score: 96 (was 95)
+[CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism](https://arxiv.org/abs/2612.26616)
+Native context parallelism replicates the KV cache Ncp× — a brutal capacity tax. CP-KV shards MLA latent KV, DSA index_k, and MTP draft states under one B=16 page-orthogonal map, recovering 6.68× HBM (TP8+CP8) while composing with pipeline parallelism and HiCache. On 256K–512K NIAH it cuts L1 TTFT 2.28–2.43× vs SGLang LAYER-SPLIT and lifts SLA multi-turn concurrency 3.5×. Score: 94 (was 95)
 
-### [CoKV: Accelerating Multi-Agent Serving with KV Page Ownership](https://arxiv.org/abs/2612.23532)
+[RetroInferV2: A Faster and More Accurate Sparse Attention Engine](https://arxiv.org/abs/2612.25912)
+Microsoft's training-free sparse-attention engine gains a second-order Taylor correction (diagonal cluster variance) that closes the accuracy gap to full attention by 31.8% on RULER, plus a GPU-side CLOCK kernel and a fused sparse-attention kernel that cut attention latency up to 81.7%. Net: 30–67% higher decode throughput than RetroInfer and 6.4× over FlashAttention on Llama/Qwen — and the code is already public. Score: 94 (was 92)
 
-Cooperative KVCache where all data-parallel ranks jointly own pages via deterministic hashing, pooling every GPU's PCIe bandwidth over NVLink and deduplicating storage. On GLM-5.3 753B (8×B200/H200, DP+EP) it lands up to 37% higher prefill throughput and 5× lower p95 TTFT vs SGLang HiCache, with 4.7–6.7× transfer bandwidth. The right architecture for agentic, prefix-heavy serving. Score: 95 (was 95)
-
-### [Coda: Lossless KV Cache Offloading for Long-Context Serving](https://arxiv.org/abs/2612.22688)
-
-Co-designs self-speculative sparse-attention drafting with hierarchical KV caching: keep a small KV subset on GPU to draft, load the full KV once per verification, stays bit-exact. A log-structured cache plus a bandwidth-aware LPT scheduler yields 1.30–2.79× (H100 NVL) and 2.16–3.44× (GH200) over vLLM — 23–48% over SOTA lossless VeriCache. Score: 94 (was 95)
-
-### [SoloSpec: Turning Any LLM into Its Own Diffusion Drafter](https://arxiv.org/abs/2612.23239)
-
-NVIDIA trains only an attention LoRA so a frozen model drafts a block bidirectionally (LoRA on) and verifies causally (LoRA off) — no draft model, no extra KV cache, 19× fewer params than released drafters. Up to 3.7× over AR and 1.5× over DFlash at batch 1, accepting 1.3–2.3× more tokens per verification across seven dense/MoE/hybrid/looped targets. The cleanest lossless spec-decoding story this year. Score: 93 (was 92)
-
-### [BigRabbit: Concurrent Local MoE Serving with Right-Sized Batching](https://arxiv.org/abs/2612.22935)
-
-For offloaded MoE on consumer GPUs, it proves a unique "concurrency peak" where decode throughput maxes as expert cache fights KV cache, then rides it with an online learner (within 1.4% of the offline LP) over a CUDA VMM unified pool. Up to 1.75× decode throughput over Strata and 6.58× over FreeToken/llama.cpp/Ollama on 125B-class models. Score: 90 (was 95)
+[Zero Entropy Speculative Decoding](https://arxiv.org/abs/2612.25280)
+Stanford (Ré, Liang) fix the random seed to make the target rollout deterministic, then speculate against it: exact ZE reaches 1.15× throughput while monotonicity-relaxed MZE hits 1.32× end-to-end within 0.85pp accuracy, lifting acceptance length from 3.56 to 5.79. A genuinely novel angle on spec decoding — gains over strong drafters are modest today, but the framing has real legs. Score: 90 (was 95)
 
 ---
 
 ## Surge Watch
 
-**[HERMES](https://arxiv.org/abs/2601.14724) is the week's sharpest citation accelerator** — the streaming-video KV-cache paper ran **54 → 83 citations in five days (Dec 11–16), influential 10 → 15**, the biggest jump in the set. Multimodal KV reuse is suddenly getting built on.
+**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is about to break 400** — **389 → 398 citations Dec 16–17, influential 31 → 32** — still the set's fastest mover and now ~28 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (370). The KV-compression paper everyone is building on.
 
-**[FlashAttention-4](https://arxiv.org/abs/2603.05451) crossed 150 — 126 → 152 since Nov 30, influential now 30 — on just 2 HF upvotes.** A pure citation paper: the kernel crowd builds on it while HuggingFace shrugs.
+**New surge: [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) jumped 62 → 82 citations since Dec 11 (influential 12 → 16)** — NVIDIA's linear-attention follow-up is suddenly getting picked up fast.
 
-**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is closing on 390** — **382 → 389 in a single day (Dec 15–16), influential 28 → 31** — now ~20 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (368) and still the fastest-moving top-tier paper.
+**[HiSparse](https://arxiv.org/abs/2608.07009) is compounding quietly — 19 → 27 citations since Dec 9, influential 7 → 10** — hierarchical-KV sparse decoding building steady traction.
 
-**Under the radar: looped-transformer decoding is compounding** — [LoopSpec](https://arxiv.org/abs/2609.17184) ran **12 → 30 citations since Dec 1** and [Memory-Efficient Looped Transformer](https://arxiv.org/abs/2605.07721) **29 → 40 (Dec 11–16)** — a quiet cluster forming around latent-recurrent inference.
+**[REAP the Experts](https://arxiv.org/abs/2510.13999) keeps climbing with a rare ~48% influential ratio — 77 → 87 in a week, influential 36 → 42** — MoE pruning people actually build on, not just cite.
+
+**Last week's star cooled:** [HERMES](https://arxiv.org/abs/2601.14724) ran 54 → 83 through Dec 16 but added just 2 (→85) since, influential flat at 15 — the streaming-video KV burst has plateaued.

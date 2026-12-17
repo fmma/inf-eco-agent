@@ -1,7 +1,9 @@
-**[HERMES](https://arxiv.org/abs/2601.14724) is the week's sharpest citation accelerator** — the streaming-video KV-cache paper ran **54 → 83 citations in five days (Dec 11–16), influential 10 → 15**, the biggest jump in the set. Multimodal KV reuse is suddenly getting built on.
+**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is about to break 400** — **389 → 398 citations Dec 16–17, influential 31 → 32** — still the set's fastest mover and now ~28 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (370). The KV-compression paper everyone is building on.
 
-**[FlashAttention-4](https://arxiv.org/abs/2603.05451) crossed 150 — 126 → 152 since Nov 30, influential now 30 — on just 2 HF upvotes.** A pure citation paper: the kernel crowd builds on it while HuggingFace shrugs.
+**New surge: [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) jumped 62 → 82 citations since Dec 11 (influential 12 → 16)** — NVIDIA's linear-attention follow-up is suddenly getting picked up fast.
 
-**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is closing on 390** — **382 → 389 in a single day (Dec 15–16), influential 28 → 31** — now ~20 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (368) and still the fastest-moving top-tier paper.
+**[HiSparse](https://arxiv.org/abs/2608.07009) is compounding quietly — 19 → 27 citations since Dec 9, influential 7 → 10** — hierarchical-KV sparse decoding building steady traction.
 
-**Under the radar: looped-transformer decoding is compounding** — [LoopSpec](https://arxiv.org/abs/2609.17184) ran **12 → 30 citations since Dec 1** and [Memory-Efficient Looped Transformer](https://arxiv.org/abs/2605.07721) **29 → 40 (Dec 11–16)** — a quiet cluster forming around latent-recurrent inference.
+**[REAP the Experts](https://arxiv.org/abs/2510.13999) keeps climbing with a rare ~48% influential ratio — 77 → 87 in a week, influential 36 → 42** — MoE pruning people actually build on, not just cite.
+
+**Last week's star cooled:** [HERMES](https://arxiv.org/abs/2601.14724) ran 54 → 83 through Dec 16 but added just 2 (→85) since, influential flat at 15 — the streaming-video KV burst has plateaued.
