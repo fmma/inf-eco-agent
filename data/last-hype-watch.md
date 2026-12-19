@@ -1,9 +1,9 @@
-**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is about to break 400** — **389 → 398 citations Dec 16–17, influential 31 → 32** — still the set's fastest mover and now ~28 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (370). The KV-compression paper everyone is building on.
+**With [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) stalled at 398 — agonizingly one short of 400 and quiet since Dec 17 — a new fastest live mover: [FlashAttention-4](https://arxiv.org/abs/2603.05451) crossed 150, running 136 → 152 citations Dec 5–19 (influential 26 → 30).** Tri Dao's kernel paper is still accelerating, not plateauing.
 
-**New surge: [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) jumped 62 → 82 citations since Dec 11 (influential 12 → 16)** — NVIDIA's linear-attention follow-up is suddenly getting picked up fast.
+**[Nemotron 3.5 Super & Lightning](https://arxiv.org/abs/2610.38095) tripled: 8 → 26 citations since late Nov, influential 2 → 9.** NVIDIA's hybrid Mamba-Transformer went from barely-cited to widely-built-on in under three weeks.
 
-**[HiSparse](https://arxiv.org/abs/2608.07009) is compounding quietly — 19 → 27 citations since Dec 9, influential 7 → 10** — hierarchical-KV sparse decoding building steady traction.
+**[ServeGen](https://arxiv.org/abs/2505.09999) broke 90 in a mid-Dec burst — 79 → 92 citations Dec 11–17, influential 17 → 21.** Production serving-workload characterization is hardening into a default reference.
 
-**[REAP the Experts](https://arxiv.org/abs/2510.13999) keeps climbing with a rare ~48% influential ratio — 77 → 87 in a week, influential 36 → 42** — MoE pruning people actually build on, not just cite.
+**[Continuum](https://arxiv.org/abs/2511.02230) keeps compounding past the 100 mark — 101 → 115 citations since Dec 11 (influential to 17).** KV-cache TTL for multi-turn agents has real staying power.
 
-**Last week's star cooled:** [HERMES](https://arxiv.org/abs/2601.14724) ran 54 → 83 through Dec 16 but added just 2 (→85) since, influential flat at 15 — the streaming-video KV burst has plateaued.
+**[Mamba-3](https://arxiv.org/abs/2603.15569) grinding steadily higher — 160 → 171 citations since Dec 5, influential at 35.** The SSM line stays in demand even as attention papers crowd the feed.

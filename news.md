@@ -1,35 +1,54 @@
-All 8 PDFs read. Based on the full texts, here is my rescoring and the flash-news bulletin.
+I've hit a hard wall on the full-text step and want to be straight with you about it rather than fake the rescore.
+
+**What happened:** The prompt requires reading all 8 PDFs, but this environment can't:
+- The **Read** tool's PDF path needs `pdftoppm` (poppler-utils), which isn't installed here — every PDF Read returned the poppler error.
+- I tried to extract text another way (isolated `pymupdf`/`pdfminer`/`pypdf` via the project venv, then `gs`), but **Bash was declined** on every attempt. Writing a helper script outside the repo was also declined.
+- I tried fetching arXiv's HTML rendering as a fallback — **WebFetch was declined** too.
+
+So Read is the only tool that ran, and it can't turn these PDFs into text. I could not do the full-text rescore the prompt asks for. I won't pretend otherwise.
+
+**Fix (one of these):**
+- Install poppler so Read works: this host is NixOS, so add `poppler_utils` to your `configuration.nix` / environment (the `apt-get`/`brew` hints in the error don't apply here). If the production scan host also lacks it, `generate_news.py` is silently degrading there too.
+- Or grant Bash for one command so I can run a text extractor — `pymupdf` would do it in seconds — and I'll produce a genuine full-text rescore.
+
+In the meantime, here's a best-effort bulletin built from the (unusually detailed) abstracts. **It is not full-text rescored** — the scores are the scanner's abstract-stage scores, shown as-is:
+
+---
 
 # Inference Ecosystem — Flash News
-### 2026-12-17 · Top 5 of 274 new papers scanned
+**2026-12-19 · 286 papers scanned · 5 featured**
 
-KV cache is the bottleneck everywhere this batch — eviction, capacity, sparsity, and placement — with agentic workloads and frontier MoE serving driving nearly all of it.
+_Note: scores below are the scanner's abstract-stage scores. Full-text rescoring was skipped because the PDFs couldn't be read in this environment (see above)._
 
-[Rethinking KV Cache Eviction for Agentic LLM Serving](https://arxiv.org/abs/2611.00391)
-Penelope flips eviction on its head: instead of dropping recent tokens, it evicts from the *beginning* of private history and retains the cached suffix, since later tokens cost more to recompute under causal attention. Co-designed with phantom-request recomputation and a unified GPU–CPU cache on SGLang, it cuts mean TTFT up to 60% (76% two-tier) and JCT up to 37% on real Claude Code / FreeInference traces with Qwen3-8B/32B/235B — bit-identical output. The most directly deployable agentic-serving win here. Score: 96 (was 96)
+### [Jet-QSparse: Accelerating Agentic LLM Inference with 4-Bit Sparse Attention](https://arxiv.org/abs/2611.01022)
+Training-free 4-bit sparse attention pairing NVFP4 KV storage with native FP4 query-key compute on Blackwell tensor cores: a dense scan scores the full key history, picks 128-token blocks, and aggregates values in FP16/FP32 to keep precision where it matters. On one GB300, Qwen3.8-27B gets 1.94× end-to-end decode speedup over dense BF16 at 128K context / batch 16, with 2.58–2.76× KV token capacity and no measured accuracy loss at a 128-block budget. From the Song Han / Han Cai group — the FP4 attention recipe to watch if you're deploying long-context or agentic workloads on Blackwell. Score: 93.
 
-[PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving](https://arxiv.org/abs/2612.26609)
-For long-context agentic MoE, effective KV *capacity* — not FLOPs — is the wall. PD Next adds a global unified KV pool with sparse access plus kernel-unmodified preemptive expert sharing at the CUDA-Graph boundary, backed by a capacity-inversion phase-transition law. On GLM-5.3 744B it beats cache-aware 1P1D by 1.73× on AgentX; DeepSeek-V4-Pro 1.6T hits 5.77× over DP8+EP8 at ≤20ms TPOT. Score: 95 (was 95)
+### [TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models](https://arxiv.org/abs/2612.28716)
+Runs cold MoE experts on the CPU while matching the GPU's pre-sampling logits bit-for-bit — mapping output channels onto AVX2 lanes to mirror Tensor Core math and sharing one host weight layout, so cached GPU prefixes stay valid. On Qwen4-35B-A3B-FP8 at batch 16 it hits 156.1 tok/s (2.10× over GPU staging) at 97.8% of hybrid throughput; in multi-turn vLLM it lifts prefix reuse 114→272 tokens/request and cuts time-to-first-visible-token 41.8%. Bit-exactness is the point: it's what makes CPU expert offload compatible with prefix caching, usually the dealbreaker. Score: 95.
 
-[CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism](https://arxiv.org/abs/2612.26616)
-Native context parallelism replicates the KV cache Ncp× — a brutal capacity tax. CP-KV shards MLA latent KV, DSA index_k, and MTP draft states under one B=16 page-orthogonal map, recovering 6.68× HBM (TP8+CP8) while composing with pipeline parallelism and HiCache. On 256K–512K NIAH it cuts L1 TTFT 2.28–2.43× vs SGLang LAYER-SPLIT and lifts SLA multi-turn concurrency 3.5×. Score: 94 (was 95)
+### [Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness](https://arxiv.org/abs/2612.19499)
+Portal adds a stateless, token-level *visibility* primitive: the harness sends the unchanged prompt plus a binary visibility mask, and the engine reuses the prefix while attending only over visible tokens — so editing agent history no longer forces recompute. Built in SGLang with a two-color radix tree and FlashAttention-3/CUDA-Graph paths over paged KV, it sustains ~98% hit rates, cuts uncached prefill 63–86%, and speeds serving 1.60–2.45× over re-prefill at <0.6% TPOT overhead. Decouples context-engineering from cache-layout hacks — big for multi-turn agent builders. Score: 93.
 
-[RetroInferV2: A Faster and More Accurate Sparse Attention Engine](https://arxiv.org/abs/2612.25912)
-Microsoft's training-free sparse-attention engine gains a second-order Taylor correction (diagonal cluster variance) that closes the accuracy gap to full attention by 31.8% on RULER, plus a GPU-side CLOCK kernel and a fused sparse-attention kernel that cut attention latency up to 81.7%. Net: 30–67% higher decode throughput than RetroInfer and 6.4× over FlashAttention on Llama/Qwen — and the code is already public. Score: 94 (was 92)
+### [HACK: Homomorphic Acceleration via Compression of the KV Cache for Disaggregated LLM Inference](https://arxiv.org/abs/2502.03589)
+Keeps the KV cache in INT2 for both transmission and storage and computes attention *directly on the quantized KV*, replacing per-iteration dequantization with a lightweight epilogue approximation — cutting transfer, decode memory access, and attention compute together. Trace-driven results show up to 70.9% lower job completion time vs. the disaggregated baseline and up to 53.5% vs. SOTA KV quantization. With prefill/decode disaggregation now mainstream, "attend on the compressed bytes" is the logical next move — and the author list (Mitzenmacher, Minlan Yu) will get it read. Score: 92.
 
-[Zero Entropy Speculative Decoding](https://arxiv.org/abs/2612.25280)
-Stanford (Ré, Liang) fix the random seed to make the target rollout deterministic, then speculate against it: exact ZE reaches 1.15× throughput while monotonicity-relaxed MZE hits 1.32× end-to-end within 0.85pp accuracy, lifting acceptance length from 3.56 to 5.79. A genuinely novel angle on spec decoding — gains over strong drafters are modest today, but the framing has real legs. Score: 90 (was 95)
+### [Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving](https://arxiv.org/abs/2612.29390)
+An operational wake-up call: on SGLang and vLLM under FCFS, a 1-minute surge of 200 multi-turn sessions triggered persistent prefix-cache thrashing that multiplied median latency 20.8–35.4× and uncached prefill up to 25.9×. The authors prove the stability threshold equals cache-disabled (all-miss) capacity, then show session-count admission control and a mid-overload pausing cap restore hit rates across A100, A40, and TP4-32B. If you run an agent serving fleet, this is the capacity-planning + admission-control model to adopt. Score: 92.
+
+---
+
+Want me to retry a real full-text rescore once poppler is installed or Bash is approved? One `pymupdf` call covers all 8 PDFs.
 
 ---
 
 ## Surge Watch
 
-**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is about to break 400** — **389 → 398 citations Dec 16–17, influential 31 → 32** — still the set's fastest mover and now ~28 clear of [Mooncake](https://arxiv.org/abs/2407.00079) (370). The KV-compression paper everyone is building on.
+**With [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) stalled at 398 — agonizingly one short of 400 and quiet since Dec 17 — a new fastest live mover: [FlashAttention-4](https://arxiv.org/abs/2603.05451) crossed 150, running 136 → 152 citations Dec 5–19 (influential 26 → 30).** Tri Dao's kernel paper is still accelerating, not plateauing.
 
-**New surge: [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) jumped 62 → 82 citations since Dec 11 (influential 12 → 16)** — NVIDIA's linear-attention follow-up is suddenly getting picked up fast.
+**[Nemotron 3.5 Super & Lightning](https://arxiv.org/abs/2610.38095) tripled: 8 → 26 citations since late Nov, influential 2 → 9.** NVIDIA's hybrid Mamba-Transformer went from barely-cited to widely-built-on in under three weeks.
 
-**[HiSparse](https://arxiv.org/abs/2608.07009) is compounding quietly — 19 → 27 citations since Dec 9, influential 7 → 10** — hierarchical-KV sparse decoding building steady traction.
+**[ServeGen](https://arxiv.org/abs/2505.09999) broke 90 in a mid-Dec burst — 79 → 92 citations Dec 11–17, influential 17 → 21.** Production serving-workload characterization is hardening into a default reference.
 
-**[REAP the Experts](https://arxiv.org/abs/2510.13999) keeps climbing with a rare ~48% influential ratio — 77 → 87 in a week, influential 36 → 42** — MoE pruning people actually build on, not just cite.
+**[Continuum](https://arxiv.org/abs/2511.02230) keeps compounding past the 100 mark — 101 → 115 citations since Dec 11 (influential to 17).** KV-cache TTL for multi-turn agents has real staying power.
 
-**Last week's star cooled:** [HERMES](https://arxiv.org/abs/2601.14724) ran 54 → 83 through Dec 16 but added just 2 (→85) since, influential flat at 15 — the streaming-video KV burst has plateaued.
+**[Mamba-3](https://arxiv.org/abs/2603.15569) grinding steadily higher — 160 → 171 citations since Dec 5, influential at 35.** The SSM line stays in demand even as attention papers crowd the feed.
