@@ -1,9 +1,9 @@
-**With [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) stalled at 398 — agonizingly one short of 400 and quiet since Dec 17 — a new fastest live mover: [FlashAttention-4](https://arxiv.org/abs/2603.05451) crossed 150, running 136 → 152 citations Dec 5–19 (influential 26 → 30).** Tri Dao's kernel paper is still accelerating, not plateauing.
+**[HiSparse](https://arxiv.org/abs/2608.07009) is the cleanest accelerator on the board — 9 → 27 citations over the past month (influential 5 → 10), a monotonic tripling.** Hierarchical KV-cache management for sparse-attention decoding is hardening into a reference, and at relevance-95 it shows no sign of slowing.
 
-**[Nemotron 3.5 Super & Lightning](https://arxiv.org/abs/2610.38095) tripled: 8 → 26 citations since late Nov, influential 2 → 9.** NVIDIA's hybrid Mamba-Transformer went from barely-cited to widely-built-on in under three weeks.
+**[HERMES](https://arxiv.org/abs/2601.14724) surged 54 → 86 citations in nine days (Dec 11–20), influential 10 → 16.** KV-cache-as-hierarchical-memory for streaming video went from niche to widely-cited almost overnight.
 
-**[ServeGen](https://arxiv.org/abs/2505.09999) broke 90 in a mid-Dec burst — 79 → 92 citations Dec 11–17, influential 17 → 21.** Production serving-workload characterization is hardening into a default reference.
+**[Fast KV Compaction](https://arxiv.org/abs/2602.16284) just broke 50 — 36 → 50 citations since Dec 11, influential 12 → 17.** Yoon Kim's attention-matching approach is compounding fast after a flat November.
 
-**[Continuum](https://arxiv.org/abs/2511.02230) keeps compounding past the 100 mark — 101 → 115 citations since Dec 11 (influential to 17).** KV-cache TTL for multi-turn agents has real staying power.
+**[Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) climbed 62 → 86 citations since Dec 11 (influential 12 → 16).** NVIDIA's erase/write-decoupled linear attention keeps the SSM/linear-attention line running hot.
 
-**[Mamba-3](https://arxiv.org/abs/2603.15569) grinding steadily higher — 160 → 171 citations since Dec 5, influential at 35.** The SSM line stays in demand even as attention papers crowd the feed.
+**The looped-transformer decoders are quietly compounding as a cluster** — [LoopSpec](https://arxiv.org/abs/2609.17184) ran 12 → 30 citations since Dec 1 (influential 3 → 11), one of a half-dozen looped-decoding papers all ticking up at once. Worth watching as a 2027 theme.
