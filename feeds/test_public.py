@@ -161,12 +161,16 @@ def test_new_copy():
             wait_for(port)
             time.sleep(2)
             assert proc.poll() is None, "the server stopped with no new copy"
+            stalled = socket.create_connection(("127.0.0.1", port))  # a call whose body never arrives
+            stalled.sendall(f"POST {ps.PATH} HTTP/1.1\r\nHost: snesl.dk\r\nContent-Type: application/json\r\n"
+                            "Content-Length: 500\r\n\r\n{".encode())
             tiny(Path(d) / "next.duckdb")
             os.replace(Path(d) / "next.duckdb", copy)
-            assert proc.wait(15) in (0, -15), proc.returncode
+            assert proc.wait(ps.STOP_SECONDS + 15) in (0, -15), proc.returncode
+            stalled.close()
         finally:
             proc.kill()
-    print("new copy: the server stops when the copy on disk is replaced, so that it is started again on the new one")
+    print("new copy: the server stops when the copy on disk is replaced, also with a call that never ends")
 
 
 def post(url, host):

@@ -45,6 +45,7 @@ PAGE_LINES = 100      # of one timeline page
 CALL_SECONDS = 10     # one statement
 PARALLEL = 4          # statements at the same time
 WAITING = 16          # calls that may wait for a free slot
+STOP_SECONDS = 10     # a stop waits this long for the open calls
 
 KINDS = {"commit", "pr", "issue", "release", "post", "discussion", "repo", "topic", "doc", "meeting"}
 STATES = {"OPEN", "CLOSED", "MERGED", "MERGED_OUTSIDE"}
@@ -653,7 +654,9 @@ def stop_on_new_copy(path):
             time.sleep(RELOAD_SECONDS)
             try:
                 if stamp() != first:
-                    return os.kill(os.getpid(), signal.SIGTERM)
+                    os.kill(os.getpid(), signal.SIGTERM)
+                    time.sleep(STOP_SECONDS + 10)
+                    os._exit(0)  # the stop did not end. The old copy must not stay in service.
             except OSError:
                 pass  # the file is not there at this moment
 
@@ -665,4 +668,6 @@ if __name__ == "__main__":
     copy = sys.argv[1] if len(sys.argv) > 1 else HERE / "public" / "feeds.duckdb"
     setup(copy)
     stop_on_new_copy(copy)
-    uvicorn.run(app(), host="127.0.0.1", port=PORT, log_level="warning", access_log=False)
+    # a call whose body never arrives would hold a stop open for ever
+    uvicorn.run(app(), host="127.0.0.1", port=PORT, log_level="warning", access_log=False,
+                timeout_graceful_shutdown=STOP_SECONDS)
