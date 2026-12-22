@@ -154,9 +154,10 @@ def status():
         _, lines = tools._lines(project)
         g = dict(con.execute("select verdict, count(*) from grades where project = $1 group by 1", [project]).fetchall())
         n = con.execute("select count(*), max(committed), max(digester) from digest where project = $1", [project]).fetchone()
-        c = tools._covered(project)
+        c = tools._periods(project)
         print(f"{project:10} lines {len(lines):6}  keep {g.get('keep', 0):5}  unsure {g.get('unsure', 0):4}  toss {g.get('toss', 0):6}"
-              f"  entries {n[0]:3}  " + (f"{c['first_day']} to {c['last_day']}  committed {n[1]:%Y-%m-%d %H:%M}  {n[2] or ''}" if c else ""))
+              f"  entries {n[0]:3}  " + (f"{c[0]['first_day']} to {c[-1]['last_day']} in {len(c)} digest(s)  "
+                                         f"committed {n[1]:%Y-%m-%d %H:%M}  {n[2] or ''}" if c else ""))
 
 
 if __name__ == "__main__":

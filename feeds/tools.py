@@ -60,8 +60,9 @@ join grades using (project, item) where verdict <> 'toss', and query without it 
 Digest. An agent has read the timeline and the items and written the digest of the project: one entry per piece
 of news in the view digest (id, date, headline, state, what, sources), and one row per source item in digest_sources.
 Each piece of news is there once. An id such as NIXL-12 stays with its entry and is not used again. The view
-digest_covered has the days that the digest of a project covers. Like a grade, an entry is a judgment and not a
-fact. Read the headlines first (the tool digest), then query what you need: join digest_sources to items, prs or
+digest_covered has one row per digest of a project, with the days that it covers. The digest of the current quarter
+is written again every month and takes the place of the one before, so its entries get new ids. The digests of
+earlier quarters stay. Like a grade, an entry is a judgment and not a fact. Read the headlines first (the tool digest), then query what you need: join digest_sources to items, prs or
 issues to get from an entry to the items behind it.
 
 What the store does not hold: comments and review threads, items outside the window (the links to them are stored),
@@ -444,9 +445,10 @@ def _draft(project):
     return f, [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
 
 
-def _covered(project):
+def _periods(project):
+    """The committed digests of a project, oldest first: the period of each and the number of its last entry."""
     f = STORE / "_digest" / project / "covered.json"
-    return json.loads(f.read_text()) if f.exists() else None
+    return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
 
 
 def _replace(path, text):
@@ -456,29 +458,31 @@ def _replace(path, text):
     os.replace(tmp, path)
 
 
-def _period_rule(covered, first, last):
-    """What a commit of the period first..last does, given the covered period of the project (or None).
-    Returns (mode, fault). mode is first, replace or join. fault is set when the commit is refused."""
+def _period_rule(periods, first, last):
+    """What a commit of the period first..last does to the committed digests of a project. Returns (stay, fault).
+    The first `stay` digests stay: the last of them ends where the period begins. The period must hold the others
+    whole, and they are replaced. fault is set when the commit is refused."""
     try:
         a, b = date.fromisoformat(str(first)), date.fromisoformat(str(last))
     except ValueError:
         a, b = date.max, date.min
     if a > b:
         return None, f"the period {first} to {last} is not two days as YYYY-MM-DD, in order"
-    if not covered:
-        return "first", None
-    c, d = date.fromisoformat(covered["first_day"]), date.fromisoformat(covered["last_day"])
-    if a <= c and b >= d:
-        return "replace", None
-    if d <= a <= d + timedelta(days=1):
-        return "join", None
-    return None, (f"the period {a} to {b} overlaps the covered period {c} to {d} only in part, or leaves a gap. "
-                  f"A period must hold the whole covered period, or begin on {d} or on the next day")
+    spans = [(date.fromisoformat(p["first_day"]), date.fromisoformat(p["last_day"])) for p in periods]
+    stay = next((k for k, (c, d) in enumerate(spans) if a <= c and d <= b), len(spans))
+    fits = all(a <= c and d <= b for c, d in spans[stay:])
+    if stay and not spans[stay - 1][1] <= a <= spans[stay - 1][1] + timedelta(days=1):
+        fits = False
+    if fits:
+        return stay, None
+    return None, (f"the period {a} to {b} does not fit the digests in the store "
+                  f"({', '.join(f'{c} to {d}' for c, d in spans)}). A period begins on the last day of a stored "
+                  f"digest or on the next day, and it holds every later digest whole")
 
 
 def digest_period_fault(project, first, last):
     """Why a commit of this period would be refused, or None. Ask before an agent runs."""
-    return _period_rule(_covered(project), first, last)[1]
+    return _period_rule(_periods(project), first, last)[1]
 
 
 def digest_add(project, text):
@@ -515,32 +519,32 @@ def digest_drop(project, k):
 
 
 def digest_commit(project, first, last, digester=""):
-    """Commit the staged entries as the digest of the period first..last. They replace the committed entries when
-    the period holds the whole covered period. They join them when the period begins where the covered period ends."""
+    """Commit the staged entries as the digest of the period first..last. They replace the entries of every
+    committed digest that the period holds. The digests that end where the period begins stay."""
     global CON
     f, staged = _draft(project)
     if not staged:
         return f"Refused: nothing is staged for {project}."
-    covered = _covered(project)
-    mode, fault = _period_rule(covered, first, last)
+    periods = _periods(project)
+    stay, fault = _period_rule(periods, first, last)
     if fault:
         return f"Refused: {fault}. The staged entries are kept."
     entries = f.parent / "entries.jsonl"
     old = [json.loads(x) for x in entries.read_text().splitlines()] if entries.exists() else []
-    kept = old if mode == "join" else []
-    n0 = max([covered["last_n"] if covered else 0] + [x["n"] for x in old])  # an id is not used again
+    kept = [x for x in old if stay and x["n"] <= periods[stay - 1]["last_n"]]
+    n0 = max([0] + [p["last_n"] for p in periods] + [x["n"] for x in old])  # an id is not used again
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     staged.sort(key=lambda x: x["date"])
     new = [{"project": project, "n": n0 + k, **x, "committed": now, "digester": digester} for k, x in enumerate(staged, 1)]
-    _replace(f.parent / "covered.json", json.dumps(
-        {"project": project, "first_day": covered["first_day"] if mode == "join" else str(first), "last_day": str(last),
-         "last_n": new[-1]["n"], "committed": now, "digester": digester}) + "\n")
+    row = {"project": project, "first_day": str(first), "last_day": str(last), "last_n": new[-1]["n"],
+           "committed": now, "digester": digester}
+    _replace(f.parent / "covered.json", "".join(json.dumps(p) + "\n" for p in periods[:stay] + [row]))
     _replace(entries, "".join(json.dumps(x) + "\n" for x in kept + new))
     f.unlink()
     CON = None  # the views must see the new files
     return (f"Committed {len(new)} entries for {project} ({project}-{new[0]['n']} to {project}-{new[-1]['n']}, "
             f"{sum(len(x['sources']) for x in new)} sources) for the period {first} to {last}."
-            + (f" They replace {len(old)} older entries." if old and not kept else "")
+            + (f" They replace {len(old) - len(kept)} older entries." if len(old) > len(kept) else "")
             + (f" {len(kept)} older entries stay." if kept else "") + f" Print the digest with: digest {project}")
 
 
@@ -555,8 +559,8 @@ def digest(project, which=""):
                        "where project = $1 order by date, n", [project]).fetchall()
     if not rows:
         return f"No digest is stored for {project}."
-    cov = _covered(project)
-    head = f"# {project}: {len(rows)} entries" + (f", covered period {cov['first_day']} to {cov['last_day']}" if cov else "")
+    cov = _periods(project)
+    head = f"# {project}: {len(rows)} entries" + (f", covered period {cov[0]['first_day']} to {cov[-1]['last_day']}" if cov else "")
     if which == "headlines":
         return "\n".join([head + f". `digest {project} N` gives entry {project}-N in full, `digest {project} N-M` a range.", ""]
                          + [f"- {d}  {h}  [{s}]  ({project}-{n})" for n, d, h, s, *_ in rows])

@@ -33,7 +33,7 @@ TABLES = {
     "digest": "select id, project, n, date, headline, state, version, what, sources, committed from digest",
     "digest_sources": "select project, id, item from digest_sources",
     "coverage": """select s.project, min(s.start) as first_day, max(s."end") as last_day,
-                          any_value(c.last_day) as digest_last_day
+                          max(c.last_day) as digest_last_day
                    from streams s left join digest_covered c using (project) group by s.project""",
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test of the digest hand-in: stage, commit, join, replace and refuse. The test reads the items of the store
+"""Test of the digest hand-in: stage, commit, join, replace and refuse, with one digest per period. The test reads the items of the store
 through links and writes its digest to a temporary directory, so the real store is not changed.
 
 Usage: python test_digest.py [PROJECT]     (default 3FS)
@@ -26,7 +26,7 @@ def stored():
     con = tools.connect()
     ids = [r[0] for r in con.execute("select id from digest where project = $1 order by n", [P]).fetchall()]
     cov = con.execute("select cast(first_day as varchar), cast(last_day as varchar), last_n from digest_covered "
-                      "where project = $1", [P]).fetchone()
+                      "where project = $1 order by last_n", [P]).fetchall()
     return ids, cov
 
 
@@ -39,50 +39,63 @@ with tempfile.TemporaryDirectory() as tmp:
     tools.ROOT, tools.STORE, tools.CON = Path(tmp), store, None
 
     rule = tools._period_rule
-    cov = {"first_day": "2026-10-01", "last_day": "2026-10-31"}
-    assert rule(None, "2026-10-01", "2026-10-31") == ("first", None)
-    assert rule(cov, "2026-10-01", "2026-10-31")[0] == "replace"
-    assert rule(cov, "2026-09-26", "2026-12-16")[0] == "replace"
-    assert rule(cov, "2026-10-31", "2026-11-30")[0] == "join"
-    assert rule(cov, "2026-11-01", "2026-11-30")[0] == "join"
-    for first, last in (("2026-10-15", "2026-11-15"), ("2026-09-01", "2026-10-15"), ("2026-10-05", "2026-10-20"),
-                        ("2026-11-02", "2026-11-30"), ("2026-09-01", "2026-09-30"), ("2026-11-30", "2026-11-01"),
-                        ("October", "2026-11-01")):
-        assert rule(cov, first, last)[1], (first, last)
+    q4 = {"first_day": "2026-09-26", "last_day": "2026-12-14", "last_n": 5}
+    jan = {"first_day": "2026-12-14", "last_day": "2027-01-15", "last_n": 9}
+    assert rule([], "2026-10-01", "2026-10-31") == (0, None)
+    assert rule([q4], "2026-09-26", "2026-12-14") == (0, None), "the same period again replaces the digest"
+    assert rule([q4], "2026-09-01", "2026-12-16") == (0, None)
+    assert rule([q4], "2026-12-14", "2027-01-15") == (1, None), "a period that begins on the last day joins"
+    assert rule([q4], "2026-12-15", "2027-01-15") == (1, None)
+    assert rule([q4, jan], "2026-12-14", "2027-02-15") == (1, None), "the quarter so far replaces last month's digest"
+    assert rule([q4, jan], "2027-01-15", "2027-02-15") == (2, None)
+    assert rule([q4, jan], "2026-09-26", "2027-02-15") == (0, None)
+    for periods, first, last in (([q4], "2026-11-01", "2027-01-15"), ([q4], "2026-09-01", "2026-10-15"),
+                                 ([q4], "2026-10-05", "2026-10-20"), ([q4], "2026-12-16", "2027-01-15"),
+                                 ([q4], "2026-08-01", "2026-08-31"), ([q4], "2027-01-15", "2026-12-14"),
+                                 ([q4], "October", "2027-01-15"), ([q4, jan], "2026-12-14", "2027-01-10"),
+                                 ([q4, jan], "2026-12-20", "2027-02-15"), ([q4, jan], "2026-09-26", "2026-12-14")):
+        assert rule(periods, first, last)[1], (first, last)
 
     a, b, c, d = tools.connect().execute(
         "select item, cast(coalesce(date, created) as varchar) from items where project = $1 and kind in ('pr', 'issue') "
         "order by item limit 4", [P]).fetchall()
 
-    assert stored() == ([], None)
+    assert stored() == ([], [])
     assert tools.digest_commit(P, "2026-10-01", "2026-10-31").startswith("Refused: nothing is staged")
     assert tools.digest_add(P, '{"news": []}').startswith("Refused")
     assert tools.digest_add(P, entries((a[0], "1999-01-01"))).startswith("Refused")
     assert tools.digest_add(P, entries(a, b)).startswith("Staged 2 entries")
-    assert stored() == ([], None), "staged entries are not in the digest"
+    assert stored() == ([], []), "staged entries are not in the digest"
     assert tools.digest_commit(P, "2026-10-01", "2026-10-31", "test").startswith("Committed 2 entries")
-    assert stored() == ([f"{P}-1", f"{P}-2"], ("2026-10-01", "2026-10-31", 2))
+    october = ("2026-10-01", "2026-10-31", 2)
+    assert stored() == ([f"{P}-1", f"{P}-2"], [october])
 
     assert tools.digest_add(P, entries(c)).startswith("Staged 1 entries")
     assert tools.digest_commit(P, "2026-10-15", "2026-11-15").startswith("Refused: the period")
     assert tools.digest_commit(P, "2026-11-05", "2026-11-30").startswith("Refused: the period")
-    assert stored() == ([f"{P}-1", f"{P}-2"], ("2026-10-01", "2026-10-31", 2)), "a refused commit changes nothing"
+    assert stored() == ([f"{P}-1", f"{P}-2"], [october]), "a refused commit changes nothing"
     assert "Test entry" in tools.digest_draft(P), "a refused commit keeps the staged entries"
 
     out = tools.digest_commit(P, "2026-11-01", "2026-11-30")
-    assert "2 older entries stay" in out, out
-    assert stored() == ([f"{P}-1", f"{P}-2", f"{P}-3"], ("2026-10-01", "2026-11-30", 3))
+    assert "2 older entries stay" in out and "replace" not in out, out
+    assert stored() == ([f"{P}-1", f"{P}-2", f"{P}-3"], [october, ("2026-11-01", "2026-11-30", 3)])
 
     tools.digest_add(P, entries(d))
+    out = tools.digest_commit(P, "2026-11-01", "2026-12-15")
+    assert "They replace 1 older entries. 2 older entries stay" in out, out
+    assert stored() == ([f"{P}-1", f"{P}-2", f"{P}-4"], [october, ("2026-11-01", "2026-12-15", 4)]), \
+        "a longer period from the same first day replaces that digest only"
+
+    tools.digest_add(P, entries(c))
     out = tools.digest_commit(P, "2026-09-26", "2026-12-16")
-    assert "They replace 3 older entries" in out, out
-    assert stored() == ([f"{P}-4"], ("2026-09-26", "2026-12-16", 4)), "an id is not used again"
+    assert "They replace 3 older entries" in out and "stay" not in out, out
+    assert stored() == ([f"{P}-5"], [("2026-09-26", "2026-12-16", 5)]), "an id is not used again"
 
     text = tools.digest(P, "headlines")
-    assert f"({P}-4)" in text and f"({P}-1)" not in text and "covered period 2026-09-26 to 2026-12-16" in text, text
-    assert tools.digest(P, f"{P}-4") == tools.digest(P, "4") == tools.digest(P), "one entry, by id or by number"
+    assert f"({P}-5)" in text and f"({P}-1)" not in text and "covered period 2026-09-26 to 2026-12-16" in text, text
+    assert tools.digest(P, f"{P}-5") == tools.digest(P, "5") == tools.digest(P), "one entry, by id or by number"
     assert tools.digest(P, "1-3") == f"No entry 1-3 for {P}."
-    assert tools.connect().execute("select item from digest_sources where id = $1", [f"{P}-4"]).fetchall() == [(d[0],)]
+    assert tools.connect().execute("select item from digest_sources where id = $1", [f"{P}-5"]).fetchall() == [(c[0],)]
     assert not list((store / "_digest" / P).glob("*.tmp")) and not (store / "_digest" / P / "draft.jsonl").exists()
 
 print("ok")
