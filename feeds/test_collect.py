@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Test of the collector without the network: which pull requests and issues a run stores."""
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import collect  # noqa: E402
+import common  # noqa: E402
+import text  # noqa: E402
 import update  # noqa: E402
 
 
@@ -72,7 +75,25 @@ def test_update_window():
     print("update window: from the last day that a run saw, to today")
 
 
+def test_github_address():
+    hit = text.GITHUB_ITEM.match
+    assert hit("https://github.com/vllm-project/vllm/pull/74523").groups() == ("vllm-project", "vllm", "pull", "74523")
+    assert hit("https://github.com/ggml-org/llama.cpp/issues/12#issuecomment-5").groups()[1:] == ("llama.cpp", "issues", "12")
+    for url in ('https://github.com/a"){viewer{login}}#/b/issues/1', "https://github.com/a/b/issues/1x",
+                "https://github.com/a/b/issues/@token", "https://github.com.example.org/a/b/issues/1",
+                "http://github.com/a/b/issues/1", "https://github.com/a/b/c/issues/1"):
+        assert not hit(url), url
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "token").write_text("abc\n")
+        os.environ["FEEDS_GH_TOKEN_FILE"] = str(Path(d) / "token")
+        assert common.gh_env()["GH_TOKEN"] == "abc"
+        del os.environ["FEEDS_GH_TOKEN_FILE"]
+        assert common.gh_env().get("GH_TOKEN") == os.environ.get("GH_TOKEN")
+    print("github address: only an issue or a pull request, and the token comes from the named file")
+
+
 if __name__ == "__main__":
     test_short_window()
     test_update_window()
+    test_github_address()
     print("ok")

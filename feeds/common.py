@@ -13,6 +13,15 @@ CLONES = ROOT / "feeds" / ".repo-clones"
 UA = "Mozilla/5.0 (inf-eco feeds, plain script)"
 
 
+def gh_env():
+    """The environment for gh: with the token of the file FEEDS_GH_TOKEN_FILE, for a machine where gh has no login."""
+    env = dict(os.environ)
+    token_file = os.environ.get("FEEDS_GH_TOKEN_FILE")
+    if token_file:
+        env["GH_TOKEN"] = Path(token_file).expanduser().read_text().strip()
+    return env
+
+
 def gh(path, **params):
     cmd = ["gh", "api", "-X", "GET", path]
     for k, v in params.items():

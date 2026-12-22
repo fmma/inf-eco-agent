@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from common import gh_env
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "feeds" / "store" / "_fetch" / "cache"
 LOG = ROOT / "feeds" / "store" / "_fetch" / "log.jsonl"
@@ -33,15 +35,20 @@ def get(url, timeout=60):
         return r.read().decode("utf-8", "replace")
 
 
+GITHUB_ITEM = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/(issues|pull)/(\d+)(?![\w.-])")
+
+
 def github(url):
     """Body and comments of a GitHub issue or pull request, with review summaries for a pull request."""
-    m = re.match(r"https://github\.com/([^/]+)/([^/]+)/(issues|pull)/(\d+)", url)
-    owner, name, kind, num = m.groups()
+    owner, name, kind, num = GITHUB_ITEM.match(url).groups()
     field = "pullRequest" if kind == "pull" else "issue"
     extra = "reviews(first:50){nodes{author{login} state submittedAt body}}" if kind == "pull" else ""
-    q = ('{repository(owner:"%s",name:"%s"){%s(number:%s){title state createdAt closedAt author{login} body '
-         'comments(first:100){totalCount nodes{author{login} createdAt body}} %s}}}' % (owner, name, field, num, extra))
-    r = subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True, text=True, check=True)
+    # the address comes from an agent, so its parts go in as variables and never into the query text
+    q = ('query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){%s(number:$number){'
+         'title state createdAt closedAt author{login} body '
+         'comments(first:100){totalCount nodes{author{login} createdAt body}} %s}}}' % (field, extra))
+    r = subprocess.run(["gh", "api", "graphql", "-f", f"query={q}", "-f", f"owner={owner}", "-f", f"name={name}",
+                        "-F", f"number={num}"], capture_output=True, text=True, check=True, env=gh_env())
     d = json.loads(r.stdout)["data"]["repository"][field]
     out = [f"# {d['title']}", f"{d['state']}, opened {d['createdAt']} by {(d['author'] or {}).get('login')}, closed {d['closedAt']}",
            "", d["body"] or ""]
@@ -64,7 +71,7 @@ def fetch(url, who="agent", refresh=False):
         text = path.read_text()
     else:
         try:
-            text = github(url) if re.match(r"https://github\.com/[^/]+/[^/]+/(issues|pull)/\d+", url) else page_text(get(url))
+            text = github(url) if GITHUB_ITEM.match(url) else page_text(get(url))
         except Exception as e:
             text = f"Could not fetch {url}: {type(e).__name__}: {str(e)[:200]}"
         path.write_text(text)

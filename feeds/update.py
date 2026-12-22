@@ -22,6 +22,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from common import gh_env  # noqa: E402
+
 STORE = HERE / "store"
 
 
@@ -39,14 +42,6 @@ def window(project, today):
 
 def runs(project):
     return {p.name for p in (STORE / project).glob("*") if p.is_dir()}
-
-
-def collector_env():
-    env = dict(os.environ)
-    token_file = os.environ.get("FEEDS_GH_TOKEN_FILE")
-    if token_file:
-        env["GH_TOKEN"] = Path(token_file).expanduser().read_text().strip()
-    return env
 
 
 def collect(project, days, env):
@@ -72,7 +67,7 @@ def main():
     except OSError:
         sys.exit("Another update is running.")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    env, faults, written = collector_env(), {}, 0
+    env, faults, written = gh_env(), {}, 0
     for project in names or known:
         days = window(project, today)
         if not days:
