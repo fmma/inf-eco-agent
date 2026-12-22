@@ -74,6 +74,8 @@ A caller sends values, never SQL: every tool runs fixed statements with the valu
 | `count` | Counts and sums of items, pull requests or issues, grouped by up to two columns. |
 | `ranking` | The pull requests or issues with the most comments, reactions or changed lines. |
 
+`item` and `items` also give `author_commit_domains`: the mail domains of the commits in the merged pull requests of the author, with the number of commits. The field is a hint to the employer of the author and no more. Many authors commit from a private address, and an author with no merged pull request in the store has no such field.
+
 The tools were checked against the 142 distinct SQL statements that the digest agents ran for the December 2026 edition. All but four map to a tool. The four are counts of how often a word occurs inside one text, line counts per commit, the list of project members, and word counts of posts.
 
 The guardrails are inside the server, because nothing but a forwarding web server stands in front of it:

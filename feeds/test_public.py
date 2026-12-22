@@ -96,6 +96,11 @@ async def tools_over_http(url):
             print(f"--- {name} {args}\n{text[:260]}")
         err, text = await call(s, "count", {"table": "prs", "project": "DeepInfer", "date_field": "created",
                                             "since": "2026-09-26", "group_by": "state"})
+        err, text = await call(s, "item", {"project": "vLLM", "item": "pr/74523"})
+        assert not err and "author_commit_domains: intel.com (" in text, text[:400]
+        err, text = await call(s, "items", {"project": "vLLM", "ids": "pr/74523 pr/71409 nope/1"})
+        assert not err and text.count("author_commit_domains: ") == 2, text[:900]
+        print("author hint: item and items give the mail domains of the commits of an author's merged pull requests")
         bad = [("search", {"text": "x'; drop table items; --"}), ("search", {"text": "a"}),
                ("digest", {"project": "vLLM' or '1'='1"}), ("digest_entry", {"id": "1; select 1"}),
                ("count", {"table": "items; drop table items"}), ("count", {"group_by": "project, (select 1)"}),
