@@ -69,7 +69,8 @@ async def call(s, name, args):
 async def tools_over_http(url):
     async with streamable_http_client(url) as (r, w), ClientSession(r, w) as s:
         await s.initialize()
-        names = sorted(t.name for t in (await s.list_tools()).tools)
+        described = {t.name: t.description for t in (await s.list_tools()).tools}
+        names = sorted(described)
         assert names == ["about", "body", "count", "digest", "digest_entry", "item", "items", "projects", "ranking", "search",
                          "timeline"], names
         ok = [("about", {}), ("projects", {}), ("digest", {"project": "LMCache", "since": "2026-12-01"}),
@@ -90,6 +91,8 @@ async def tools_over_http(url):
               ("item", {"project": "MFlashKV", "item": "pr/8"}), ("item", {"project": "vLLM", "item": "issue/61024"}),
               ("ranking", {"table": "issues", "by": "reactions", "since": "2026-09-26"}),
               ("ranking", {"table": "prs", "by": "comments", "project": "LMCache", "state": "merged"})]
+        assert "inside a longer word" in described["search"], described["search"]
+        assert all("author_role is the relation" in described[x] for x in ("item", "count")), described["item"]
         for name, args in ok:
             err, text = await call(s, name, args)
             assert not err and text and len(text) <= ps.MAX_CHARS + 200, (name, args, text[:300])

@@ -223,7 +223,8 @@ async def search(text: str = "", any: str = "", pattern: str = "", project: str 
     of the item, and below it the place in the text where the match is.
     text: words that must all occur (up to five). any: words of which at least one must occur (up to ten), for
     example `samsung opends aisio nvme`. pattern: a regular expression (RE2 syntax), which needs a project.
-    Case does not matter. Give at least one of the three.
+    Case does not matter. A word also matches inside a longer word: `gds` finds `cugds`. Give at least one of
+    the three.
     Optional limits: project, kind (pr, issue, release, post, discussion, commit), state (OPEN, CLOSED, MERGED),
     since and until as YYYY-MM-DD, titles_only (search the titles and not the texts, which is fast).
     The first line gives the number of all hits. limit is at most 50. offset gives the next page."""
@@ -382,6 +383,9 @@ async def item(project: str, item: str) -> str:
     """Everything stored about one item: its facts, its latest state, its dated events with who did them, the
     edits of its text (kept for pinned issues such as roadmaps), its links to other items and the files it
     touches. item as the lines give it, for example pr/6254, issue/7274 or release/v0.35.0.
+    author_role is the relation of the author to the repository as GitHub gives it: MEMBER (of the organisation
+    that owns the repository), COLLABORATOR (invited to it), CONTRIBUTOR (has an earlier commit in it) or NONE.
+    It does not say who employs the author.
     author_commit_domains gives the mail domains of the commits in the merged pull requests of the author in this
     store, with the number of commits. It is a hint to the employer and no more: many authors commit from a
     private address, and the field is absent when the store has no merged pull request of the author."""
@@ -465,7 +469,8 @@ async def count(table: str = "items", group_by: str = "project", sum: str = "", 
     """Count items, pull requests or issues, grouped by up to two columns.
     table: items (everything, with kind and the mail domain of commit authors), prs or issues (with state).
     group_by, comma separated: project, month, author, and for items kind, author_domain; for prs state, base,
-    author_role, label; for issues state, reason, author_role, label.
+    author_role, label; for issues state, reason, author_role, label. author_role is the relation of the author
+    to the repository and not the employer (see `item`).
     sum adds the sum of one number per group: for prs additions, deletions, files, comments or reviews; for issues
     comments or reactions.
     Limits: project, kind (items), state (prs, issues: OPEN, CLOSED, MERGED), author_domain (items, for example
