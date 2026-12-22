@@ -68,7 +68,7 @@ async def call(s, name, args):
 
 async def tools_over_http(url):
     async with streamable_http_client(url) as (r, w), ClientSession(r, w) as s:
-        await s.initialize()
+        hello = await s.initialize()
         described = {t.name: t.description for t in (await s.list_tools()).tools}
         names = sorted(described)
         assert names == ["about", "body", "count", "digest", "digest_entry", "item", "items", "projects", "ranking", "search",
@@ -92,6 +92,8 @@ async def tools_over_http(url):
               ("ranking", {"table": "issues", "by": "reactions", "since": "2026-09-26"}),
               ("ranking", {"table": "prs", "by": "comments", "project": "LMCache", "state": "merged"})]
         assert "inside a longer word" in described["search"], described["search"]
+        for text in (hello.instructions, described["search"]):  # the digests are the short way in
+            assert "read `digest` first" in " ".join(text.split()), text
         assert all("author_role is the relation" in described[x] for x in ("item", "count")), described["item"]
         for name, args in ok:
             err, text = await call(s, name, args)

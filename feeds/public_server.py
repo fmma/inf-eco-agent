@@ -51,11 +51,12 @@ window of days, with facts as the source gives them (dates, states, authors, lab
 On top of the facts there are two judgments by agents: a grade per item (keep, unsure, toss: does it say where
 the project is going) and a digest per project (one entry per piece of news, with its source items).
 
-How to use it. `projects` shows what is covered. `digest` gives the headlines of a project and `digest_entry`
-one entry with its sources. `timeline` lists the items of a project by date, one line each. `search` finds
-items by words or a pattern in the title or the text, with the place of the match. `items` gives several items
-at once, one line each, with the start of their texts if asked. `item` and `body` give one item in full.
-`count` counts or sums items, pull requests or issues by project, state, month, author and more. `ranking`
+How to use it. `projects` shows what is covered. For a question about what happened in a project, read `digest`
+first. It gives the headlines of a project, and `digest_entry` gives one entry with its sources. Use `timeline`
+and `search` for what a digest does not cover. `timeline` lists the items of a project by date, one line each.
+`search` finds items by words or a pattern in the title or the text, with the place of the match. `items` gives
+several items at once, one line each, with the start of their texts if asked. `item` and `body` give one item in
+full. `count` counts or sums items, pull requests or issues by project, state, month, author and more. `ranking`
 lists the pull requests or issues with the most comments, reactions or changed lines.
 
 What to keep in mind.
@@ -220,7 +221,8 @@ def words_of(text, most, what):
 async def search(text: str = "", any: str = "", pattern: str = "", project: str = "", kind: str = "", state: str = "",
                  since: str = "", until: str = "", titles_only: bool = False, limit: int = 20, offset: int = 0) -> str:
     """Items found by their title or their stored text, newest first. Each hit is one header line with the address
-    of the item, and below it the place in the text where the match is.
+    of the item, and below it the place in the text where the match is. For a question about what happened in a
+    project, read `digest` first. A search finds what a digest does not cover.
     text: words that must all occur (up to five). any: words of which at least one must occur (up to ten), for
     example `samsung opends aisio nvme`. pattern: a regular expression (RE2 syntax), which needs a project.
     Case does not matter. A word also matches inside a longer word: `gds` finds `cugds`. Give at least one of
