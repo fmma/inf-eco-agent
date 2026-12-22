@@ -1,11 +1,7 @@
-NO_HYPE is not warranted — there are fresh, genuine multi-week trends here (I'm framing them by their Nov→Dec trajectories rather than the Dec 21 batch-refresh spike that lifted nearly every citation count at once). The previously-reported papers (HiSparse, HERMES, Fast KV Compaction, Gated DeltaNet-2, LoopSpec) have all gone flat since Dec 20, so I'll skip them and surface new movers.
+Reading past the Dec 21 batch-refresh (which lifted most citation counts at once), one repo is genuinely accelerating and one citation trajectory the field should note.
 
-**[DFlash](https://arxiv.org/abs/2602.06036) has hardened into the reference for diffusion speculative decoding — 202 → 294 citations since Nov 12, influential citations 80 → 125.** Over 40% of its citations are flagged influential; block-diffusion drafting is now load-bearing for the field.
+**[DMTP](https://arxiv.org/abs/2611.37561) is the standout fresh mover — its repo tripled from 75 to 221 GitHub stars since Dec 5, with +61 in just the last three days (Dec 19 → 22).** "A better first token for block drafting via MTP" is being picked up fast; the speculative-decoding tooling race keeps minting new stars.
 
-**[DSpark](https://arxiv.org/abs/2607.05147) rides the same wave — 84 → 128 citations since mid-Nov (influential 41 → 62).** DeepSeek's confidence-scheduled semi-autoregressive decoding is the second pillar of the diffusion/semi-AR speculative-decoding citation surge.
+**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) has quietly become the most-cited inference paper in the set — 191 → 398 citations (influential 8 → 32) from Nov 9 to Dec 17, now leveling off near 400 (HF upvotes 174 → 218).** DeepSeek's KV-cache-compression report is the reference the whole compression line is chasing — bigger than any single diffusion-spec-decoding paper, and it slipped past last week's watch.
 
-**[TraceLab](https://arxiv.org/abs/2606.30560) broke into reference territory — 40 → 71 citations since Nov 12, influential 13 → 19.** Coding-agent workload characterization is compounding as serving research chases agentic traffic.
-
-**[Evolving Infra](https://arxiv.org/abs/2611.12304)'s repo is catching fire — 72 GitHub stars (Nov 17) → 453 (Dec 17), more than doubling from 220 in a single week.** Agent-adaptive serving at relevance-95 is the systems-side name to watch.
-
-**[StreamingVLM](https://arxiv.org/abs/2510.09608) keeps the streaming-video line hot — 114 → 166 citations since Nov 12**, extending the same momentum that carried HERMES last week.
+**The Nov-batch flagships compound off-cycle:** [FlashAttention-4](https://arxiv.org/abs/2603.05451) (120 → 158, influential 31) and [Mamba-3](https://arxiv.org/abs/2603.15569) (140 → 178, influential 35) each added ~38 citations in a month — now load-bearing references rather than hype.
