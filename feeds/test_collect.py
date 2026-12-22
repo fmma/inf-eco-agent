@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import collect  # noqa: E402
+import update  # noqa: E402
 
 
 def pr(number, created, closed=None):
@@ -57,6 +58,21 @@ def test_short_window():
     print("short window: a run stores its window, and the older items of the covered period that changed")
 
 
+def test_update_window():
+    with tempfile.TemporaryDirectory() as d:
+        update.STORE = Path(d)
+        for run, end, seen in (("a", "2026-12-16", "2026-12-14T09:00:00Z"), ("b", "2026-12-16", "2026-12-16T08:00:00Z"),
+                               ("c", "2026-12-31", "2026-12-18T08:00:00Z")):
+            (Path(d) / "P" / run).mkdir(parents=True)
+            (Path(d) / "P" / run / "streams.jsonl").write_text(json.dumps({"end": end, "observed_at": seen}) + "\n")
+            last = update.window("P", "2026-12-22")
+        # the last run was made on the 18th with a window to the 31st, so the 18th is read again
+        assert last == ("2026-12-18", "2026-12-22"), last
+        assert update.window("Q", "2026-12-22") is None
+    print("update window: from the last day that a run saw, to today")
+
+
 if __name__ == "__main__":
     test_short_window()
+    test_update_window()
     print("ok")

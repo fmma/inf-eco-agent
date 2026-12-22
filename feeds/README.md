@@ -7,6 +7,7 @@ The feeds store holds the whole public activity of a set of open source projects
 | File | What it does |
 |------|--------------|
 | `collect.py` | Collects the streams of one project for a window of days into the store. |
+| `update.py` | The daily update: collects what is new for every project, then builds the public copy. |
 | `run_agent.py` | Runs the grader and the digest agent, one `claude -p` run each. |
 | `tools.py`, `views.sql` | The tools over the store, and the DuckDB views that read its files. |
 | `store.sh`, `store.py` | The tools on the command line. |
@@ -32,11 +33,22 @@ The data is not in git. `feeds/store` is a directory or a link to one. `feeds/.r
 bash feeds/store.sh schema                         # what the store holds
 bash feeds/store.sh digest vLLM headlines          # the digest of one project
 python feeds/collect.py 2026-09-26 2026-12-15 vLLM # collect a window of days
+python feeds/update.py                             # collect what is new for every project, build the public copy
 python feeds/run_agent.py chain vLLM               # grade what has no grade, then write the digest
 python feeds/run_agent.py status                   # lines, grades and digest entries per project
 ```
 
 The usage text at the top of `store.py`, `collect.py` and `run_agent.py` gives every command.
+
+## Daily update
+
+`update.py` collects every project from the last day that its runs cover to today, and then builds the public copy. Run it once a day, for example from a systemd timer. It needs no agents. A project with no run yet is not collected: give it its first window by hand with `collect.py`.
+
+A run with a short window also stores the older pull requests and issues that changed, so their state stays up to date.
+
+Two settings come from the environment. `FEEDS_GH_TOKEN_FILE` is a file with a GitHub token, for a machine where `gh` has no login. Only the collector gets the token. `FEEDS_PUBLIC_OUT` is where the public copy goes.
+
+Grading and digests are not part of the daily update. They run once a month with `run_agent.py chain`.
 
 ## Tests
 
