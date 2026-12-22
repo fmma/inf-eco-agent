@@ -9,6 +9,7 @@ The feeds store holds the whole public activity of a set of open source projects
 | `collect.py` | Collects the streams of one project for a window of days into the store. |
 | `update.py` | The daily update: collects what is new for every project, then builds the public copy. |
 | `run_agent.py` | Runs the grader and the digest agent, one `claude -p` run each. |
+| `agent_server.py` | The tools of one agent, as an MCP server that is bound to one project and one period. |
 | `tools.py`, `views.sql` | The tools over the store, and the DuckDB views that read its files. |
 | `store.sh`, `store.py` | The tools on the command line. |
 | `mcp_server.py` | The read tools as an MCP server over stdio. |
@@ -46,9 +47,15 @@ The usage text at the top of `store.py`, `collect.py` and `run_agent.py` gives e
 
 A run with a short window also stores the older pull requests and issues that changed, so their state stays up to date.
 
-Two settings come from the environment. `FEEDS_GH_TOKEN_FILE` is a file with a GitHub token, for a machine where `gh` has no login. Only the collector gets the token. `FEEDS_PUBLIC_OUT` is where the public copy goes.
+Two settings come from the environment. `FEEDS_GH_TOKEN_FILE` is a file with a GitHub token, for a machine where `gh` has no login. The collector gets the token, and so does the `fetch` tool in the server of an agent. An agent cannot read it. `FEEDS_PUBLIC_OUT` is where the public copy goes.
 
 Grading and digests are not part of the daily update. They run once a month with `run_agent.py chain`.
+
+## Agents
+
+`run_agent.py` starts each agent as one `claude -p` run with no built-in tools: no shell, no file access, no web. The agent gets the tools of `agent_server.py` and no others. That server is bound to one project and one period. A grader reads and grades the timeline of that period. A digest agent reads the store, and stages and commits the digest of that period.
+
+The texts that an agent reads are written by third parties, so the tools are narrow. SQL from an agent reads the files of the store and nothing else. `fetch` reads issues and pull requests on github.com and nothing else.
 
 ## Tests
 
@@ -56,11 +63,12 @@ Grading and digests are not part of the daily update. They run once a month with
 python feeds/test_collect.py
 python feeds/test_timeline.py
 python feeds/test_digest.py
+python feeds/test_agents.py
 python feeds/test_mcp.py
 python feeds/test_public.py
 ```
 
-The first test needs nothing. The next three read a store, so they need `feeds/store`. The last needs the public copy.
+The first test needs nothing. The next four read a store, so they need `feeds/store`. The last needs the public copy.
 
 ## Public server
 

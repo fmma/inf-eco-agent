@@ -74,6 +74,7 @@ prs and issues (with latest state), bases (branches that pull requests target), 
 per item), body_edits, dir_churn, top_share, org_repos. Dates are UTC. A commit links to its pull request through
 items.pr or links."""
 
+LOCKED = False  # True in the server of an agent: SQL then reads the files of the store and nothing else
 READ_ONLY = re.compile(r"^\s*(select|with|describe|show|summarize|from)\b", re.I)
 FORBIDDEN = re.compile(r"\b(copy|attach|detach|install|load|export|import|create|insert|update|delete|drop|alter|pragma|set|call)\b", re.I)
 
@@ -102,6 +103,11 @@ def connect():
     con.execute(f"create or replace view digest as select project || '-' || n as id, * from ({src})")
     con.execute("create or replace view digest_sources as select project, id, unnest(sources) as item from digest")
     con.execute(f"create or replace view digest_covered as {cov}")
+    if LOCKED:  # a project directory can be a link, and DuckDB follows links before it checks
+        dirs = sorted({str(d.resolve()) for d in [STORE, *STORE.iterdir()] if d.is_dir()})
+        con.execute("set allowed_directories = [" + ", ".join("'" + d.replace("'", "''") + "'" for d in dirs) + "]")
+        con.execute("set enable_external_access = false")
+        con.execute("set lock_configuration = true")
     return con
 
 
@@ -502,7 +508,7 @@ def digest_add(project, text):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text("".join(json.dumps(x) + "\n" for x in staged))
     return (f"Staged {len(out)} entries" + (f" ({replaced} replaced a staged entry with the same headline)" if replaced else "")
-            + f". {len(staged)} staged in all. Nothing is in the digest before: digest {project} commit")
+            + f". {len(staged)} staged in all. Nothing is in the digest before the commit.")
 
 
 def digest_draft(project):
@@ -516,7 +522,7 @@ def digest_draft(project):
 def digest_drop(project, k):
     f, staged = _draft(project)
     if not str(k).isdigit() or not 1 <= int(k) <= len(staged):
-        return f"No staged entry {k}. See: digest {project} draft"
+        return f"No staged entry {k}. The draft has {len(staged)}."
     gone = staged.pop(int(k) - 1)
     f.write_text("".join(json.dumps(x) + "\n" for x in staged))
     return f"Dropped: {gone['headline']}. {len(staged)} staged in all."
@@ -549,24 +555,27 @@ def digest_commit(project, first, last, digester=""):
     return (f"Committed {len(new)} entries for {project} ({project}-{new[0]['n']} to {project}-{new[-1]['n']}, "
             f"{sum(len(x['sources']) for x in new)} sources) for the period {first} to {last}."
             + (f" They replace {len(old) - len(kept)} older entries." if len(old) > len(kept) else "")
-            + (f" {len(kept)} older entries stay." if kept else "") + f" Print the digest with: digest {project}")
+            + (f" {len(kept)} older entries stay." if kept else ""))
 
 
 SOURCE_STATE = {"MERGED": "merged", "MERGED_OUTSIDE": "merged outside GitHub", "OPEN": "open", "CLOSED": "closed"}
 
 
-def digest(project, which=""):
-    """The digest of a project as text: all of it, `headlines`, one entry (7 or NIXL-7) or a range of numbers (1-10)."""
+def digest(project, which="", first=""):
+    """The digest of a project as text: all of it, `headlines`, one entry (7 or NIXL-7) or a range of numbers (1-10).
+    With first, only the digests that begin on that day or later."""
     global CON
     CON = CON or connect()
+    cov = _periods(project)
+    below = max([0] + [p["last_n"] for p in cov if first and p["first_day"] < str(first)])
+    cov = [p for p in cov if p["last_n"] > below]
     rows = CON.execute("select n, cast(date as varchar), headline, state, what, sources from digest "
-                       "where project = $1 order by date, n", [project]).fetchall()
+                       "where project = $1 and n > $2 order by date, n", [project, below]).fetchall()
     if not rows:
         return f"No digest is stored for {project}."
-    cov = _periods(project)
     head = f"# {project}: {len(rows)} entries" + (f", covered period {cov[0]['first_day']} to {cov[-1]['last_day']}" if cov else "")
     if which == "headlines":
-        return "\n".join([head + f". `digest {project} N` gives entry {project}-N in full, `digest {project} N-M` a range.", ""]
+        return "\n".join([head + f". Ask for N to get entry {project}-N in full, and for N-M to get a range.", ""]
                          + [f"- {d}  {h}  [{s}]  ({project}-{n})" for n, d, h, s, *_ in rows])
     if which:
         m = re.fullmatch(r"(\d+)(?:-(\d+))?", str(which).removeprefix(project + "-"))

@@ -4,30 +4,26 @@ You make a digest of the news of the open source project <project> (<about>) for
 
 The report is for readers at executive level. They follow the LLM inference ecosystem, not this project. The digest holds what is newsworthy at that level: what changes where the project is going, what it can do for whom, and who it works with. A feature that matters only to people who already use the project is not news.
 
-Some subjects weigh more than others in this report. They are listed in the file `focus.md`, in the same directory as this task description. Read that file now, with the Read tool. You do not leave out news about those subjects, also when it is small or not finished.
+Some subjects weigh more than others in this report. They are listed at the end of this task description, under "What weighs more in the report". You do not leave out news about those subjects, also when it is small or not finished.
 
 ## Your source
 
-A local store that holds every item of the project for the quarter (commits, pull requests, issues, releases, blog posts, repositories), with facts only. You reach it through one command:
-
-    <store> SUBCOMMAND ...
-
-Subcommands:
+A local store that holds every item of the project for the quarter (commits, pull requests, issues, releases, blog posts, repositories), with facts only. You reach it through these tools, and you have no others:
 
 - `schema`: what the store holds, its tables and views.
-- `timeline <project> PAGE keep,unsure`: one page of the timeline. Every item is one header line, in date order. Always pass `keep,unsure` as the last argument (see below).
-- `line <project> N`: the full item of timeline line N.
-- `query "SQL" [limit]`: one read-only SQL statement (DuckDB), over all items.
-- `item ITEM_ID <project>`: one item with its snapshots, events, links and paths. Example id: pr/2817.
-- `body ITEM_ID <project>`: the text of an item.
-- `fetch URL`: a web page, or a GitHub issue or pull request with its comments. Use it on need only.
+- `timeline`: one page of the timeline, by its page number. Every item is one header line, in date order.
+- `line`: the full item of a timeline line, by its number.
+- `query`: one read-only SQL statement (DuckDB), over all items.
+- `item`: one item with its snapshots, events, links and paths, by its id. Example id: pr/2817.
+- `body`: the text of an item, by its id.
+- `fetch`: an issue or a pull request on github.com with its comments, by its address. Use it on need only.
 
-About the timeline you read: a grader has gone through all header lines of the project and left out the lines that it judged to say nothing about direction (bug fixes and refactorings that point nowhere, CI upkeep, dependency bumps, unrelated blog posts). With `keep,unsure` you get the lines that are left. A `?` marks a line the grader was unsure about. The items that were left out are still in the store, and your queries see them.
+About the timeline you read: a grader has gone through all header lines of the project and left out the lines that it judged to say nothing about direction (bug fixes and refactorings that point nowhere, CI upkeep, dependency bumps, unrelated blog posts). You get the lines that are left. A `?` marks a line the grader was unsure about. The items that were left out are still in the store, and your queries see them.
 
 ## Steps
 
-1. Run `schema` and read it.
-2. Read the whole timeline (`keep,unsure`), every page, in order, before you form a view. Do not skip a page and do not stop early. The timeline gives you the header line of every item. Read no item texts in this step.
+1. Call `schema` and read it.
+2. Read the whole timeline, every page, in order, before you form a view. Do not skip a page and do not stop early. The timeline gives you the header line of every item. Read no item texts in this step.
 3. Decide what the news is. Then read the text of an item only where you need it: to understand a piece of news, or to check what you write about it. Do not read the texts of all items.
 4. Write the digest and hand it in.
 
@@ -43,29 +39,25 @@ One entry per piece of news. Each entry has these five fields:
 
 ## How you hand in
 
-Hand in the entries with the `digest` subcommand. You can hand in one entry or many in one call, as you see fit:
+Hand in the entries with the tool `digest_add`. It takes `entries`, a list. You can hand in one entry or many in one call, as you see fit.
 
-    <store> digest <project> add <<'JSON'
-    {"entries": [ ... ]}
-    JSON
+Example of `entries` with one entry (an invented project, for the shape only):
 
-Example with one entry (an invented project, for the shape only):
-
-    {"entries": [
+    [
       {"date": "2026-10-03",
        "headline": "The in-memory cache gets a disk tier",
        "state": "Released in 2.4.0",
        "what": "A roadmap issue proposed a disk tier under the in-memory cache. It was built in four pull requests and announced in a blog post. The old spill-to-file option was removed. Compression for the tier is still open.",
        "sources": ["issue/412", "pr/430", "pr/441", "pr/447", "pr/452", "pr/455", "https://example.org/blog/a-disk-tier-for-the-cache", "release/2.4.0", "pr/470"]}
-    ]}
+    ]
 
-The command checks every entry of the call. It answers "Staged ..." or "Refused" with a list of faults. When it refuses, nothing of that call was staged: correct the faults and hand in those entries again. Entries staged by earlier calls stay. An entry with the same headline as a staged entry replaces it.
+The tool checks every entry of the call. It answers "Staged ..." or "Refused" with a list of faults. When it refuses, nothing of that call was staged: correct the faults and hand in those entries again. Entries staged by earlier calls stay. An entry with the same headline as a staged entry replaces it.
 
-    <store> digest <project> draft          lists what is staged, with a number per entry
-    <store> digest <project> drop N         removes staged entry N
-    <store> digest <project> commit --period <start> <last> --digester <digester>
+- `digest_draft` lists what is staged, with a number per entry.
+- `digest_drop` removes one staged entry, by that number.
+- `digest_commit` puts the staged entries in the store as the digest of <start> to <last>.
 
-Finish with `commit`, with the period exactly as written above. The period ends on <last>, the last day that the collected data can cover. Nothing is in the digest before that. The commit puts your entries in place of the entries that an earlier digest of the same period left in the store, so hand in the whole digest, not an addition to an old one.
+Finish with `digest_commit`. Nothing is in the digest before that. The period ends on <last>, the last day that the collected data can cover. The commit puts your entries in place of the entries that an earlier digest of the same period left in the store, so hand in the whole digest, not an addition to an old one.
 
 ## Plain words
 
@@ -77,5 +69,7 @@ Do not count lines or features. Write plain and objective technical English, wit
 
 Your final message is read by the person who runs this step, so make it complete:
 
-1. The answer of `digest <project> commit`.
-2. Notes, kept short: how many timeline pages and lines you read, what you fetched from the web and why, what you are unsure of, and what was hard.
+1. The answer of `digest_commit`.
+2. Notes, kept short: how many timeline pages and lines you read, what you fetched and why, what you are unsure of, and what was hard.
+
+<focus>

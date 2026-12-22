@@ -8,7 +8,7 @@ so it is read again. A project that fails does not stop the others. The copy is 
 The exit code is 1 when a project or a stream failed.
 
 Settings from the environment:
-  FEEDS_GH_TOKEN_FILE  a file with a GitHub token. Only the collector gets the token.
+  FEEDS_GH_TOKEN_FILE  a file with a GitHub token, for the collector
   FEEDS_PUBLIC_OUT     where the public copy goes (default feeds/public/feeds.duckdb)
 """
 import fcntl

@@ -3,12 +3,16 @@
 
 Usage: python run_agent.py grader PROJECT PAGES     PAGES as "1 to 7", grades those pages
        python run_agent.py digest PROJECT           writes the digest from the kept and unsure lines
+       python run_agent.py checker PROJECT          checks the digest against its sources and the timeline
        python run_agent.py chain PROJECT...         per project: grade what has no grade yet, then the digest
        python run_agent.py status                   lines, grades and digest entries per project
 
-Each run leaves its answer and its usage in feeds/store/_runs/PROJECT/.
+An agent has no shell and reads no files. Its only tools are those of agent_server.py, which is bound to the
+project and the period. Each run leaves its answer and its usage in feeds/store/_runs/PROJECT/.
 """
 import json
+import os
+import re
 import subprocess
 import sys
 import threading
@@ -22,7 +26,8 @@ import tools  # noqa: E402
 
 ROOT = tools.ROOT
 PROMPTS = ROOT / "feeds" / "prompts"
-STORE_CMD = str(Path(__file__).resolve().parent / "store.sh")
+SERVER = Path(__file__).resolve().parent / "agent_server.py"
+SERVER_ENV = ("PATH", "HOME", "LD_LIBRARY_PATH", "PYTHONDONTWRITEBYTECODE", "FEEDS_GH_TOKEN_FILE")  # what the server gets
 MODEL = "opus"
 PAGES_PER_GRADER = 10
 DIGEST_MAX_LINES = 8000  # more kept and unsure lines than one digest agent should read (the context window is 1,000,000 tokens)
@@ -46,14 +51,21 @@ def facts(project):
             "last": min(str(end), run_id[:10])}
 
 
-def prompt_for(role, project, pages=""):
+def prompt_for(role, project, f, pages=""):
     conf = tomllib.loads((ROOT / "feeds" / "projects.toml").read_text())[project]
     text = (PROMPTS / f"{role}.md").read_text()
-    values = {"project": project, "about": conf["about"], "store": STORE_CMD, "pages": pages,
-              "grader": f"{MODEL}-grader", "digester": f"{MODEL}-digest", **facts(project)}
-    for key, value in values.items():
+    focus = re.sub(r"(?m)^# ", "## ", (PROMPTS / "focus.md").read_text() + "\n" + (PROMPTS / "site-projects.md").read_text())
+    for key, value in {"project": project, "about": conf["about"], "pages": pages, **f, "focus": focus.strip()}.items():
         text = text.replace(f"<{key}>", value)
-    return f"This task description is the file {PROMPTS / (role + '.md')}.\n\n" + text
+    return text
+
+
+def server_for(role, project, f):
+    """The MCP configuration of one agent: a server of its own, bound to the project and the period."""
+    return json.dumps({"mcpServers": {"feeds": {
+        "command": sys.executable,
+        "args": [str(SERVER), role, project, f["start"], f["last"], f"{MODEL}-{role}"],
+        "env": {k: os.environ[k] for k in SERVER_ENV if k in os.environ}}}})
 
 
 def run(role, project, pages=""):
@@ -64,11 +76,12 @@ def run(role, project, pages=""):
     name = f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')}-{role}" + (f"-{pages.replace(' ', '')}" if pages else "")
     with SLOTS:
         say("start", tag)
-        t0 = time.time()
-        try:
-            p = subprocess.run(["claude", "-p", prompt_for(role, project, pages), "--model", MODEL, "--output-format", "json",
-                                "--tools", "Bash,Read", "--allowedTools", "Bash,Read"],
-                               cwd=ROOT, capture_output=True, text=True, timeout=3600)
+        t0, f = time.time(), facts(project)
+        try:  # in the directory of the run records, where no instruction file of a repository applies
+            p = subprocess.run(["claude", "-p", prompt_for(role, project, f, pages), "--model", MODEL,
+                                "--output-format", "json", "--restricted", "--tools", "", "--strict-mcp-config",
+                                "--mcp-config", server_for(role, project, f), "--allowedTools", "mcp__feeds"],
+                               cwd=out, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3600)
             raw = p.stdout
         except subprocess.TimeoutExpired:
             say("TIMEOUT", tag)
@@ -166,6 +179,8 @@ if __name__ == "__main__":
         sys.exit(0 if run("grader", args[0], args[1]) else 1)
     elif cmd == "digest" and len(args) == 1:
         sys.exit(0 if digest(args[0]) else 1)
+    elif cmd == "checker" and len(args) == 1:
+        sys.exit(0 if run("checker", args[0]) else 1)
     elif cmd == "chain" and args:
         workers = [threading.Thread(target=chain, args=(p,)) for p in args]
         for w in workers:
