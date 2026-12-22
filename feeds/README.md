@@ -41,12 +41,13 @@ The usage text at the top of `store.py`, `collect.py` and `run_agent.py` gives e
 ## Tests
 
 ```bash
+python feeds/test_collect.py
 python feeds/test_digest.py
 python feeds/test_mcp.py
 python feeds/test_public.py
 ```
 
-The first two tests read a store, so they need `feeds/store`. The third needs the public copy.
+The first test needs nothing. The next two read a store, so they need `feeds/store`. The last needs the public copy.
 
 ## Public server
 

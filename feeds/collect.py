@@ -15,6 +15,10 @@ Each run writes a new directory feeds/store/<project>/<run>/ with one JSON Lines
   streams    per stream: items stored, and the count that the source reports
 Runs are never edited. Facts are written once, snapshots on every run. feeds/views.sql reads
 all runs. When the format of a row changes, delete the project's directory and collect again.
+
+A run reads the pull requests and issues that changed since START. It stores those created or closed in the
+window, and also those created or closed in the period that earlier runs cover. So a run with a short window
+keeps the state of the older items up to date.
 """
 import hashlib
 import html
@@ -91,6 +95,8 @@ class Run:
             for line in f.open():
                 b = json.loads(line)
                 self.known[b["item"]] = b["sha256"]
+        starts = [json.loads(line)["start"] for f in (STORE / key).glob("*/streams.jsonl") for line in f.open()]
+        self.first = min(starts + [start])  # the first day that the store covers for this project
         self.texts = {}  # item -> (prefix, repo, text) of GitHub items, to find mentions
         self.pinned = {}  # pinned issue -> body
         self.scope(p["repo"], "", p.get("clone"))
@@ -122,6 +128,10 @@ class Run:
 
     def inside(self, ts):
         return ts is not None and self.start <= ts[:10] <= self.end
+
+    def held(self, ts):
+        """Inside the window, or inside the period that earlier runs cover."""
+        return ts is not None and self.first <= ts[:10] <= self.end
 
     # --- git -----------------------------------------------------------------------------------
     def commits(self):
@@ -164,11 +174,14 @@ class Run:
              'author{login} authorAssociation mergedBy{login} additions deletions changedFiles baseRefName '
              'mergeCommit{oid} labels(first:15){nodes{name}} comments{totalCount} reviews{totalCount} '
              'reactions{totalCount} closingIssuesReferences(first:10){nodes{number}}}}}}' % (self.owner, self.name))
-        created = merged = n = 0
+        created = merged = n = older = 0
         for x in walk_updated(q, ("repository", "pullRequests"), self.start):
-            if not (self.inside(x["createdAt"]) or self.inside(x["closedAt"])):
+            if not (self.held(x["createdAt"]) or self.held(x["closedAt"])):
                 continue
-            n += 1
+            if self.inside(x["createdAt"]) or self.inside(x["closedAt"]):
+                n += 1
+            else:
+                older += 1
             created += self.inside(x["createdAt"])
             merged += self.inside(x["mergedAt"])
             it = f"{self.pre}pr/{x['number']}"
@@ -193,6 +206,8 @@ class Run:
         # the created and merged counts are compared with it
         r = f"repo:{self.repo} is:pr"
         self.stream("pull_requests", n, note="created or closed in the window")
+        if older:
+            self.stream("pull_requests changed", older, note=f"created or closed since {self.first}, changed in the window")
         self.stream("pull_requests created", created, search_count(f"{r} created:{self.start}..{self.end}"))
         self.stream("pull_requests merged", merged, search_count(f"{r} is:merged merged:{self.start}..{self.end}"))
 
@@ -207,11 +222,14 @@ class Run:
              '... on LabeledEvent{createdAt label{name} actor{login __typename}} ... on UnlabeledEvent{createdAt label{name} '
              'actor{login __typename}} ... on RenamedTitleEvent{createdAt previousTitle currentTitle actor{login __typename}}}}}}}}'
              % (self.owner, self.name, self.start))
-        n = 0
+        n = older = 0
         for x in walk_updated(q, ("repository", "issues"), self.start):
-            if not (self.inside(x["createdAt"]) or self.inside(x["closedAt"])):
+            if not (self.held(x["createdAt"]) or self.held(x["closedAt"])):
                 continue
-            n += 1
+            if self.inside(x["createdAt"]) or self.inside(x["closedAt"]):
+                n += 1
+            else:
+                older += 1
             it = f"{self.pre}issue/{x['number']}"
             self.add("items", item=it, kind="issue", url=x["url"], title=x["title"], created=day(x["createdAt"]),
                      date=day(x["closedAt"] or x["createdAt"]), author=login(x["author"]))
@@ -246,6 +264,8 @@ class Run:
         src = search_count(f"{r} created:{self.start}..{self.end}") + search_count(f"{r} closed:{self.start}..{self.end}") \
             - search_count(f"{r} created:{self.start}..{self.end} closed:{self.start}..{self.end}")
         self.stream("issues", n, src, "created or closed in the window")
+        if older:
+            self.stream("issues changed", older, note=f"created or closed since {self.first}, changed in the window")
 
     def pinned_issues(self):
         """Every pinned issue as an item, whatever its age, and every edit of its body in the window."""

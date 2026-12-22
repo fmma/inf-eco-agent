@@ -41,7 +41,8 @@ Tables (one row per ...):
              seen. Use the view latest_body, or the tool body. Search it with ilike or regexp_matches.
   streams    per stream and run: the stored count, and the count the source reports where it can. For pull
              requests: "pull_requests" is all created or closed in the window, "pull_requests created" those
-             created in it, "pull_requests merged" those merged in it.
+             created in it, "pull_requests merged" those merged in it. "pull_requests changed" and "issues
+             changed" are older items of the covered period that changed in the window and were stored again.
 
 Pull request state. The view prs has state OPEN, CLOSED, MERGED or MERGED_OUTSIDE. MERGED_OUTSIDE: GitHub says closed
 with no merge, but a commit of the repository carries the pull request number at the end of its subject. Some projects
