@@ -8,6 +8,10 @@ Settings from the environment:
   FEEDS_PUBLIC_PATH    path of the endpoint (default /mcp/inf-eco-feeds)
   FEEDS_PUBLIC_HOSTS   host names that callers may use, comma separated (default snesl.dk)
   FEEDS_PUBLIC_RATE    calls per minute for one caller (default 60)
+  FEEDS_PUBLIC_RELOAD_SECONDS  how often the server looks for a new copy (default 60)
+
+When the copy on disk is replaced, the server stops. Run it under a service manager that starts it again:
+it then reads the new copy.
 
 Callers send no SQL and the server fetches nothing: every tool runs fixed statements with the caller's values as
 parameters. The server listens on localhost only. A web server in front adds TLS and gives the caller's address
@@ -15,7 +19,9 @@ in X-Forwarded-For, which the limit per caller uses.
 """
 import os
 import re
+import signal
 import sys
+import threading
 import time
 from datetime import date
 from pathlib import Path
@@ -31,6 +37,7 @@ PORT = int(os.environ.get("FEEDS_PUBLIC_PORT", "3200"))
 PATH = os.environ.get("FEEDS_PUBLIC_PATH", "/mcp/inf-eco-feeds")
 HOSTS = [h.strip() for h in os.environ.get("FEEDS_PUBLIC_HOSTS", "snesl.dk").split(",") if h.strip()]
 RATE = int(os.environ.get("FEEDS_PUBLIC_RATE", "60"))
+RELOAD_SECONDS = float(os.environ.get("FEEDS_PUBLIC_RELOAD_SECONDS", "60"))
 
 MAX_CHARS = 20000     # of one answer
 BODY_CHARS = 8000     # of one page of a text
@@ -635,7 +642,27 @@ def app():
     return RateLimit(Page(inner))
 
 
+def stop_on_new_copy(path):
+    """Stop the server when the copy on disk is replaced. The open calls finish first."""
+    def stamp():
+        st = os.stat(path)
+        return st.st_ino, st.st_mtime_ns
+
+    def watch(first):
+        while True:
+            time.sleep(RELOAD_SECONDS)
+            try:
+                if stamp() != first:
+                    return os.kill(os.getpid(), signal.SIGTERM)
+            except OSError:
+                pass  # the file is not there at this moment
+
+    threading.Thread(target=watch, args=(stamp(),), daemon=True).start()
+
+
 if __name__ == "__main__":
     import uvicorn
-    setup(sys.argv[1] if len(sys.argv) > 1 else HERE / "public" / "feeds.duckdb")
+    copy = sys.argv[1] if len(sys.argv) > 1 else HERE / "public" / "feeds.duckdb"
+    setup(copy)
+    stop_on_new_copy(copy)
     uvicorn.run(app(), host="127.0.0.1", port=PORT, log_level="warning", access_log=False)

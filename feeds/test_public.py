@@ -7,6 +7,7 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -130,6 +131,44 @@ async def tools_over_http(url):
         print(f"hostile and wrong input: {len(bad)} calls answered with a plain error, and the items are still there")
 
 
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def wait_for(port):
+    for _ in range(100):
+        try:
+            return socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
+        except OSError:
+            time.sleep(0.1)
+    raise AssertionError("the server did not start")
+
+
+def test_new_copy():
+    def tiny(path):
+        con = duckdb.connect(str(path))
+        con.execute("create table coverage as select 'P' as project")
+        con.close()
+
+    with tempfile.TemporaryDirectory() as d:
+        copy, port = Path(d) / "feeds.duckdb", free_port()
+        tiny(copy)
+        env = dict(os.environ, FEEDS_PUBLIC_PORT=str(port), FEEDS_PUBLIC_RELOAD_SECONDS="0.5")
+        proc = subprocess.Popen([sys.executable, str(HERE / "public_server.py"), str(copy)], env=env)
+        try:
+            wait_for(port)
+            time.sleep(2)
+            assert proc.poll() is None, "the server stopped with no new copy"
+            tiny(Path(d) / "next.duckdb")
+            os.replace(Path(d) / "next.duckdb", copy)
+            assert proc.wait(15) in (0, -15), proc.returncode
+        finally:
+            proc.kill()
+    print("new copy: the server stops when the copy on disk is replaced, so that it is started again on the new one")
+
+
 def post(url, host):
     req = urllib.request.Request(url, data=b"{}", method="POST", headers={"Host": host, "Content-Type": "application/json",
                                                                          "Accept": "application/json, text/event-stream"})
@@ -142,18 +181,12 @@ def post(url, host):
 def main():
     test_locked_database()
     test_rate_limit()
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
+    test_new_copy()
+    port = free_port()
     env = dict(os.environ, FEEDS_PUBLIC_PORT=str(port), FEEDS_PUBLIC_RATE="600")
     proc = subprocess.Popen([sys.executable, str(HERE / "public_server.py"), str(DB)], env=env)
     try:
-        for _ in range(100):
-            try:
-                socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
-                break
-            except OSError:
-                time.sleep(0.1)
+        wait_for(port)
         url = f"http://127.0.0.1:{port}{ps.PATH}"
         asyncio.run(tools_over_http(url))
         assert post(url, "evil.example") in (400, 403, 421), post(url, "evil.example")

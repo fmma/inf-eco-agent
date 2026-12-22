@@ -70,7 +70,7 @@ python feeds/build_public.py          # writes feeds/public/feeds.duckdb
 python feeds/public_server.py         # serves http://127.0.0.1:3200/mcp/inf-eco-feeds
 ```
 
-Build the copy again after a collection or a new digest, then restart the server. The copy leaves out the records of the agent runs and the log and cache of fetches.
+Build the copy again after a collection or a new digest. The server looks at the file once a minute and stops when it was replaced, so run it under a service manager that starts it again (systemd: `Restart=always`). It then reads the new copy. Without one, start the server again by hand. The copy leaves out the records of the agent runs and the log and cache of fetches.
 
 A caller sends values, never SQL: every tool runs fixed statements with the values as parameters. The server fetches nothing from the network. Comments and review threads are not in the store, so every tool that gives an item gives its address, and the caller opens it.
 
@@ -99,7 +99,7 @@ The guardrails are inside the server, because nothing but a forwarding web serve
 - One caller may make 60 calls a minute. The caller is the address in `X-Forwarded-For`, which the web server in front must set itself.
 - The server answers only for the host names in `FEEDS_PUBLIC_HOSTS` and only on its one path.
 
-Settings come from the environment: `FEEDS_PUBLIC_PORT` (3200), `FEEDS_PUBLIC_PATH` (`/mcp/inf-eco-feeds`), `FEEDS_PUBLIC_HOSTS` (`snesl.dk`) and `FEEDS_PUBLIC_RATE` (60).
+Settings come from the environment: `FEEDS_PUBLIC_PORT` (3200), `FEEDS_PUBLIC_PATH` (`/mcp/inf-eco-feeds`), `FEEDS_PUBLIC_HOSTS` (`snesl.dk`), `FEEDS_PUBLIC_RATE` (60) and `FEEDS_PUBLIC_RELOAD_SECONDS` (60).
 
 The server listens on localhost only. A web server in front adds TLS and forwards the one path to the port. Run the server as a service that has no access to home directories and no outgoing network, for example with these systemd settings: `DynamicUser`, `ProtectHome`, `ProtectSystem=strict`, `IPAddressDeny=any` with `IPAddressAllow=localhost`, and `MemoryMax`. The code, a virtual environment and the copy then live in the state directory of the service.
 
