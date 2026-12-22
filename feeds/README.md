@@ -54,12 +54,13 @@ Grading and digests are not part of the daily update. They run once a month with
 
 ```bash
 python feeds/test_collect.py
+python feeds/test_timeline.py
 python feeds/test_digest.py
 python feeds/test_mcp.py
 python feeds/test_public.py
 ```
 
-The first test needs nothing. The next two read a store, so they need `feeds/store`. The last needs the public copy.
+The first test needs nothing. The next three read a store, so they need `feeds/store`. The last needs the public copy.
 
 ## Public server
 

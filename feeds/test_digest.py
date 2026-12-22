@@ -5,7 +5,6 @@ through links and writes its digest to a temporary directory, so the real store 
 Usage: python test_digest.py [PROJECT]     (default 3FS)
 """
 import json
-import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -35,7 +34,6 @@ with tempfile.TemporaryDirectory() as tmp:
     store.mkdir(parents=True)
     for name in tools.projects():  # the views bind only over the whole store, so link every project
         (store / name).symlink_to((tools.STORE / name).resolve())
-    shutil.copytree(tools.STORE / "_timeline" / P, store / "_timeline" / P)
     tools.ROOT, tools.STORE, tools.CON = Path(tmp), store, None
 
     rule = tools._period_rule

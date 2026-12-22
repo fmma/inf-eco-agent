@@ -90,7 +90,7 @@ def run(role, project, pages=""):
 
 def ungraded_pages(project):
     """Pages of the full timeline that hold a line with no grade."""
-    _, lines = tools._lines(project)
+    _, lines, _ = tools._view(project)
     con = tools.connect()
     graded = {r[0] for r in con.execute("select item from grades where project = $1", [project]).fetchall()}
     return sorted({x["page"] for x in lines if x["item"] not in graded}), len(lines)

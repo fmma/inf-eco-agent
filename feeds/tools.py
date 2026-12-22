@@ -226,29 +226,46 @@ def projects():
     return sorted(d.name for d in STORE.iterdir() if d.is_dir() and not d.name.startswith("_"))
 
 
+LINES = {}  # per project, for the life of the process: a number must stay the same between reading a page and grading it
+
+
 def _lines(project):
-    """Every header line of a project, numbered and cut into pages. Kept in a file per store run, so the
-    numbers stay the same between reading a page and grading it."""
+    """The newest store run of a project, and every header line in date order, each with its number."""
     global CON
     if project not in projects():
         raise ValueError(f"No project {project!r}. Projects: {', '.join(projects())}")
-    run_id = sorted(d.name for d in (STORE / project).iterdir() if d.is_dir())[-1]
-    f = STORE / "_timeline" / project / f"{run_id}.jsonl"
-    if f.exists():
-        return run_id, [json.loads(x) for x in f.read_text().splitlines()]
-    CON = CON or connect()
-    start = CON.execute("select min(start) from streams where project = $1", [project]).fetchone()[0]
+    if project not in LINES:
+        CON = CON or connect()
+        run_id = sorted(d.name for d in (STORE / project).iterdir() if d.is_dir())[-1]
+        start = CON.execute("select min(start) from streams where project = $1", [project]).fetchone()[0]
+        LINES[project] = run_id, [{"n": n, "item": r[0], "day": r[2], "text": _header(r)}
+                                  for n, r in enumerate(CON.execute(TIMELINE, [project, str(start)]).fetchall(), 1)]
+    return LINES[project]
+
+
+def _view(project, first="", last="", verdicts=""):
+    """The lines of a project for the days first..last and the given verdicts, cut into pages. A line keeps its
+    number. Returns the store run, the lines, and the marks of the unsure lines."""
+    global CON
+    run_id, lines = _lines(project)
+    lines = [x for x in lines if (not first or x["day"] >= str(first)) and (not last or x["day"] <= str(last))]
+    mark = {}
+    if verdicts:
+        want = {v.strip() for v in verdicts.split(",") if v.strip()}
+        if not want <= {"keep", "unsure", "toss"}:
+            raise ValueError("Verdicts are keep, unsure and toss.")
+        CON = CON or connect()
+        got = dict(CON.execute("select item, verdict from grades where project = $1", [project]).fetchall())
+        lines = [x for x in lines if got.get(x["item"], "unsure") in want]  # an item with no grade counts as unsure
+        mark = {x["n"]: "? " for x in lines if got.get(x["item"], "unsure") == "unsure"} if len(want) > 1 else {}
     out, page, used, count = [], 1, 0, 0
-    for n, r in enumerate(CON.execute(TIMELINE, [project, str(start)]).fetchall(), 1):
-        text = _header(r)
-        size = len(text) + 8
+    for x in lines:
+        size = len(x["text"]) + 10
         if count and (count >= PAGE_LINES or used + size > PAGE_CHARS):
             page, used, count = page + 1, 0, 0
         used, count = used + size, count + 1
-        out.append({"n": n, "page": page, "item": r[0], "day": r[2], "text": text})
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text("".join(json.dumps(x) + "\n" for x in out))
-    return run_id, out
+        out.append({**x, "page": page})
+    return run_id, out, mark
 
 
 LEGEND = ("Line: number, item, state, author (commits: mail domain), +added/-deleted, cN comments, rN reactions, "
@@ -258,34 +275,21 @@ LEGEND = ("Line: number, item, state, author (commits: mail domain), +added/-del
           "the window.")
 
 
-def timeline(project, page=1, verdicts=""):
-    """One page of the header lines. verdicts (for example "keep,unsure") limits the lines to those grades."""
-    global CON
+def timeline(project, page=1, verdicts="", first="", last=""):
+    """One page of the header lines. verdicts (for example "keep,unsure") limits the lines to those grades,
+    first and last to those days."""
     try:
-        run_id, lines = _lines(project)
+        run_id, lines, mark = _view(project, first, last, verdicts)
     except ValueError as e:
         return str(e)
-    page, mark = int(page), {}
-    if verdicts:
-        want = {v.strip() for v in verdicts.split(",") if v.strip()}
-        if not want <= {"keep", "unsure", "toss"}:
-            return "Verdicts are keep, unsure and toss."
-        CON = CON or connect()
-        got = dict(CON.execute("select item, verdict from grades where project = $1", [project]).fetchall())
-        lines = [x for x in lines if got.get(x["item"], "unsure") in want]  # an item with no grade counts as unsure
-        mark = {x["n"]: "? " for x in lines if got.get(x["item"], "unsure") == "unsure"} if len(want) > 1 else {}
-        p, used, count = 1, 0, 0
-        for x in lines:  # pages of the limited list, by the same size rule
-            size = len(x["text"]) + 10
-            if count and (count >= PAGE_LINES or used + size > PAGE_CHARS):
-                p, used, count = p + 1, 0, 0
-            used, count, x["page"] = used + size, count + 1, p
+    page = int(page)
     pages = max((x["page"] for x in lines), default=0)
     here = [x for x in lines if x["page"] == page]
     if not here:
         return f"{project} has {pages} page(s). There is no page {page}."
-    head = (f"{project} timeline, page {page} of {pages}, lines {here[0]['n']} to {here[-1]['n']} of {len(lines)}"
-            + (f", only {verdicts} (? marks unsure, pages differ from the full timeline)" if verdicts else "")
+    head = (f"{project} timeline" + (f" of {first or 'the start'} to {last or 'the end'}" if first or last else "")
+            + f", page {page} of {pages}, lines {here[0]['n']} to {here[-1]['n']}, {len(lines)} lines in all"
+            + (f", only {verdicts} (? marks unsure)" if verdicts else "")
             + f", store run {run_id}.\n{LEGEND}\n")
     out, day = [head], None
     for x in here:
@@ -329,11 +333,11 @@ def _numbers(text):
     return out
 
 
-def grade(project, page, toss="", keep="", grader=""):
-    """Store a verdict for every line of one page of the full timeline: toss and keep as given, unsure for the rest.
-    Nothing is stored when a number is not on the page or is in both lists."""
+def grade(project, page, toss="", keep="", grader="", first="", last=""):
+    """Store a verdict for every line of one page of the timeline, of the days first..last when given: toss and keep
+    as given, unsure for the rest. Nothing is stored when a number is not on the page or is in both lists."""
     try:
-        run_id, lines = _lines(project)
+        run_id, lines, _ = _view(project, first, last)
         t, k = _numbers(toss), _numbers(keep)
     except ValueError as e:
         return f"Refused, nothing stored: {e}"
