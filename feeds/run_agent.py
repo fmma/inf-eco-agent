@@ -5,11 +5,16 @@ Usage: python run_agent.py grader PROJECT PAGES     PAGES as "1 to 7", grades th
        python run_agent.py digest PROJECT           writes the digest from the kept and unsure lines
        python run_agent.py checker PROJECT          checks the digest against its sources and the timeline
        python run_agent.py chain PROJECT...         per project: grade what has no grade yet, then the digest
-       python run_agent.py status                   lines, grades and digest entries per project
+       python run_agent.py status                   per project: the period, its lines by grade, and its digests
+
+The agents work on the quarter so far: the days from the end of the last final digest of the project to the
+last collected day. A digest is final when it ends on or before EDITION. The digest of the quarter so far takes
+the place of the one that an earlier run wrote for the same quarter.
 
 An agent has no shell and reads no files. Its only tools are those of agent_server.py, which is bound to the
 project and the period. Each run leaves its answer and its usage in feeds/store/_runs/PROJECT/.
 """
+import fcntl
 import json
 import os
 import re
@@ -29,10 +34,12 @@ PROMPTS = ROOT / "feeds" / "prompts"
 SERVER = Path(__file__).resolve().parent / "agent_server.py"
 SERVER_ENV = ("PATH", "HOME", "LD_LIBRARY_PATH", "PYTHONDONTWRITEBYTECODE", "FEEDS_GH_TOKEN_FILE")  # what the server gets
 MODEL = "opus"
+EDITION = "2026-12-16"  # the last day of the newest edition of the report. Set it after the last chain run of a quarter.
 PAGES_PER_GRADER = 10
 DIGEST_MAX_LINES = 8000  # more kept and unsure lines than one digest agent should read (the context window is 1,000,000 tokens)
 SLOTS = threading.BoundedSemaphore(5)  # agents that run at the same time
 LOCK = threading.Lock()
+READ = threading.RLock()  # tools has one database connection, and one thread at a time may use it
 
 
 def say(*parts):
@@ -40,15 +47,40 @@ def say(*parts):
         print(datetime.now(timezone.utc).strftime("%H:%M:%S"), *parts, flush=True)
 
 
+def hold_store():
+    """Keep the daily update out while agents work. A new store run would move the lines of the timeline."""
+    lock = open(tools.STORE / ".update.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("The store is in use by an update or by other agents.")
+    return lock
+
+
+def db(fresh=False):
+    """The database connection of tools, which takes seconds to open. fresh: open it again, to see what agents stored."""
+    if fresh or not tools.CON:
+        tools.CON = tools.connect()
+    return tools.CON
+
+
 def facts(project):
-    """Window and collection day of the latest store run of a project."""
-    con = tools.connect()
-    start, end = con.execute("select min(start), max(\"end\") from stream_check where project = $1", [project]).fetchone()
+    """The period that the agents of a project work on, and the day of its newest store run."""
+    with READ:
+        first, last = db().execute(
+            'select cast(min(start) as varchar), cast(max(least("end", cast(observed_at as date))) as varchar) '
+            "from streams where project = $1", [project]).fetchone()
+    final = [p["last_day"] for p in tools._periods(project) if p["last_day"] <= EDITION]
     run_id = sorted(d.name for d in (tools.STORE / project).iterdir() if d.is_dir())[-1]
-    quarter = f"Q{(int(str(end)[5:7]) - 1) // 3 + 1} {str(end)[:4]}"
     # last: a digest does not cover days after the collection
-    return {"start": str(start), "end": str(end), "collected": run_id[:10], "quarter": quarter,
-            "last": min(str(end), run_id[:10])}
+    return {"start": final[-1] if final else first, "last": last, "collected": run_id[:10]}
+
+
+def lines_of(project, verdicts=""):
+    """The lines of the period of a project, in pages."""
+    f = facts(project)
+    with READ:
+        return tools._view(project, f["start"], f["last"], verdicts)[1]
 
 
 def prompt_for(role, project, f, pages=""):
@@ -102,10 +134,10 @@ def run(role, project, pages=""):
 
 
 def ungraded_pages(project):
-    """Pages of the full timeline that hold a line with no grade."""
-    _, lines, _ = tools._view(project)
-    con = tools.connect()
-    graded = {r[0] for r in con.execute("select item from grades where project = $1", [project]).fetchall()}
+    """Pages of the timeline of the period that hold a line with no grade."""
+    lines = lines_of(project)
+    with READ:
+        graded = {r[0] for r in db(fresh=True).execute("select item from grades where project = $1", [project]).fetchall()}
     return sorted({x["page"] for x in lines if x["item"] not in graded}), len(lines)
 
 
@@ -131,7 +163,6 @@ def grade_all(project):
             t.start()
         for t in threads:
             t.join()
-        tools.CON = None
     pages, _ = ungraded_pages(project)
     if pages:
         say(f"{project}: pages still without grades: {pages}")
@@ -153,8 +184,9 @@ def chain(project):
     if not grade_all(project):
         say(f"{project}: no digest, because the grading is not complete")
         return
-    con = tools.connect()
-    kept = con.execute("select count(*) from grades where project = $1 and verdict <> 'toss'", [project]).fetchone()[0]
+    with READ:
+        db(fresh=True)
+        kept = len(lines_of(project, "keep,unsure"))
     if kept > DIGEST_MAX_LINES:
         say(f"{project}: no digest started. {kept} kept and unsure lines are more than {DIGEST_MAX_LINES}.")
         return
@@ -162,19 +194,22 @@ def chain(project):
 
 
 def status():
-    con = tools.connect()
+    """Per project: the period, its lines by grade, and the digests in the store."""
+    con = db()
     for project in tools.projects():
-        _, lines = tools._lines(project)
-        g = dict(con.execute("select verdict, count(*) from grades where project = $1 group by 1", [project]).fetchall())
-        n = con.execute("select count(*), max(committed), max(digester) from digest where project = $1", [project]).fetchone()
+        f, lines = facts(project), lines_of(project)
+        got = dict(con.execute("select item, verdict from grades where project = $1", [project]).fetchall())
+        g = {v: sum(got.get(x["item"]) == v for x in lines) for v in ("keep", "unsure", "toss", None)}
+        n = con.execute("select count(*), max(committed) from digest where project = $1", [project]).fetchone()
         c = tools._periods(project)
-        print(f"{project:10} lines {len(lines):6}  keep {g.get('keep', 0):5}  unsure {g.get('unsure', 0):4}  toss {g.get('toss', 0):6}"
-              f"  entries {n[0]:3}  " + (f"{c[0]['first_day']} to {c[-1]['last_day']} in {len(c)} digest(s)  "
-                                         f"committed {n[1]:%Y-%m-%d %H:%M}  {n[2] or ''}" if c else ""))
+        print(f"{project:10} {f['start']} to {f['last']}  lines {len(lines):6}  no grade {g[None]:5}  keep {g['keep']:5}  "
+              f"unsure {g['unsure']:4}  toss {g['toss']:6}  entries {n[0]:3}  "
+              + (f"digests {', '.join(p['first_day'] + ' to ' + p['last_day'] for p in c)}  committed {n[1]:%Y-%m-%d %H:%M}" if c else ""))
 
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
+    held = hold_store() if cmd in ("grader", "digest", "checker", "chain") else None
     if cmd == "grader" and len(args) == 2:
         sys.exit(0 if run("grader", args[0], args[1]) else 1)
     elif cmd == "digest" and len(args) == 1:
@@ -187,7 +222,7 @@ if __name__ == "__main__":
             w.start()
         for w in workers:
             w.join()
-        tools.CON = None
+        db(fresh=True)
         status()
     elif cmd == "status":
         status()

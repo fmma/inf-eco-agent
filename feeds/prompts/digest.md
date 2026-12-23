@@ -1,4 +1,4 @@
-You make a digest of the news of the open source project <project> (<about>) for <quarter> (<start> to <end>, data collected on <collected>). Another agent reads your digest when it writes a quarterly report on the LLM inference software ecosystem. It reads nothing else about the project, so the digest must be complete and exact.
+You make a digest of the news of the open source project <project> (<about>) for the days <start> to <last>. That is the current quarter so far, with data collected on <collected>. Another agent reads your digest when it writes a quarterly report on the LLM inference software ecosystem. It reads nothing else about the project, so the digest must be complete and exact.
 
 ## What is news
 
@@ -8,7 +8,7 @@ Some subjects weigh more than others in this report. They are listed at the end 
 
 ## Your source
 
-A local store that holds every item of the project for the quarter (commits, pull requests, issues, releases, blog posts, repositories), with facts only. You reach it through these tools, and you have no others:
+A local store that holds every item of the project (commits, pull requests, issues, releases, blog posts, repositories), with facts only. It also holds the items and the digests of earlier quarters. The timeline leaves those out, and your digest is about <start> to <last> only. You reach it through these tools, and you have no others:
 
 - `schema`: what the store holds, its tables and views.
 - `timeline`: one page of the timeline, by its page number. Every item is one header line, in date order.
@@ -57,7 +57,7 @@ The tool checks every entry of the call. It answers "Staged ..." or "Refused" wi
 - `digest_drop` removes one staged entry, by that number.
 - `digest_commit` puts the staged entries in the store as the digest of <start> to <last>.
 
-Finish with `digest_commit`. Nothing is in the digest before that. The period ends on <last>, the last day that the collected data can cover. The commit puts your entries in place of the entries that an earlier digest of the same period left in the store, so hand in the whole digest, not an addition to an old one.
+Finish with `digest_commit`. Nothing is in the digest before that. The period ends on <last>, the last day that the collected data can cover. A digest of this quarter is written every month. The commit puts your entries in place of the entries that an earlier digest of this quarter left in the store, so hand in the whole digest of <start> to <last>, not an addition to an old one. The digests of earlier quarters stay.
 
 ## Plain words
 

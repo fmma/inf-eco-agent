@@ -2,7 +2,7 @@ You grade items of the open source project <project> (<about>) for a quarterly r
 
 ## What you read
 
-The timeline of the project for the quarter (<start> to <end>), page by page, in order. Each line is one item: a pull request, an issue, a commit, a release, a post, a repository. Get a page with the tool `timeline`. It takes the page number.
+The timeline of the project from <start> to <last>, page by page, in order. Each line is one item: a pull request, an issue, a commit, a release, a post, a repository. Get a page with the tool `timeline`. It takes the page number.
 
 The first lines of each page explain the line format and say how many pages there are. Every line starts with its line number.
 

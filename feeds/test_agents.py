@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Test of the tools that an agent gets: each role has its own tools, they are bound to one project and one period,
-and SQL reads the store only. The test reads the items of the store through links and writes to a temporary
+and SQL reads the store only. Also the period that the runner gives the agents. The test reads the items of the store through links and writes to a temporary
 directory, so the real store is not changed.
 
 Usage: python test_agents.py [PROJECT]     (default LMCache)
@@ -8,6 +8,7 @@ Usage: python test_agents.py [PROJECT]     (default LMCache)
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import agent_server  # noqa: E402
+import run_agent  # noqa: E402
 import tools  # noqa: E402
 
 P = sys.argv[1] if len(sys.argv) > 1 else "LMCache"
@@ -110,5 +112,35 @@ with tempfile.TemporaryDirectory() as tmp:
     page = call(checker, "timeline", page=1)
     assert "only" not in page.split("\n")[0] and f"\n{a['n']} " in page, "the checker reads every line"
     assert f"({P}-1)" in tools.digest(P, "headlines"), "the older digest is still in the store"
+
+    # the runner: the period begins where the last final digest ends
+    tools.CON = None
+    stored = run_agent.facts(P)["last"]
+    assert stored >= last and run_agent.facts(P)["collected"] >= stored
+    window = tools.connect().execute("select cast(min(start) as varchar) from streams where project = $1", [P]).fetchone()[0]
+    for edition, start in (("2025-12-31", window), (first, first), (last, last)):  # no final digest, one, both
+        run_agent.EDITION = edition
+        f = run_agent.facts(P)
+        assert (f["start"], f["last"]) == (start, stored), (edition, f)
+    run_agent.EDITION = first
+    f = run_agent.facts(P)
+    pages, total = run_agent.ungraded_pages(P)
+    assert total == len(tools._view(P, first, stored)[1]) and 1 not in pages and 2 in pages, "page 1 of the period has grades"
+    assert len(run_agent.lines_of(P, "keep,unsure")) == total - 1
+    assert tools.digest_period_fault(P, f["start"], f["last"]) is None, "the digest of the quarter so far can be replaced"
+    for role in agent_server.ROLES:
+        text = run_agent.prompt_for(role, P, f, "1 to 2")
+        assert not set(re.findall(r"<[a-z_]+>", text)) - {"<version>"}, role
+        assert f"{first} to {stored}" in text and ("What weighs more in the report" in text) == (role == "digest")
+    args = json.loads(run_agent.server_for("grader", P, f))["mcpServers"]["feeds"]["args"]
+    assert args[1:] == ["grader", P, first, stored, "opus-grader"], args
+    held = run_agent.hold_store()
+    try:
+        run_agent.hold_store()
+        raise AssertionError("the store was held twice")
+    except SystemExit as e:
+        assert "in use" in str(e)
+    held.close()
+    run_agent.hold_store().close()
 
 print("ok")

@@ -35,8 +35,8 @@ bash feeds/store.sh schema                         # what the store holds
 bash feeds/store.sh digest vLLM headlines          # the digest of one project
 python feeds/collect.py 2026-09-26 2026-12-15 vLLM # collect a window of days
 python feeds/update.py                             # collect what is new for every project, build the public copy
-python feeds/run_agent.py chain vLLM               # grade what has no grade, then write the digest
-python feeds/run_agent.py status                   # lines, grades and digest entries per project
+python feeds/run_agent.py chain vLLM               # grade what has no grade, then write the digest of the quarter so far
+python feeds/run_agent.py status                   # per project: the period, its lines by grade, and the digests
 ```
 
 The usage text at the top of `store.py`, `collect.py` and `run_agent.py` gives every command.
@@ -49,7 +49,15 @@ A run with a short window also stores the older pull requests and issues that ch
 
 Two settings come from the environment. `FEEDS_GH_TOKEN_FILE` is a file with a GitHub token, for a machine where `gh` has no login. The collector gets the token, and so does the `fetch` tool in the server of an agent. An agent cannot read it. `FEEDS_PUBLIC_OUT` is where the public copy goes.
 
-Grading and digests are not part of the daily update. They run once a month with `run_agent.py chain`.
+Grading and digests are not part of the daily update.
+
+## Grades and digests
+
+`run_agent.py chain PROJECT...` grades the lines that have no grade and then writes the digest. Run it once a month. It works on the quarter so far: the days from the end of the last final digest of the project to the last collected day. The new digest takes the place of the one that last month's run wrote for the same quarter, so the entries of the current quarter get new ids every month. The digests of earlier quarters stay.
+
+A digest is final when it ends on or before `EDITION` in `run_agent.py`, the last day of the newest edition of the report. When an edition is out, set `EDITION` to the day of the chain run that the edition was written from. Do it after that run and before the next one. The next run then begins a new quarter.
+
+The chain holds the lock of the store while it works, because a new store run would move the lines that the agents read. A daily update that starts in that time stops with a fault, and the next one collects the missed days. The public copy gets the new grades and digests with the next daily update.
 
 ## Agents
 

@@ -65,7 +65,7 @@ def main():
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        sys.exit("Another update is running.")
+        sys.exit("The store is in use by another update or by the agents.")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     env, faults, written = gh_env(), {}, 0
     for project in names or known:

@@ -1,4 +1,4 @@
-You check a digest that another agent produced. The digest lists the news of the open source project <project> (<about>) for <quarter> (<start> to <end>, data collected on <collected>). A third agent will read the digest, and nothing else about the project, when it writes a quarterly report on the LLM inference software ecosystem. So wrong or missing news ends up in the report.
+You check a digest that another agent produced. The digest lists the news of the open source project <project> (<about>) for the days <start> to <last>. That is the current quarter so far, with data collected on <collected>. A third agent will read the digest, and nothing else about the project, when it writes a quarterly report on the LLM inference software ecosystem. So wrong or missing news ends up in the report.
 
 Read the digest first, with the tool `digest`. Ask it for `headlines` to get one line per piece of news, with its id, for example <project>-7. Ask it for `1-10` to get the entries with the numbers 1 to 10 in full.
 
@@ -16,11 +16,11 @@ For every piece of news, open its sources in the store and check three things: t
 
 ## Job 2: Look for news that is missing
 
-Read the whole timeline of the project, every page, in order, with no verdict filter. Then list the news of the quarter that the digest does not have, most important first, at most ten. Apply the rule on what is not news. For each one give the item ids and one or two sentences on what it is. Also list items that clearly belong to an existing piece of news and change its meaning, but are not among its sources.
+Read the whole timeline of the project, every page, in order. Then list the news of the quarter that the digest does not have, most important first, at most ten. Apply the rule on what is not news. For each one give the item ids and one or two sentences on what it is. Also list items that clearly belong to an existing piece of news and change its meaning, but are not among its sources.
 
 ## Your source
 
-A local store that holds every item of the project for the quarter, with facts only. You reach it through these tools, and you have no others:
+A local store that holds every item of the project, with facts only. It also holds the items and the digests of earlier quarters. The timeline and the tool `digest` leave those out. You reach it through these tools, and you have no others:
 
 - `schema`: what the store holds, its tables and views. Call it first.
 - `item`: one item with its snapshots, events, links and paths, by its id. Example ids: pr/2817, issue/2895, release/v1.6.0.
