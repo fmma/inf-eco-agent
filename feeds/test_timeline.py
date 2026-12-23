@@ -35,8 +35,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
     first, last = full[len(full) * 3 // 5]["day"], full[-1]["day"]
     _, period, _ = tools._view(P, first, last)
-    assert period and all(first <= x["day"] <= last for x in period) and period[0]["page"] == 1
-    assert len(period) == sum(first <= x["day"] <= last for x in full) < len(full)
+    assert period and all(first <= x["day"] <= last or x["pinned"] for x in period) and period[0]["page"] == 1
+    assert len(period) == sum(first <= x["day"] <= last or x["pinned"] for x in full) < len(full)
+    early = [x["n"] for x in full if x["pinned"] and x["day"] < first]
+    assert early and set(early) <= {x["n"] for x in period}, "a pinned issue stays, whatever its day"
+    outside = next(x["n"] for x in full if x["day"] < first and not x["pinned"])
     assert all(number[x["item"]] == x["n"] for x in period), "a line keeps its number in a period"
     assert not tools._view(P, "2000-01-01", "2000-12-31")[1]
 
@@ -55,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
     rows = [json.loads(x) for x in grades.read_text().splitlines()]
     assert [r["item"] for r in rows] == [x["item"] for x in one], "the page of the period is graded, not page 1 of all lines"
     assert {r["item"]: r["verdict"] for r in rows}[one[0]["item"]] == "toss" and rows[0]["run"] == run_id
-    assert tools.grade(P, 1, "1", "", "test", first, last).startswith("Refused, nothing stored. Not on page 1")
+    assert tools.grade(P, 1, str(outside), "", "test", first, last).startswith("Refused, nothing stored. Not on page 1")
     assert tools.grade(P, 1, f"{a}", f"{a}", "test", first, last).startswith("Refused, nothing stored. In both lists")
     assert len(grades.read_text().splitlines()) == len(one), "a refused hand-in stores nothing"
 

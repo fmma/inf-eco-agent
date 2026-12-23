@@ -67,10 +67,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert call(grader, "grade", page=1, toss=str(a["n"])).startswith("Stored page 1 of ")
     rows = [json.loads(x) for x in (store / "_grades" / P / "grades.jsonl").read_text().splitlines()]
     assert [r["item"] for r in rows] == [x["item"] for x in one] and {r["grader"] for r in rows} == {"test-grader"}
-    assert call(grader, "grade", page=1, toss="1").startswith("Refused, nothing stored"), "line 1 is not in the period"
+    old = next(x for x in tools._lines(P)[1] if x["day"] < first and not x["pinned"])
+    assert call(grader, "grade", page=1, toss=str(old["n"])).startswith("Refused, nothing stored"), "not in the period"
 
     # an older digest, so that the digest of the period has to leave it alone
-    old = next(x for x in tools._lines(P)[1] if x["day"] < first)
     entry = {"date": old["day"], "headline": "An older entry", "state": "Open", "what": "A test.", "sources": [old["item"]]}
     assert tools.digest_add(P, json.dumps({"entries": [entry]})).startswith("Staged 1 entries")
     assert tools.digest_commit(P, "2026-01-01", first, "test").startswith("Committed 1 entries")

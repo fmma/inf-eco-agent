@@ -244,7 +244,7 @@ def _lines(project):
         CON = CON or connect()
         run_id = sorted(d.name for d in (STORE / project).iterdir() if d.is_dir())[-1]
         start = CON.execute("select min(start) from streams where project = $1", [project]).fetchone()[0]
-        LINES[project] = run_id, [{"n": n, "item": r[0], "day": r[2], "text": _header(r)}
+        LINES[project] = run_id, [{"n": n, "item": r[0], "day": r[2], "pinned": bool(r[8]), "text": _header(r)}
                                   for n, r in enumerate(CON.execute(TIMELINE, [project, str(start)]).fetchall(), 1)]
     return LINES[project]
 
@@ -254,7 +254,8 @@ def _view(project, first="", last="", verdicts=""):
     number. Returns the store run, the lines, and the marks of the unsure lines."""
     global CON
     run_id, lines = _lines(project)
-    lines = [x for x in lines if (not first or x["day"] >= str(first)) and (not last or x["day"] <= str(last))]
+    # a pinned issue stays, whatever its day: a roadmap is older than the period that it is about
+    lines = [x for x in lines if (not first or x["day"] >= str(first) or x["pinned"]) and (not last or x["day"] <= str(last))]
     mark = {}
     if verdicts:
         want = {v.strip() for v in verdicts.split(",") if v.strip()}
@@ -278,7 +279,7 @@ LEGEND = ("Line: number, item, state, author (commits: mail domain), +added/-del
           "(opened: the day it was opened, when earlier) | title.\n"
           "An item is on the day it was merged, closed or published, else on the day it was opened. A commit that "
           "belongs to a listed pull request is not shown. Repositories of the organization are shown when created in "
-          "the window.")
+          "the window. A pinned issue is shown whatever its day.")
 
 
 def timeline(project, page=1, verdicts="", first="", last=""):
