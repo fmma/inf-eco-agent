@@ -36,6 +36,7 @@ bash feeds/store.sh digest vLLM headlines          # the digest of one project
 python feeds/collect.py 2026-09-26 2026-12-15 vLLM # collect a window of days
 python feeds/update.py                             # collect what is new for every project, build the public copy
 python feeds/run_agent.py chain vLLM               # grade what has no grade, then write the digest of the quarter so far
+python feeds/run_agent.py chain --all              # the same for every project
 python feeds/run_agent.py status                   # per project: the period, its lines by grade, and the digests
 ```
 
@@ -54,6 +55,8 @@ Grading and digests are not part of the daily update.
 ## Grades and digests
 
 `run_agent.py chain PROJECT...` grades the lines that have no grade and then writes the digest. Run it once a month. It works on the quarter so far: the days from the end of the last final digest of the project to the last collected day. The new digest takes the place of the one that last month's run wrote for the same quarter, so the entries of the current quarter get new ids every month. The digests of earlier quarters stay.
+
+`chain --all` does every project of the store, for a timer. The exit code is 1 when a project did not get the digest of its period, so a service manager can report the run as failed. A digest agent that finds no news in the period commits a digest with no entries, and that is not a fault.
 
 A digest is final when it ends on or before `EDITION` in `run_agent.py`, the last day of the newest edition of the report. When an edition is out, set `EDITION` to the day of the chain run that the edition was written from. Do it after that run and before the next one. The next run then begins a new quarter.
 

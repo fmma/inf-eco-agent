@@ -5,11 +5,14 @@ Usage: python run_agent.py grader PROJECT PAGES     PAGES as "1 to 7", grades th
        python run_agent.py digest PROJECT           writes the digest from the kept and unsure lines
        python run_agent.py checker PROJECT          checks the digest against its sources and the timeline
        python run_agent.py chain PROJECT...         per project: grade what has no grade yet, then the digest
+       python run_agent.py chain --all              the same for every project of the store
        python run_agent.py status                   per project: the period, its lines by grade, and its digests
 
 The agents work on the quarter so far: the days from the end of the last final digest of the project to the
 last collected day. A digest is final when it ends on or before EDITION. The digest of the quarter so far takes
 the place of the one that an earlier run wrote for the same quarter.
+
+The exit code of chain is 1 when a project did not get the digest of its period.
 
 An agent has no shell and reads no files. Its only tools are those of agent_server.py, which is bound to the
 project and the period. Each run leaves its answer and its usage in feeds/store/_runs/PROJECT/.
@@ -170,27 +173,49 @@ def grade_all(project):
 
 
 def digest(project):
-    """The digest agent. Not started when the store would refuse the commit of its period."""
+    """The digest agent. Not started when the store would refuse the commit of its period.
+    Returns True when the agent committed the digest of the period."""
     f = facts(project)
     fault = tools.digest_period_fault(project, f["start"], f["last"])
     if fault:
         say(f"{project}: no digest started, {fault}")
         return False
     (tools.STORE / "_digest" / project / "draft.jsonl").unlink(missing_ok=True)
-    return run("digest", project)
+    since = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    run("digest", project)
+    p = tools._periods(project)
+    done = bool(p) and p[-1]["committed"] >= since and (p[-1]["first_day"], p[-1]["last_day"]) == (f["start"], f["last"])
+    if not done:
+        say(f"{project}: the digest agent ended without a commit")
+    return done
 
 
 def chain(project):
+    """Grade what has no grade, then write the digest. Returns True when the project has what it needs."""
     if not grade_all(project):
         say(f"{project}: no digest, because the grading is not complete")
-        return
+        return False
     with READ:
         db(fresh=True)
         kept = len(lines_of(project, "keep,unsure"))
+    if not kept:
+        say(f"{project}: no digest started, because no line of the period is kept or unsure")
+        return True
     if kept > DIGEST_MAX_LINES:
         say(f"{project}: no digest started. {kept} kept and unsure lines are more than {DIGEST_MAX_LINES}.")
-        return
-    digest(project)
+        return False
+    return digest(project)
+
+
+def chains(names):
+    """The chain of several projects at the same time. Returns the projects that did not get what they need."""
+    done = {}
+    workers = [threading.Thread(target=lambda p=p: done.update({p: chain(p)})) for p in names]
+    for w in workers:
+        w.start()
+    for w in workers:
+        w.join()
+    return [p for p in names if not done.get(p)]  # a chain that broke left no result
 
 
 def status():
@@ -217,13 +242,15 @@ if __name__ == "__main__":
     elif cmd == "checker" and len(args) == 1:
         sys.exit(0 if run("checker", args[0]) else 1)
     elif cmd == "chain" and args:
-        workers = [threading.Thread(target=chain, args=(p,)) for p in args]
-        for w in workers:
-            w.start()
-        for w in workers:
-            w.join()
+        names = tools.projects() if args == ["--all"] else args
+        unknown = [p for p in names if p not in tools.projects()]
+        if unknown:
+            sys.exit(f"Not in the store: {', '.join(unknown)}")
+        failed = chains(names)
         db(fresh=True)
         status()
+        if failed:
+            sys.exit(f"FAULT: no digest of the period for {', '.join(failed)}")
     elif cmd == "status":
         status()
     else:

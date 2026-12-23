@@ -94,6 +94,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 'https://github.com/a"){viewer{login}}#/b/issues/1'):
         assert call(digest, "fetch", url=url).startswith("Refused"), url
     entry = {"date": b["day"], "headline": "A new entry", "state": "Open", "what": "A test.", "sources": [f"line {b['n']}"]}
+    assert call(digest, "digest_commit").startswith("Refused: nothing is staged")
     assert call(digest, "digest_add", entries=[{**entry, "state": "Done"}]).startswith("Refused")
     assert call(digest, "digest_add", entries=[entry]).startswith("Staged 1 entries")
     assert "A new entry" in call(digest, "digest_draft")
@@ -134,6 +135,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert f"{first} to {stored}" in text and ("What weighs more in the report" in text) == (role == "digest")
     args = json.loads(run_agent.server_for("grader", P, f))["mcpServers"]["feeds"]["args"]
     assert args[1:] == ["grader", P, first, stored, "opus-grader"], args
+    run_agent.chain = lambda project: project != "B"
+    assert run_agent.chains(["A", "B", "C"]) == ["B"], "the projects with no result are reported"
     held = run_agent.hold_store()
     try:
         run_agent.hold_store()
