@@ -96,4 +96,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert tools.connect().execute("select item from digest_sources where id = $1", [f"{P}-5"]).fetchall() == [(c[0],)]
     assert not list((store / "_digest" / P).glob("*.tmp")) and not (store / "_digest" / P / "draft.jsonl").exists()
 
+    # a period with no news
+    quarter = ("2026-09-26", "2026-12-16", 5)
+    assert tools.digest_commit(P, "2026-12-16", "2027-01-15", "test", no_news=True).startswith("Committed a digest with no entries")
+    assert stored() == ([f"{P}-5"], [quarter, ("2026-12-16", "2027-01-15", 5)])
+    tools.digest_add(P, entries(d))
+    assert tools.digest_commit(P, "2026-12-16", "2027-02-15", "test", no_news=True).startswith("Refused: 1 entries are staged")
+    out = tools.digest_commit(P, "2026-12-16", "2027-02-15", "test")
+    assert "1 older entries stay" in out and "replace" not in out, out
+    assert stored() == ([f"{P}-5", f"{P}-6"], [quarter, ("2026-12-16", "2027-02-15", 6)]), "news takes the place of no news"
+    out = tools.digest_commit(P, "2026-12-16", "2027-03-15", "test", no_news=True)
+    assert out.startswith("Refused: a digest with no entries would take the place of 1 entries"), out
+    assert stored() == ([f"{P}-5", f"{P}-6"], [quarter, ("2026-12-16", "2027-02-15", 6)])
+
 print("ok")

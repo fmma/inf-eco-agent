@@ -59,6 +59,8 @@ The tool checks every entry of the call. It answers "Staged ..." or "Refused" wi
 
 Finish with `digest_commit`. Nothing is in the digest before that. The period ends on <last>, the last day that the collected data can cover. A digest of this quarter is written every month. The commit puts your entries in place of the entries that an earlier digest of this quarter left in the store, so hand in the whole digest of <start> to <last>, not an addition to an old one. The digests of earlier quarters stay.
 
+When nothing in the period is news, stage nothing and call `digest_commit` with `no_news` set to true. Do not make news of items that are not news.
+
 ## Plain words
 
 Translate the project's own language. The reader does not know the project's names for its modes, tiers, modules and code paths. Say what a thing is and what the change means, and use a project name only together with such an explanation. The headline must be clear to a reader who has never seen the project.

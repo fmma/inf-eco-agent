@@ -85,9 +85,10 @@ def build(role, project, first, last, name):
         """Remove staged entry n. The numbers are those of digest_draft."""
         return tools.digest_drop(project, n)
 
-    def digest_commit() -> str:
-        """Put the staged entries in the store as the digest of the period. Nothing is in the digest before that."""
-        return tools.digest_commit(project, first, last, name)
+    def digest_commit(no_news: bool = False) -> str:
+        """Put the staged entries in the store as the digest of the period. Nothing is in the digest before that.
+        no_news: commit a digest with no entries, when nothing in the period is news and nothing is staged."""
+        return tools.digest_commit(project, first, last, name, no_news)
 
     made = locals()
     server = MCPServer("feeds")

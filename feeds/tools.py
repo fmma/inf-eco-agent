@@ -529,13 +529,16 @@ def digest_drop(project, k):
     return f"Dropped: {gone['headline']}. {len(staged)} staged in all."
 
 
-def digest_commit(project, first, last, digester=""):
+def digest_commit(project, first, last, digester="", no_news=False):
     """Commit the staged entries as the digest of the period first..last. They replace the entries of every
-    committed digest that the period holds. The digests that end where the period begins stay."""
+    committed digest that the period holds. The digests that end where the period begins stay.
+    no_news: commit a digest with no entries, for a period in which nothing is news."""
     global CON
     f, staged = _draft(project)
-    if not staged:
+    if not staged and not no_news:
         return f"Refused: nothing is staged for {project}."
+    if staged and no_news:
+        return f"Refused: {len(staged)} entries are staged. Commit them without no_news, or drop them first."
     periods = _periods(project)
     stay, fault = _period_rule(periods, first, last)
     if fault:
@@ -543,16 +546,23 @@ def digest_commit(project, first, last, digester=""):
     entries = f.parent / "entries.jsonl"
     old = [json.loads(x) for x in entries.read_text().splitlines()] if entries.exists() else []
     kept = [x for x in old if stay and x["n"] <= periods[stay - 1]["last_n"]]
+    if no_news and len(old) > len(kept):
+        return (f"Refused: a digest with no entries would take the place of {len(old) - len(kept)} entries of an "
+                f"earlier digest of this period. What was news in a period stays news.")
     n0 = max([0] + [p["last_n"] for p in periods] + [x["n"] for x in old])  # an id is not used again
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     staged.sort(key=lambda x: x["date"])
     new = [{"project": project, "n": n0 + k, **x, "committed": now, "digester": digester} for k, x in enumerate(staged, 1)]
-    row = {"project": project, "first_day": str(first), "last_day": str(last), "last_n": new[-1]["n"],
+    row = {"project": project, "first_day": str(first), "last_day": str(last), "last_n": new[-1]["n"] if new else n0,
            "committed": now, "digester": digester}
+    f.parent.mkdir(parents=True, exist_ok=True)
     _replace(f.parent / "covered.json", "".join(json.dumps(p) + "\n" for p in periods[:stay] + [row]))
-    _replace(entries, "".join(json.dumps(x) + "\n" for x in kept + new))
-    f.unlink()
+    if new:
+        _replace(entries, "".join(json.dumps(x) + "\n" for x in kept + new))
+    f.unlink(missing_ok=True)
     CON = None  # the views must see the new files
+    if not new:
+        return f"Committed a digest with no entries for {project}, for the period {first} to {last}."
     return (f"Committed {len(new)} entries for {project} ({project}-{new[0]['n']} to {project}-{new[-1]['n']}, "
             f"{sum(len(x['sources']) for x in new)} sources) for the period {first} to {last}."
             + (f" They replace {len(old) - len(kept)} older entries." if len(old) > len(kept) else "")
