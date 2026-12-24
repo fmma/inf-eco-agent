@@ -358,13 +358,6 @@
     "scored_date": "2026-09-02",
     "hype_signal_history": [
       {
-        "date": "2026-09-03",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-08",
         "citations": 0,
         "influential_citations": 0,
@@ -562,6 +555,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -1261,10 +1261,17 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 25,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 23,
+      "citations": 25,
       "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -2207,6 +2214,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -3018,10 +3032,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -3411,6 +3432,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -3594,13 +3622,6 @@
     "abstract": "Sharing context between LLMs in a multi-model system requires the receiving model to prefill the shared prefix because KV caches are model-specific. Recent closed-form cross-model KV transfer, hereafter Full-Head Mapping, avoids this replay by fitting a training-free affine mapper from source to target caches. However, its full-head design maps each target KV head from every source KV head in the selected layers, making transfer quality sensitive to architectural differences and causing mapper storage and application cost to grow with layer support. To this end, we introduce CacheBridge, which co-designs architecture-indexed mapper support, attention-aligned calibration, and bounded mapper construction while retaining a closed-form affine interface for online deployment. CacheBridge restricts each target head to a matched source head, weights reconstruction errors by causal attention sensitivity, and uses a fused GPU kernel to construct weighted sufficient statistics without materializing full observation tensors. Across three transfer directions, CacheBridge recovers the two Ministral 3 transfer directions where Full-Head Mapping loses substantial accuracy while preserving 99.83\\% mean target retention on Qwen3. On Qwen3 $14\\mathrm{B}\\to32\\mathrm{B}$, it reduces mapper storage by $8\\times$, accelerates application by up to $3.0\\times$, matches \\fullhead with one tenth of the calibration data, and reduces 500-sequence construction from 92.63 to 8.63 seconds ($10.7\\times$).",
     "scored_date": "2026-09-02",
     "hype_signal_history": [
-      {
-        "date": "2026-09-03",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-08",
         "citations": 0,
@@ -3803,11 +3824,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 10,
+      "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -4221,6 +4249,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -4428,6 +4463,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -4482,13 +4524,6 @@
     "abstract": "Mixture-of-Experts (MoE) architectures scale Large Language Model (LLM) capacity efficiently by activating a sparse subset of experts per token. However, modern MoE inference remains heavily constrained by the rigid, whole-expert abstraction. Existing frameworks manage, schedule, or prune experts as atomic execution units, which fixes the optimization boundary too early and leaves fine-grained intra-expert computational redundancy underexplored. In this work, we present PCoMoE, a path-compositional execution framework that shifts MoE inference from coarse-grained expert selection to fine-grained path composition. PCoMoE incorporates a path-level formulation of expert computation, a compatibility-aware layer-wise pruning strategy to suppress low-value path combinations, and a hardware-friendly execution engine to exploit reusable sub-expert structures under strictly bounded overheads. Experimental results demonstrate that PCoMoE achieves up to a 1.31x end-to-end inference speedup while enhancing model accuracy by 10%. The code is available at https://github.com/gzyyy0/PCoMoE",
     "scored_date": "2026-09-02",
     "hype_signal_history": [
-      {
-        "date": "2026-09-03",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-08",
         "citations": 0,
@@ -4691,10 +4726,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -5056,6 +5098,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -5295,6 +5344,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -5890,6 +5946,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -6481,10 +6544,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
+      "citations": 8,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -7455,13 +7525,6 @@
     "scored_date": "2026-09-02",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 1,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -7663,10 +7726,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -8274,13 +8344,6 @@
     "scored_date": "2026-09-03",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -8482,10 +8545,17 @@
         "influential_citations": 0,
         "hf_upvotes": 2,
         "github_stars": 11
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 2,
+        "github_stars": 11
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 5,
       "influential_citations": 0,
       "hf_upvotes": 2,
       "github_stars": 11
@@ -8661,6 +8731,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -9261,6 +9338,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -9455,6 +9539,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -9669,6 +9760,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -9838,13 +9936,6 @@
     "abstract": "The attention prefilling phase of long-context LLM inference scales quadratically, making self-attention a severe computational bottleneck. Traditional sparse attention methods mitigate this through fixed patterns or offline profiling, but lack the flexibility to adapt to input-dependent attention structure. Recent dynamic methods address this by routing heads to sparse patterns in real-time, but rely on indirect routing proxies with overhead and budget allocation mechanisms that overlook the post-softmax mass hierarchy. We present CRISP (Cliff-awaRe Input-adaptive Sparse Prefilling), which identifies and addresses two structural challenges in this dynamic routing paradigm. First, we show that the routing decision can be read directly off the structure of the proxy attention map. We replace the Jensen-Shannon Divergence (JSD) routing with C_struct, a structural proxy that measures mass at Vertical-Slash compatible positions and reproduces JSD's routing decisions while eliminating both the pooled matmul and subsequent KL divergence overhead. Second, we formalize the post-softmax mass cliff and demonstrate theoretically that strictly cumulative coverage thresholds accumulate O(n) background noise at long contexts. CRISP navigates this via a sink-aware threshold grounded in the noise floor. Empirically, across InfiniteBench, RULER and LongBench on two model families, CRISP is the strongest sparse method overall and matches or exceeds exact dense attention on retrieval-heavy benchmarks, recovering up to +28.0 pp on retrieval tasks over baselines and achieving up to a 5.30x attention speedup at 512k tokens, driven primarily by our O(n) noise elimination during selection while preserving structural integrity.",
     "scored_date": "2026-09-03",
     "hype_signal_history": [
-      {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-29",
         "citations": 0,
@@ -10043,6 +10134,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 5,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 5,
@@ -10270,6 +10368,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -10605,6 +10710,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -10763,6 +10875,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -11151,6 +11270,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -11481,6 +11607,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -12829,13 +12962,6 @@
     "scored_date": "2026-09-03",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -13037,10 +13163,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -13721,6 +13854,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -13933,13 +14073,6 @@
     "scored_date": "2026-09-03",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -14141,10 +14274,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -14437,6 +14577,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -14523,13 +14670,6 @@
     "abstract": "Language models spend most of their attention on a small fraction of context, yet they read the entire KV cache to find the few tokens that matter. If the user asks about a previous detail in a 1M-token conversation, global attention layers must scan the full context to generate each token of the reply. A prominent approach mitigates this cost by pre-selecting relevant tokens via lightweight proxy scores, but this extrinsic scoring still incurs O(N) per step. We take an intrinsic approach motivated by the simple question: wouldn't the model already know which parts of the context are relevant? To this end, we introduce Declarative Attention (DA), a protocol that elicits the model to declare where it needs to attend within its chain-of-thought, partitioning generation into three modes: <global> (full context), <focus> (a specific region), and <local> (recent output only). The inference engine parses these declarations like tool calls and skips most of the KV cache read. Under zero-shot evaluation across 15 long-context tasks, DA on off-the-shelf models (Gemma-4-31B, Qwen-3.6-27B) significantly reduces total attended tokens during decoding (52.0%, 31.1%) with modest accuracy drops (1.27pp, 2.75pp) that shrink with model scale. DA unlocks a new axis of sparse attention, with further potential under training-based methods that future work can explore.",
     "scored_date": "2026-09-03",
     "hype_signal_history": [
-      {
-        "date": "2026-09-25",
-        "citations": 1,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-29",
         "citations": 0,
@@ -14732,11 +14872,18 @@
         "influential_citations": 0,
         "hf_upvotes": 78,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 2,
+        "hf_upvotes": 78,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 3,
+      "influential_citations": 2,
       "hf_upvotes": 78,
       "github_stars": 0
     }
@@ -14903,13 +15050,6 @@
     "abstract": "Streaming video understanding is a critical capability for real-world applications, including embodied intelligence, autonomous driving, industrial monitoring, surveillance and early warning, and wearable assistants. However, processing continuous video streams with multimodal large language models (MLLMs) is computationally expensive. Existing efforts have explored reducing streaming overhead through visual token pruning, token merging, quantization, on-demand frame retrieval, and context offloading. However, most existing methods overlook the dimension of model depth. Repeatedly executing full-depth MLLM prefill over incoming frames is prohibitively expensive, incurring substantial computational overhead and causing the KV cache to grow at a rate directly proportional to the prefill depth. To address these challenges, we propose ShallowStream, a novel framework that leverages the shallow layers of an MLLM to simultaneously perform frame encoding and retrieval index building. During stream processing, ShallowStream maintains an always-on lightweight index using the KV cache of shallow layers. During query-time answering, we leverage the attention scores generated by the shallow layers to score context frames and employ a diversity-aware selection strategy to retrieve precise and comprehensive evidence. ShallowStream achieves performance on par with the strongest existing streaming methods, while reducing per-frame prefill latency and 10-second end-to-end latency by up to 52.1x and 11.9x, respectively. Our code is available at https://github.com/CURRENTF/ShallowStream.",
     "scored_date": "2026-09-03",
     "hype_signal_history": [
-      {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-29",
         "citations": 0,
@@ -15112,13 +15252,20 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 6
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 1,
+        "hf_upvotes": 3,
+        "github_stars": 7
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 7,
+      "influential_citations": 1,
       "hf_upvotes": 3,
-      "github_stars": 6
+      "github_stars": 7
     }
   },
   {
@@ -16053,6 +16200,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -16355,10 +16509,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 11,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 10,
+      "citations": 11,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -16414,13 +16575,6 @@
     "abstract": "We present Jina-OCR-v1, an end-to-end document parsing model built to serve on low-budget GPUs. It combines the compressed-vision encoder and the 3B mixture-of-experts decoder of DeepSeek-OCR, which activates about 570M parameters per token, with a FastMTP speculative decoding head that shares a single draft block recursively across K=3 prediction steps. Greedy verification makes decoding lossless. Post-training combines instruction alignment, robustness fine-tuning on difficult documents, and GRPO under dense verifiable rewards: deterministic formula, table, and structural checks that award partial credit. The training data mixes cleaned public corpora with targeted synthetic pages. At the default dynamic-resolution setting, Jina-OCR-v1 scores 91.14 on OmniDocBench v1.6 and 83.4 on olmOCR-Bench, and reaches the highest page throughput in our comparison at 2.57 pages per second. On a low-budget GPU such as the NVIDIA L4, FastMTP doubles decoding speed over greedy autoregressive decoding. The model is publicly available at https://huggingface.co/jinaai/jina-ocr-v1.",
     "scored_date": "2026-09-04",
     "hype_signal_history": [
-      {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-29",
         "citations": 0,
@@ -16623,10 +16777,17 @@
         "influential_citations": 0,
         "hf_upvotes": 14,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 14,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 14,
       "github_stars": 0
@@ -16945,6 +17106,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -17173,11 +17341,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 7,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -17397,6 +17572,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -17663,13 +17845,6 @@
     "scored_date": "2026-09-04",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 13,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -17871,11 +18046,18 @@
         "influential_citations": 0,
         "hf_upvotes": 31,
         "github_stars": 320
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 25,
+        "influential_citations": 2,
+        "hf_upvotes": 31,
+        "github_stars": 320
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 25,
+      "influential_citations": 2,
       "hf_upvotes": 31,
       "github_stars": 320
     }
@@ -18382,11 +18564,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 1,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -18830,13 +19019,6 @@
     "scored_date": "2026-09-04",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -19038,11 +19220,18 @@
         "influential_citations": 0,
         "hf_upvotes": 93,
         "github_stars": 75
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 11,
+        "influential_citations": 2,
+        "hf_upvotes": 93,
+        "github_stars": 75
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 11,
+      "influential_citations": 2,
       "hf_upvotes": 93,
       "github_stars": 75
     }
@@ -19415,6 +19604,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -19630,6 +19826,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -20899,6 +21102,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -21129,10 +21339,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -21372,13 +21589,6 @@
     "scored_date": "2026-09-04",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -21580,11 +21790,18 @@
         "influential_citations": 0,
         "hf_upvotes": 112,
         "github_stars": 120
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 18,
+        "influential_citations": 6,
+        "hf_upvotes": 112,
+        "github_stars": 120
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 18,
+      "influential_citations": 6,
       "hf_upvotes": 112,
       "github_stars": 120
     }
@@ -21820,13 +22037,6 @@
     "scored_date": "2026-09-04",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -22028,10 +22238,17 @@
         "influential_citations": 0,
         "hf_upvotes": 22,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 6,
+        "influential_citations": 0,
+        "hf_upvotes": 22,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 6,
       "influential_citations": 0,
       "hf_upvotes": 22,
       "github_stars": 0
@@ -22180,6 +22397,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 8,
+        "influential_citations": 4,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 8,
         "influential_citations": 4,
         "hf_upvotes": 0,
@@ -22431,6 +22655,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -23205,6 +23436,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -23711,6 +23949,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -24596,6 +24841,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -24712,13 +24964,6 @@
     "abstract": "Retrieval-Augmented Language Modeling (RALM) by integrating large language models (LLM) with relevant documents from an external corpus is a proven method for enabling the LLM to generate information beyond the scope of its pre-training corpus. Previous work utilizing retrieved content by simply prepending it to the input poses a high runtime issue, which degrades the inference efficiency of the LLMs because they fail to use the Key-Value (KV) cache efficiently. In this paper, we propose FlashBack, a modular RALM designed to improve the inference efficiency of RALM with appending context pattern while maintaining decent performance after fine-tuning by Low-Rank Adaption. FlashBack appends retrieved documents at the end of the context for efficiently utilizing the KV cache instead of prepending them. And we introduce Marking Token as two special prompt tokens for marking the boundary of the appending context during fine-tuning. Our experiments on testing generation quality show that FlashBack can remain decent generation quality in perplexity. And the inference speed of FlashBack is up to $4\\times$ faster than the prepending counterpart on a 7B LLM (Llama 2) in the runtime test. Via bypassing unnecessary re-computation, it demonstrates an advancement by achieving significantly faster inference speed, and this heightened efficiency will substantially reduce inferential cost.",
     "scored_date": "2026-09-09",
     "hype_signal_history": [
-      {
-        "date": "2026-09-25",
-        "citations": 2,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-29",
         "citations": 0,
@@ -24921,10 +25166,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -25978,13 +26230,6 @@
     "scored_date": "2026-09-09",
     "hype_signal_history": [
       {
-        "date": "2026-09-25",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-29",
         "citations": 0,
         "influential_citations": 0,
@@ -26186,11 +26431,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 10,
+      "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -26637,10 +26889,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
+      "citations": 5,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -26787,6 +27046,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 5,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -27520,6 +27786,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -27756,6 +28029,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -27866,10 +28146,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -28192,6 +28479,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -28761,6 +29055,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -29017,6 +29318,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -29394,6 +29702,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -29666,13 +29981,6 @@
     "scored_date": "2026-09-09",
     "hype_signal_history": [
       {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 35,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-25",
         "citations": 1,
         "influential_citations": 1,
@@ -29874,11 +30182,18 @@
         "influential_citations": 0,
         "hf_upvotes": 17,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 17,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 5,
+      "influential_citations": 1,
       "hf_upvotes": 17,
       "github_stars": 0
     }
@@ -30477,6 +30792,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -31389,6 +31711,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -31803,6 +32132,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -31978,13 +32314,6 @@
     "abstract": "Recent advancements in Large Language Models (LLMs) have significantly enhanced their ability to perform complex reasoning tasks, transitioning from fast and intuitive thinking (System 1) to slow and deep reasoning (System 2). While System 2 reasoning improves task accuracy, it often incurs substantial computational costs due to its slow thinking nature and inefficient or unnecessary reasoning behaviors. In contrast, System 1 reasoning is computationally efficient but leads to suboptimal performance. Consequently, it is critical to balance the trade-off between performance (benefits) and computational costs (budgets), giving rise to the concept of reasoning economy. In this survey, we provide a comprehensive analysis of reasoning economy in both the post-training and test-time inference stages of LLMs, encompassing i) the cause of reasoning inefficiency, ii) behavior analysis of different reasoning patterns, and iii) potential solutions to achieve reasoning economy. By offering actionable insights and highlighting open challenges, we aim to shed light on strategies for improving the reasoning economy of LLMs, thereby serving as a valuable resource for advancing research in this evolving area. We also provide a public repository to continually track developments in this fast-evolving field.",
     "scored_date": "2026-09-09",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 18,
-        "github_stars": 124
-      },
       {
         "date": "2026-09-25",
         "citations": 27,
@@ -32187,10 +32516,17 @@
         "influential_citations": 0,
         "hf_upvotes": 17,
         "github_stars": 124
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 33,
+        "influential_citations": 0,
+        "hf_upvotes": 17,
+        "github_stars": 124
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 33,
       "influential_citations": 0,
       "hf_upvotes": 17,
       "github_stars": 124
@@ -32475,10 +32811,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -32559,13 +32902,6 @@
     "abstract": "Existing text-to-image diffusion models excel at generating high-quality images, but face significant efficiency challenges when scaled to high resolutions, like 4K image generation. While previous research accelerates diffusion models in various aspects, it seldom handles the inherent redundancy within the latent space. To bridge this gap, this paper introduces DC-Gen, a general framework that accelerates text-to-image diffusion models by leveraging a deeply compressed latent space. Rather than a costly training-from-scratch approach, DC-Gen uses an efficient post-training pipeline to preserve the quality of the base model. A key challenge in this paradigm is the representation gap between the base model's latent space and a deeply compressed latent space, which can lead to instability during direct fine-tuning. To overcome this, DC-Gen first bridges the representation gap with a lightweight embedding alignment training. Once the latent embeddings are aligned, only a small amount of LoRA fine-tuning is needed to unlock the base model's inherent generation quality. We verify DC-Gen's effectiveness on SANA and FLUX.1-Krea. The resulting DC-Gen-SANA and DC-Gen-FLUX models achieve quality comparable to their base models but with a significant speedup. Specifically, DC-Gen-FLUX reduces the latency of 4K image generation by 53x on the NVIDIA H100 GPU. When combined with NVFP4 SVDQuant, DC-Gen-FLUX generates a 4K image in just 3.5 seconds on a single NVIDIA 5090 GPU, achieving a total latency reduction of 138x compared to the base FLUX.1-Krea model. Code: https://github.com/dc-ai-projects/DC-Gen.",
     "scored_date": "2026-09-09",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 10,
-        "github_stars": 422
-      },
       {
         "date": "2026-09-25",
         "citations": 6,
@@ -32768,11 +33104,18 @@
         "influential_citations": 0,
         "hf_upvotes": 9,
         "github_stars": 437
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 14,
+        "influential_citations": 1,
+        "hf_upvotes": 9,
+        "github_stars": 437
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 14,
+      "influential_citations": 1,
       "hf_upvotes": 9,
       "github_stars": 437
     }
@@ -32998,10 +33341,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 11,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 9,
+      "citations": 11,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -33224,6 +33574,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 4,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -33676,6 +34033,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -34204,6 +34568,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -34595,6 +34966,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -34740,6 +35118,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -35055,6 +35440,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -35673,6 +36065,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -35820,6 +36219,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -36204,6 +36610,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -36732,6 +37145,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -37174,10 +37594,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -37448,10 +37875,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -38092,6 +38526,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -39856,6 +40297,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -40000,10 +40448,17 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -40247,13 +40702,6 @@
     "scored_date": "2026-09-10",
     "hype_signal_history": [
       {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-25",
         "citations": 0,
         "influential_citations": 0,
@@ -40455,10 +40903,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -41301,6 +41756,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -41487,10 +41949,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 6,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
+      "citations": 6,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -41802,10 +42271,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -42001,6 +42477,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -42231,6 +42714,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -42369,6 +42859,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -42668,6 +43165,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 6,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -42834,10 +43338,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -43160,6 +43671,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -44229,6 +44747,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -44372,10 +44897,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 9,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 6,
+      "citations": 9,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -44595,6 +45127,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -44636,13 +45175,6 @@
     "abstract": "Video understanding has rapidly evolved toward video large language models (VideoLLMs): systems that couple video representations with pretrained large language models and condition generation on a textual prompt. Their strong performance on captioning, question answering, retrieval and temporal grounding comes at a computation and memory cost that grows with frame count and context length, limiting deployment in real-time, mobile and resource-constrained settings. This survey covers inference-efficiency mechanisms for visual and audiovisual VideoLLMs that report concrete reductions in parameter count, FLOPs per input, latency, memory, or visual and audio token count. We analyze bottlenecks across frame sampling, modality encoding, connector-level token reduction, and LLM prefilling and decoding. We organize methods by the pipeline stage at which they act, covering VideoLLMs developed since late 2022 together with earlier frame-sampling and vision-encoder mechanisms that remain components of current pipelines. We assemble literature-reported accuracy--cost comparisons under shared host models and input protocols wherever available, distinguish them from heterogeneous cross-paper evidence, and identify gaps in audiovisual efficiency and standardized evaluation. We maintain a repository at https://github.com/momentslab/awesome-efficient-videollm.",
     "scored_date": "2026-09-10",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 17,
-        "github_stars": 9
-      },
       {
         "date": "2026-09-25",
         "citations": 0,
@@ -44845,6 +45377,13 @@
         "influential_citations": 0,
         "hf_upvotes": 9,
         "github_stars": 16
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 9,
+        "github_stars": 16
       }
     ],
     "hype_signals": {
@@ -44988,6 +45527,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -45868,6 +46414,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -46067,10 +46620,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -46396,6 +46956,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -46628,11 +47195,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 5,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -47209,6 +47783,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -47384,6 +47965,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -47636,6 +48224,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -48071,10 +48666,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -48733,11 +49335,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -49006,6 +49615,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -49221,6 +49837,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -49408,6 +50031,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -49752,10 +50382,17 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
+      "citations": 5,
       "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -50064,11 +50701,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 11,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 8,
-      "influential_citations": 0,
+      "citations": 11,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -50205,6 +50849,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -50687,6 +51338,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -51040,6 +51698,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -51283,6 +51948,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -51455,6 +52127,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -52367,6 +53046,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -52784,11 +53470,18 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
-      "influential_citations": 1,
+      "citations": 5,
+      "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -52987,6 +53680,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -53367,10 +54067,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -54218,6 +54925,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -54359,6 +55073,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -55399,6 +56120,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -55656,6 +56384,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 4,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -56000,6 +56735,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -56032,13 +56774,6 @@
     "abstract": "Post-training attention sparsification reduces the quadratic cumulative attention cost of pretrained Transformers by selecting a small set of context units (tokens or blocks) for each query. Existing trainable methods usually use a lightweight selector to score context units, followed by hard Top-K selection that blocks gradients from the language modeling loss. Consequently, these methods commonly distill layer-wise dense attention distributions. Although this encourages the selector to rank context units by dense attention weights in the original model, the ranking is not directly aligned with their impact on predictions under a fixed attention budget (i.e., the number of attended context units per query), potentially wasting the limited budget on less useful units. To address this misalignment, we propose Simple Attention Sparsification (SAS), a gated sparse attention mechanism that optimizes context ranking end-to-end with the language modeling loss. The key idea is to inject the selector's continuous scores into attention logits during training, allowing the loss to update the selector through standard backpropagation. We identify several choices crucial for this simple design to work well in practice: placing the gate inside the attention softmax in log form, using normalized softmax gates to calibrate historical context against the always-retained current block, and preserving continuous selector scores so the model learns relative priorities rather than only hard selections. To support long-sequence training, we implement a memory-efficient Triton kernel that integrates SAS into FlashAttention-style computation. Across reasoning, long-context understanding, and agentic tasks, SAS consistently outperforms trainable sparse attention baselines across attention budgets, with especially large gains under tight budgets, demonstrating more effective context ranking for downstream tasks.",
     "scored_date": "2026-09-22",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 65,
-        "github_stars": 60
-      },
       {
         "date": "2026-09-25",
         "citations": 0,
@@ -56241,11 +56976,18 @@
         "influential_citations": 0,
         "hf_upvotes": 65,
         "github_stars": 69
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 65,
+        "github_stars": 69
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 5,
+      "influential_citations": 1,
       "hf_upvotes": 65,
       "github_stars": 69
     }
@@ -56752,13 +57494,6 @@
     "scored_date": "2026-09-22",
     "hype_signal_history": [
       {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 0,
-        "github_stars": 0
-      },
-      {
         "date": "2026-09-25",
         "citations": 0,
         "influential_citations": 0,
@@ -56960,11 +57695,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 6,
+        "influential_citations": 3,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 6,
+      "influential_citations": 3,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -57167,6 +57909,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -58007,10 +58756,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -58353,10 +59109,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -58492,6 +59255,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -58833,6 +59603,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -58991,10 +59768,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -59235,6 +60019,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 4,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -59848,6 +60639,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -60411,6 +61209,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -60827,10 +61632,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -61242,10 +62054,17 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 3,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 3,
       "github_stars": 0
@@ -61867,6 +62686,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -62064,10 +62890,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -62207,6 +63040,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 8,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 8,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -62812,6 +63652,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -62995,6 +63842,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -63174,6 +64028,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -63675,6 +64536,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -63947,10 +64815,17 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 1,
       "github_stars": 0
@@ -64232,10 +65107,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -64548,10 +65430,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -64894,10 +65783,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -65159,6 +66055,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -65338,6 +66241,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -65668,6 +66578,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -65727,13 +66644,6 @@
     "abstract": "Orthrus is a hybrid autoregressive-diffusion architecture that accelerates autoregressive language-model inference by generating multiple tokens in parallel while using a frozen autoregressive backbone. Its central claim is that an intra-model consensus mechanism enables lossless speculative decoding, producing the same output sequence as the autoregressive model. We independently reproduce Orthrus and examine this claim under different numerical precisions. Under BF16 inference, exact trajectory matching occurs in only 45% of cases for the authors' checkpoint and 43% for our independently trained model across 1,190 prompts from 12 domains. The probability of exact matching is also strongly associated with the response-conditional perplexity of the reference model. Despite this trajectory divergence, Orthrus does not show systematic degradation on downstream lm-eval-harness benchmarks. In contrast, repeating the trajectory evaluation with FP32 yields exact trajectory matching on all evaluated prompts. These results show that the practical losslessness of Orthrus depends on numerical precision and that exact trajectory equivalence should be evaluated separately from downstream task performance.",
     "scored_date": "2026-09-22",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 37,
-        "github_stars": 0
-      },
       {
         "date": "2026-09-25",
         "citations": 0,
@@ -65936,10 +66846,17 @@
         "influential_citations": 0,
         "hf_upvotes": 32,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 32,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 32,
       "github_stars": 0
@@ -66456,6 +67373,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -66625,6 +67549,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -68073,6 +69004,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -68399,10 +69337,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -68629,10 +69574,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 8,
+      "citations": 10,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -69044,10 +69996,17 @@
         "influential_citations": 0,
         "hf_upvotes": 58,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 58,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 58,
       "github_stars": 0
@@ -69458,6 +70417,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -69786,10 +70752,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -69998,6 +70971,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -70158,6 +71138,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -70718,11 +71705,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 3,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -71172,6 +72166,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -71408,6 +72409,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -72055,6 +73063,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -72285,6 +73300,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -72761,6 +73783,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -73361,6 +74390,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -73754,11 +74790,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -74280,6 +75323,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -75168,6 +76218,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -75306,6 +76363,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -75593,6 +76657,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -75781,6 +76852,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -76512,11 +77590,18 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 36,
+        "influential_citations": 16,
+        "hf_upvotes": 3,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 36,
+      "influential_citations": 16,
       "hf_upvotes": 3,
       "github_stars": 0
     }
@@ -76654,6 +77739,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -76858,6 +77950,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -77234,6 +78333,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -77526,6 +78632,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 1,
@@ -78419,10 +79532,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -78614,6 +79734,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -79492,6 +80619,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -79702,6 +80836,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -79924,6 +81065,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -80188,6 +81336,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -80607,11 +81762,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 4,
+      "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -80750,6 +81912,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -80930,6 +82099,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -81102,6 +82278,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -82484,6 +83667,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -82746,6 +83936,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -83061,6 +84258,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -83429,10 +84633,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -83607,6 +84818,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -83817,6 +85035,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -84445,6 +85670,13 @@
         "influential_citations": 0,
         "hf_upvotes": 5,
         "github_stars": 11
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 5,
+        "github_stars": 11
       }
     ],
     "hype_signals": {
@@ -84724,6 +85956,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -85480,10 +86719,17 @@
         "influential_citations": 0,
         "hf_upvotes": 9,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 9,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 9,
       "github_stars": 0
@@ -86230,6 +87476,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -86378,10 +87631,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -86684,10 +87944,17 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 2
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 3,
+        "github_stars": 2
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 3,
       "github_stars": 2
@@ -86923,13 +88190,20 @@
         "influential_citations": 0,
         "hf_upvotes": 39,
         "github_stars": 11613
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 39,
+        "github_stars": 11646
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 3,
+      "influential_citations": 1,
       "hf_upvotes": 39,
-      "github_stars": 11613
+      "github_stars": 11646
     }
   },
   {
@@ -87532,6 +88806,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -87689,6 +88970,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -87854,6 +89142,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -88540,6 +89835,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -88755,6 +90057,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -89292,12 +90601,19 @@
         "influential_citations": 0,
         "hf_upvotes": 220,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 462,
+        "influential_citations": 39,
+        "hf_upvotes": 221,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 220,
+      "citations": 462,
+      "influential_citations": 39,
+      "hf_upvotes": 221,
       "github_stars": 0
     }
   },
@@ -90044,10 +91360,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -90512,6 +91835,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -90709,11 +92039,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
-      "influential_citations": 0,
+      "citations": 5,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -90965,6 +92302,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -91292,6 +92636,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -91501,10 +92852,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -91749,10 +93107,17 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 1,
       "github_stars": 0
@@ -92244,11 +93609,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -92547,6 +93919,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -92707,6 +94086,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -92944,6 +94330,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -93084,6 +94477,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -93368,6 +94768,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -93772,6 +95179,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -94210,6 +95624,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -95232,6 +96653,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -95403,6 +96831,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -96128,6 +97563,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -96384,6 +97826,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -96713,6 +98162,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -96931,10 +98387,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -97521,11 +98984,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 1,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -98090,10 +99560,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -98405,6 +99882,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -98789,10 +100273,17 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 1,
       "github_stars": 0
@@ -100274,10 +101765,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -100859,11 +102357,18 @@
         "influential_citations": 0,
         "hf_upvotes": 9,
         "github_stars": 5
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 27,
+        "influential_citations": 11,
+        "hf_upvotes": 9,
+        "github_stars": 5
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 27,
+      "influential_citations": 11,
       "hf_upvotes": 9,
       "github_stars": 5
     }
@@ -101218,6 +102723,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -101435,6 +102947,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -102087,6 +103606,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -102650,6 +104176,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -103076,6 +104609,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -103324,6 +104864,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -103909,6 +105456,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -104346,6 +105900,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -104982,6 +106543,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -105211,6 +106779,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -105588,6 +107163,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -105999,10 +107581,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 7,
+      "citations": 10,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -106507,10 +108096,17 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 9,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 8,
+      "citations": 9,
       "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -107180,10 +108776,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -107385,11 +108988,18 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 12,
+        "influential_citations": 1,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 12,
+      "influential_citations": 1,
       "hf_upvotes": 1,
       "github_stars": 0
     }
@@ -107609,6 +109219,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -107756,6 +109373,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 5,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -107994,6 +109618,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -108197,6 +109828,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -108718,11 +110356,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -108964,10 +110609,17 @@
         "influential_citations": 0,
         "hf_upvotes": 84,
         "github_stars": 47
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 84,
+        "github_stars": 47
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 84,
       "github_stars": 47
@@ -109213,11 +110865,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 8,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -109508,11 +111167,18 @@
         "influential_citations": 0,
         "hf_upvotes": 7,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 1,
+        "hf_upvotes": 7,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 8,
+      "influential_citations": 1,
       "hf_upvotes": 7,
       "github_stars": 0
     }
@@ -110063,10 +111729,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 5,
+      "citations": 7,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -110320,10 +111993,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -110605,10 +112285,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -110921,11 +112608,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 1,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -111101,11 +112795,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 6,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 6,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -111167,13 +112868,6 @@
     "abstract": "Diffusion Large Language Models (dLLMs) have recently emerged as a promising alternative to autoregressive LLMs by enabling non-autoregressive text generation. However, their practical deployment remains limited by inefficient inference, largely due to the absence of effective Key-Value (KV) caching and scalable parallel decoding mechanisms. Existing acceleration methods typically study KV caching and parallel decoding in isolation, overlooking the I/O bottlenecks that arise when cache reuse and parallel token verification are jointly applied. In this work, we introduce $\\textbf{Flash-dLLM}$, a training-free inference acceleration framework for fast and memory-efficient dLLMs. Flash-dLLM first identifies GPU memory I/O as a dominant bottleneck in KV-cache-enabled dLLM inference and addresses it with an I/O-aware fused KV-cache kernel that reduces redundant memory movement. Building on this optimized cache mechanism, Flash-dLLM further proposes an efficient KV-cache-driven draft-and-verify decoding strategy, where the dLLM itself serves as both drafter and verifier without requiring an auxiliary model. This unified design enables faster decoding while preserving generation quality and improving scalability to longer sequences and larger batch size. Extensive experiments on mathematical reasoning and code-generation benchmarks demonstrate that Flash-dLLM consistently outperforms existing state-of-the-art dLLM acceleration methods in both inference speed and memory efficiency. In particular, it achieves $5.1\\times$ and $11.0\\times$ speedups over prior strongest baseline Elastic-Cache on GSM8K and HumanEval, respectively.",
     "scored_date": "2026-09-24",
     "hype_signal_history": [
-      {
-        "date": "2026-09-24",
-        "citations": 0,
-        "influential_citations": 0,
-        "hf_upvotes": 13,
-        "github_stars": 8
-      },
       {
         "date": "2026-09-25",
         "citations": 0,
@@ -111376,10 +113070,17 @@
         "influential_citations": 0,
         "hf_upvotes": 16,
         "github_stars": 20
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 16,
+        "github_stars": 20
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 16,
       "github_stars": 20
@@ -111888,6 +113589,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -112464,6 +114172,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -112720,11 +114435,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
-      "influential_citations": 0,
+      "citations": 3,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -113355,6 +115077,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -113528,6 +115257,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -113898,10 +115634,17 @@
         "influential_citations": 0,
         "hf_upvotes": 2,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 2,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 2,
       "github_stars": 0
@@ -114341,10 +116084,17 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 1,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 1,
       "github_stars": 0
@@ -114599,10 +116349,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -114877,6 +116634,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -115064,11 +116828,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 12,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 12,
+      "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -115740,12 +117511,19 @@
         "influential_citations": 0,
         "hf_upvotes": 5,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 5,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -116107,10 +117885,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -116281,6 +118066,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -116555,10 +118347,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -117127,6 +118926,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -117550,12 +119356,19 @@
         "influential_citations": 0,
         "hf_upvotes": 2,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 2,
+      "citations": 4,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -118370,10 +120183,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -118546,6 +120366,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -119471,6 +121298,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -119758,6 +121592,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -120703,6 +122544,13 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -121060,12 +122908,19 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 9,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 9,
       "influential_citations": 0,
-      "hf_upvotes": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -121479,11 +123334,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
-      "influential_citations": 0,
+      "citations": 3,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -121933,6 +123795,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -122250,11 +124119,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
-      "influential_citations": 0,
+      "citations": 4,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -122644,10 +124520,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -122960,6 +124843,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -123156,6 +125046,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -123918,6 +125815,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -124188,6 +126092,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -124673,10 +126584,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 8,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -125057,6 +126975,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -125509,11 +127434,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 14,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 14,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -125684,6 +127616,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -125983,6 +127922,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -126114,6 +128060,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -126654,6 +128607,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -128079,12 +130039,19 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 25,
+        "influential_citations": 3,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 3,
+      "citations": 25,
+      "influential_citations": 3,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -128446,6 +130413,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -128871,6 +130845,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -130367,6 +132348,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -130888,6 +132876,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -131326,6 +133321,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -131474,6 +133476,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -131650,6 +133659,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -131798,6 +133814,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -132070,12 +134093,19 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
-      "hf_upvotes": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -132455,6 +134485,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -132919,13 +134956,20 @@
         "influential_citations": 0,
         "hf_upvotes": 4,
         "github_stars": 7
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 4,
-      "github_stars": 7
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -133219,10 +135263,17 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -133569,12 +135620,19 @@
         "influential_citations": 0,
         "hf_upvotes": 28,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 28,
+      "citations": 3,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -134038,6 +136096,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -134173,6 +136238,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -134638,10 +136710,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -134844,11 +136923,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -135056,6 +137142,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -135438,6 +137531,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -135642,6 +137742,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -136507,6 +138614,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -137139,6 +139253,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -137323,10 +139444,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 10,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 9,
+      "citations": 10,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -137992,10 +140120,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -138259,13 +140394,20 @@
         "influential_citations": 0,
         "hf_upvotes": 5,
         "github_stars": 14
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 5,
-      "github_stars": 14
+      "citations": 3,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -138605,10 +140747,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -138843,10 +140992,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -139134,13 +141290,20 @@
         "influential_citations": 0,
         "hf_upvotes": 8,
         "github_stars": 1
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 8,
-      "github_stars": 1
+      "citations": 1,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -139347,10 +141510,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -139519,6 +141689,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -139917,6 +142094,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -140134,13 +142318,20 @@
         "influential_citations": 0,
         "hf_upvotes": 19,
         "github_stars": 15
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 8,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 19,
-      "github_stars": 15
+      "citations": 8,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -140378,6 +142569,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -140519,10 +142717,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 6,
+      "citations": 7,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -141037,13 +143242,20 @@
         "influential_citations": 0,
         "hf_upvotes": 8,
         "github_stars": 25
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 8,
-      "github_stars": 25
+      "citations": 7,
+      "influential_citations": 2,
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -141314,6 +143526,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -141524,6 +143743,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -141834,13 +144060,20 @@
         "influential_citations": 0,
         "hf_upvotes": 5,
         "github_stars": 163
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
-      "hf_upvotes": 5,
-      "github_stars": 163
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -142412,10 +144645,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -143007,12 +145247,19 @@
         "influential_citations": 0,
         "hf_upvotes": 26,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
-      "hf_upvotes": 26,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -143362,6 +145609,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -143692,11 +145946,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 5,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -143949,6 +146210,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 8,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 8,
         "influential_citations": 2,
         "hf_upvotes": 0,
@@ -144315,6 +146583,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -144774,13 +147049,20 @@
         "influential_citations": 0,
         "hf_upvotes": 13,
         "github_stars": 749
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 13,
-      "github_stars": 749
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -145016,13 +147298,20 @@
         "influential_citations": 0,
         "hf_upvotes": 21,
         "github_stars": 749
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 21,
-      "github_stars": 749
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -145957,6 +148246,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -146781,6 +149077,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -147164,12 +149467,19 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 3,
       "influential_citations": 0,
-      "hf_upvotes": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -147763,6 +150073,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -148137,6 +150454,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -148451,6 +150775,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -148585,6 +150916,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -148756,6 +151094,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -148978,10 +151323,17 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -149473,6 +151825,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -149718,12 +152077,19 @@
         "influential_citations": 0,
         "hf_upvotes": 9,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 7,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 9,
+      "citations": 7,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -149946,12 +152312,19 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
-      "hf_upvotes": 3,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -150121,10 +152494,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -150353,10 +152733,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 2,
+      "citations": 3,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -150708,12 +153095,19 @@
         "influential_citations": 0,
         "hf_upvotes": 4,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
-      "hf_upvotes": 4,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -150943,12 +153337,19 @@
         "influential_citations": 0,
         "hf_upvotes": 4,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 4,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -151160,6 +153561,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -151493,6 +153901,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -151834,11 +154249,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 2,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -152248,6 +154670,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -152489,10 +154918,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 4,
+      "citations": 5,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -153237,10 +155673,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 5,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -153446,10 +155889,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 4,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 4,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -153724,6 +156174,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -154033,6 +156490,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -154499,11 +156963,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 1,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -154621,6 +157092,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -154832,13 +157310,20 @@
         "influential_citations": 0,
         "hf_upvotes": 7,
         "github_stars": 1
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
-      "hf_upvotes": 7,
-      "github_stars": 1
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -155073,13 +157558,20 @@
         "influential_citations": 0,
         "hf_upvotes": 7,
         "github_stars": 1
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
-      "hf_upvotes": 7,
-      "github_stars": 1
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -155206,6 +157698,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -155487,10 +157986,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -155860,12 +158366,19 @@
         "influential_citations": 0,
         "hf_upvotes": 13,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 13,
+      "citations": 3,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -156420,6 +158933,13 @@
       },
       {
         "date": "2026-12-23",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -156989,6 +159509,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -157536,11 +160063,18 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
+      "citations": 1,
+      "influential_citations": 1,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -157891,6 +160425,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -158103,6 +160644,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -158261,10 +160809,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 1,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -158738,6 +161293,13 @@
         "influential_citations": 1,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -159137,12 +161699,19 @@
         "influential_citations": 0,
         "hf_upvotes": 3,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
-      "influential_citations": 0,
-      "hf_upvotes": 3,
+      "citations": 1,
+      "influential_citations": 1,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -159347,6 +161916,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -159542,6 +162118,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -159676,6 +162259,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 7,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 7,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -160136,6 +162726,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -160690,13 +163287,20 @@
         "influential_citations": 0,
         "hf_upvotes": 1,
         "github_stars": 11
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 1,
-      "github_stars": 11
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -161157,13 +163761,20 @@
         "influential_citations": 0,
         "hf_upvotes": 7,
         "github_stars": 63
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
-      "hf_upvotes": 7,
-      "github_stars": 63
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -161294,6 +163905,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -161563,12 +164181,19 @@
         "influential_citations": 0,
         "hf_upvotes": 5,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
-      "hf_upvotes": 5,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -162018,11 +164643,18 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 5,
+        "influential_citations": 4,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 3,
-      "influential_citations": 2,
+      "citations": 5,
+      "influential_citations": 4,
       "hf_upvotes": 0,
       "github_stars": 0
     }
@@ -162307,6 +164939,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 2,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -163023,10 +165662,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -163178,6 +165824,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -163845,10 +166498,17 @@
         "influential_citations": 2,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 13,
+        "influential_citations": 2,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 11,
+      "citations": 13,
       "influential_citations": 2,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -164059,6 +166719,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -164747,12 +167414,19 @@
         "influential_citations": 0,
         "hf_upvotes": 11,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
-      "hf_upvotes": 11,
+      "hf_upvotes": 0,
       "github_stars": 0
     }
   },
@@ -164903,6 +167577,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -165076,6 +167757,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -165313,10 +168001,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -165472,6 +168167,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -165804,6 +168506,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -166064,6 +168773,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -166493,6 +169209,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -166685,6 +169408,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 1,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -166894,6 +169624,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -167046,6 +169783,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 0,
         "influential_citations": 0,
         "hf_upvotes": 0,
@@ -167608,13 +170352,20 @@
         "influential_citations": 0,
         "hf_upvotes": 22,
         "github_stars": 9
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 1,
       "influential_citations": 0,
-      "hf_upvotes": 22,
-      "github_stars": 9
+      "hf_upvotes": 0,
+      "github_stars": 0
     }
   },
   {
@@ -167806,6 +170557,13 @@
       },
       {
         "date": "2026-12-17",
+        "citations": 3,
+        "influential_citations": 1,
+        "hf_upvotes": 0,
+        "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
         "citations": 3,
         "influential_citations": 1,
         "hf_upvotes": 0,
@@ -168363,6 +171121,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 1,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -168789,6 +171554,13 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
@@ -169010,10 +171782,17 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 0
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 2,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
-      "citations": 0,
+      "citations": 2,
       "influential_citations": 0,
       "hf_upvotes": 0,
       "github_stars": 0
@@ -169350,13 +172129,20 @@
         "influential_citations": 0,
         "hf_upvotes": 0,
         "github_stars": 1
+      },
+      {
+        "date": "2026-12-24",
+        "citations": 0,
+        "influential_citations": 0,
+        "hf_upvotes": 0,
+        "github_stars": 0
       }
     ],
     "hype_signals": {
       "citations": 0,
       "influential_citations": 0,
       "hf_upvotes": 0,
-      "github_stars": 1
+      "github_stars": 0
     }
   },
   {
