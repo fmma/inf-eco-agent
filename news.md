@@ -1,41 +1,26 @@
-I've hit a wall that I can't get around on my own in this session, so let me lay out exactly what's wrong and how to unblock me.
+I've read the full paper. Now I'll write the flash-news bulletin with my rescored relevance.
 
-## The problem
+Key assessment: The full text confirms solid, concrete systems work, but it's narrow to Qualcomm Hexagon (HVX/HMX) and largely incremental on T-MAN. The initial 93 (abstract-only) was generous for the broad inference audience — I'm adjusting down but it clears the bar comfortably.
 
-The `Read` tool **cannot open the PDFs here**. In this environment it renders PDF pages with `pdftoppm` (poppler-utils), which isn't installed:
+# Inference Ecosystem — Flash News
+**2026-12-26 · 1 paper**
 
-```
-pdftoppm is not installed. Install poppler-utils ... to enable PDF page rendering.
-```
+The scanner surfaced a single new paper today — a deep, hardware-specific systems contribution worth a look if you touch edge or on-device deployment.
 
-I confirmed the 8 PDFs are all present in `data/pdfs/` (184 KB–970 KB each), so the content is on disk — I just can't turn it into text.
+## [eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](https://arxiv.org/abs/2612.40642)
 
-## Fallbacks I tried — all declined by this session's permissions
+eTorch-QNN runs **external GPTQ W4 and GGUF FP8 checkpoints directly in compressed form** on Qualcomm Hexagon NPUs, pairing an HVX bit-serial W4 lookup path (built on T-MAN) with a hybrid HVX/HMX FP8 path — breaking the lock-in of Qualcomm's rigid Genie toolchain. The kernel work is the real meat: a 64-wide INT16 butterfly LUT construction plus groupwise integer combination and fused power-of-2 scaling cut INT32→float conversions 75% and scaling multiplies 81.3% versus T-MAN, while graph-level tricks (QKV/Gate-Up projection fusion, aligned KV8 AV partitioning, two-query GQA grouping, and four-way multi-capacity candidate switching at just 0.93% binary overhead) attack static-attention waste at long context. On SA8797 at CL4096, W4A16 Qwen3-1.7B decodes at 51.8–55.3 tok/s single-process and 186–198 tok/s across four cores — up to **11.0%/30.4% over Genie** (with/without native KV) and **37.4%** under 2:2 mixed-model concurrency; the FP8 path adds 6.7% decode throughput over native FP16 at matched multimodal accuracy.
 
-- **`gs` (ghostscript)** — it *is* installed (`/run/current-system/sw/bin/gs`), and its `txtwrite` device would extract text cleanly. Declined (even with the sandbox override).
-- **`python3`** + a PDF library — declined (and no PDF lib is installed in `.venv` anyway).
-- **Writing a helper script / text output** (project dir or `/tmp`) — declined.
-- **`WebSearch`** (to pull the papers another way) — declined. There's no direct `WebFetch` tool, and since these are December 2026 arXiv IDs, the live web likely can't serve them regardless.
+Why care right now: if you ship LLMs to phones or automotive NPUs, this is a concrete blueprint for decoupling quantized-weight ingestion from hardware kernels and squeezing the Hexagon memory-bandwidth ceiling. The catch — and why it drops from the abstract score — is how narrow it is: Hexagon-only, incremental over T-MAN, and single-digit-to-11% gains over the strongest vendor baseline. Little transfers to datacenter GPU serving.
 
-Only read-only commands (`ls`, `which`) and `Read` are going through, and the session is confined to `/home/fmadsen/inf-eco-agent`.
-
-## To unblock me (any one of these)
-
-1. **Approve ghostscript** (easiest — it's already installed). Say "go ahead" and approve the prompt; I'll extract all 8 PDFs to text and write the bulletin. The command per file is:
-   `gs -dNOPAUSE -dBATCH -dQUIET -sDEVICE=txtwrite -sOutputFile=data/pdfs/<id>.txt data/pdfs/<id>.pdf`
-2. **Install poppler** so `Read` works natively (also fixes future local runs) — on NixOS roughly `nix profile install nixpkgs#poppler_utils`, then restart the session.
-3. **Add a PDF lib**: `pip install pymupdf` into `.venv`, then approve one `python3` run of an extraction script.
-
-I'm deliberately **not** writing the bulletin from the abstracts and dressing it up as if I'd read the full papers — the prompt requires a full-text rescore, and I won't fabricate PDF-specific details I haven't actually seen.
-
-If you'd rather I draft a bulletin **from the abstracts only** (they're detailed — they already carry the headline speedups and benchmarks), tell me and I'll do that, clearly labeled as abstract-based so it isn't mistaken for the full-text version. Otherwise, pick an unblock option above and I'll finish the job properly.
+**Score: 78 (was 93)**
 
 ---
 
 ## Surge Watch
 
-**[DSpark](https://arxiv.org/abs/2607.05147) is quietly becoming speculative decoding's most-*adopted* idea:** citations rose 115 → 136 since Dec 17, but the real tell is influential citations — now **65, up from 56** two weeks ago and just 19 back in October. Its semi-autoregressive drafting is getting built on, not merely cited.
+**[DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) is the citation juggernaut of the holiday week:** it jumped **398 → 462 citations (+64) on Dec 24** alone, influential citations climbing 32 → 39. Roughly three months past its September drop, it's now the single fastest-accumulating paper in the set — KV-cache compression getting cited at a pace usually reserved for flagship model reports.
 
-**Two attention papers broke long plateaus right after Dec 20.** [StreamingVLM](https://arxiv.org/abs/2510.09608) sat flat at 145 citations for two weeks, then leapt to **173 (+28) by Dec 25** (influential 15 → 18) — it's now more than doubled since September. [MiniMax Sparse Attention](https://arxiv.org/abs/2606.13392) snapped a two-week freeze at 60 to reach **80 (+20)** over the same window.
+**[DFlash](https://arxiv.org/abs/2602.06036) keeps proving speculative decoding's appetite for block diffusion:** citations went **257 → 312 (+55) since Dec 20**, but the real tell is influential citations — now **135, up from 110** six days ago. Nearly half its total citations are substantive build-ons, an unusually high ratio for a specdec paper.
 
-**First real buzz for a holiday-week drop:** [ESPA](https://arxiv.org/abs/2612.29160) — trillion-param models on consumer devices — pulled **63 → 72 HF upvotes and 20 → 37 GitHub stars since Dec 19**. Small absolute numbers, but it's the fastest cold-start in the set right now.
+**Agentic-serving groundwork is suddenly in demand:** [TraceLab](https://arxiv.org/abs/2606.30560), which characterizes coding-agent workloads, leapt **52 → 75 citations (+23) since Dec 20** (influential 16 → 20) — the kind of paper that maps real agent traffic is getting pulled into a lot of bibliographies at once.
