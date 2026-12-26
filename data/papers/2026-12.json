@@ -110913,5 +110913,29 @@
     "pdf_url": "https://arxiv.org/pdf/2612.41454",
     "abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
     "scored_date": "2026-12-25"
+  },
+  {
+    "id": "http://arxiv.org/abs/2612.40642",
+    "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+    "score": 93,
+    "justification": "Directly about LLM inference: an on-device deployment framework with low-bit quantization, KV8 attention, projection fusion, and decoding throughput optimization on Qualcomm NPUs.",
+    "hype": 42,
+    "hype_justification": "Solid systems work but narrow to Qualcomm NPU on-device deployment; authors not from a major lab and limited broad applicability, though on-device LLM inference is a moderately trending area.",
+    "authors": [
+      "Runjing Song",
+      "Mengxiao Liu",
+      "Jiapeng Tang",
+      "Junfeng Bao",
+      "Bohao Xing",
+      "Ping Wu",
+      "Yueping Wang",
+      "Mingliang Ji",
+      "Zhihui Xing",
+      "Yuzhuo Liu"
+    ],
+    "published": "2026-12-24T00:00:00+00:00",
+    "pdf_url": "https://arxiv.org/pdf/2612.40642",
+    "abstract": "Deploying large language models on smartphones and automotive NPUs is bounded by memory capacity and decoding bandwidth, yet existing Qualcomm toolchains remain rigid toward emerging architectures and external quantized formats. We present eTorch-QNN, an open and extendable low-bit deployment framework built on ExecuTorch and QNN. Through reusable weight-loading, graph-compilation, and custom-operator interfaces, it executes external GPTQ W4 and GGUF FP8 weights directly in compressed form via hardware-matched kernels: an HVX W4 lookup path with INT16 butterfly table construction and integer groupwise restoration, and a hybrid HVX/HMX FP8 path with activation-side block scaling and continuous accumulation. For long-context static graphs, eTorch-QNN combines projection fusion, aligned KV8 attention rewrites, and runtime switching across weight-sharing multi-capacity candidate graphs, while unified visual-prefix and layer-specific state interfaces support multimodal backbones and isolated multi-core concurrency. On Qualcomm SA8797 at static context capacity 4096 (CL4096), W4A16 Qwen3-1.7B decoding reaches 51.83-55.32 tokens/s (single-process) and 186.47-197.88 tokens/s (four-process) across 128-2048 output tokens, outperforming Genie with and without native KV optimization by up to 11.0%/30.4% and 24.2%/28.6%. For Qwen3.5-0.8B image-text inference (CL512), our FP8 path improves decoding throughput by 6.7% over native QNN FP16 at comparable accuracy. By decoupling frontend model integration from low-bit kernel execution, eTorch-QNN enables efficient on-device decoding and concurrent multi-task deployment across multiple model ecosystems.",
+    "scored_date": "2026-12-26"
   }
 ]
