@@ -1,12 +1,12 @@
 # Inference Ecosystem — Flash News
-**2026-12-27** — No new papers today.
+**2026-12-28** — No new papers today.
 
 ---
 
 ## Surge Watch
 
-**Sparse- and streaming-attention papers took the holiday week's biggest citation steps.** [StreamingVLM](https://arxiv.org/abs/2510.09608) jumped **145 → 174 (+29) since Dec 20** (influential 15 → 18), and [MiniMax Sparse Attention](https://arxiv.org/abs/2606.13392) moved in lockstep, **60 → 83 (+23)** over the same window — long-context attention is getting pulled into bibliographies in bulk.
+**DeepSeek-V4.1-Flash is the story of the week.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) sat frozen at 398 citations for nearly a week (Dec 17–23), then detonated: **398 → 485 (+87) by Dec 28**, influentials **32 → 40**. It's now closing on 500 citations — the KV-cache-compression reference the whole field seems to be reaching for.
 
-**Speculative decoding's influential-citation ratio keeps impressing:** [DSpark](https://arxiv.org/abs/2607.05147) went **115 → 138 citations since Dec 17, influentials 56 → 66** — nearly half its citations are substantive build-ons, the same tell DFlash showed. [LoopSpec](https://arxiv.org/abs/2609.17184) is smaller but nearly doubled its influential count this month (9 → 16).
+**VLA and sparse-attention serving kept compounding.** [VLASH](https://arxiv.org/abs/2512.01031) tacked on **+11 in a single day (130 → 141)**, influentials ticking to 23, while [HiSparse](https://arxiv.org/abs/2608.07009) quietly accelerated to **33 citations (influentials 10 → 13)**, up from just 19 at the start of December — hierarchical-KV sparse decoding is finding its audience.
 
-**Two systems papers broke multi-week plateaus:** [Deterministic Inference across Tensor Parallel Sizes](https://arxiv.org/abs/2511.17826) sat at 42 for two weeks, then leapt to **57 (+15)**, influentials 5 → 8 — training-inference mismatch is a live worry. Mega-kernel compiler [MPK](https://arxiv.org/abs/2512.22219) did the same, **44 → 59 (+15) since Dec 20**.
+**Coding-agent workloads broke out:** [TraceLab](https://arxiv.org/abs/2606.30560) spent two weeks stuck at 52, then leapt to **75 (+23), influentials 16 → 20** — characterizing agent serving traces is suddenly very citable.
