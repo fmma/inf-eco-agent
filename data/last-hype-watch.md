@@ -1,7 +1,7 @@
-**ReSink is the breakout of the week.** [ReSink](https://arxiv.org/abs/2612.32186) rocketed from **zero to 30 HF upvotes on Dec 25, then 81 by Dec 29** — a near-vertical debut for a paper on why retaining recurrent state breaks attention sinks in hybrid LLMs. Nothing else on HuggingFace is accelerating this fast right now.
+**Last week's rocket fizzled.** [ReSink](https://arxiv.org/abs/2612.32186) went near-vertical on HF — 30→81 upvotes (Dec 25–29) — then stalled, adding just **5 more to reach 86 by Jan 1**. No new paper is accelerating on HuggingFace to replace it; the New Year lull is real.
 
-**WorkX skipped the slow build entirely.** [WorkX](https://arxiv.org/abs/2612.36899), a privacy-first on-device assistant, surfaced Dec 29 already at **101 HF upvotes** and has held flat there through Dec 31 — a launch-day crowd rather than a gradual climb, now waiting to see if it compounds.
+**GitHub is where the motion went.** [The 2KB Token](https://arxiv.org/abs/2612.40502), a cross-layer shared-KV-cache design, sat flat since its Dec 29 debut then **jumped 104→163 stars in a single day on Jan 1** — its first real traction.
 
-**Last week's citation monster has stalled.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) detonated to 485 citations before Christmas, then **froze — still 485 on Dec 31**, influentials stuck at 40, only HF upvotes creeping 222 → 227. It never cleared 500; the year-end dump looks fully digested.
+**A quieter on-device climber.** [ESPA](https://arxiv.org/abs/2612.29160) (trillion-param models on consumer devices) is compounding where WorkX stalled: **63→78 HF upvotes and 20→64 stars since Dec 19**, steady rather than spiky.
 
-**Mooncake just keeps grinding.** The mid-2024 KVCache-disaggregation classic [Mooncake](https://arxiv.org/abs/2407.00079) added **+7 to hit 394 citations on Dec 30**, still compounding ~7/day two-plus years on — quietly one of the most durable serving references in the whole set.
+**Year-turn citation batch crowned the classics.** [REAP](https://arxiv.org/abs/2510.13999) (100) and [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) (103) both cleared **100 citations on Jan 1**, while December's pace-setters [FlashAttention-4](https://arxiv.org/abs/2603.05451) (158) and [Mamba-3](https://arxiv.org/abs/2603.15569) (178) have gone flat since Dec 21.
