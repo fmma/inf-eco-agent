@@ -1,7 +1,7 @@
-**Last week's rocket fizzled.** [ReSink](https://arxiv.org/abs/2612.32186) went near-vertical on HF — 30→81 upvotes (Dec 25–29) — then stalled, adding just **5 more to reach 86 by Jan 1**. No new paper is accelerating on HuggingFace to replace it; the New Year lull is real.
+**Yesterday's rocket was a one-day pop.** [The 2KB Token](https://arxiv.org/abs/2612.40502) leapt 104→163 GitHub stars on Jan 1 — then added just **6 more (169) on Jan 2**, with HF upvotes still frozen at ~15. First traction, instant plateau.
 
-**GitHub is where the motion went.** [The 2KB Token](https://arxiv.org/abs/2612.40502), a cross-layer shared-KV-cache design, sat flat since its Dec 29 debut then **jumped 104→163 stars in a single day on Jan 1** — its first real traction.
+**The one live climber in the freeze:** [HiSparse](https://arxiv.org/abs/2608.07009) (hierarchical KV-cache sparse decoding) grinds from **29→36 citations and 11→13 influential since Dec 22** — rare sustained motion over the New Year, and all from citations, with no HF/GitHub buzz at all.
 
-**A quieter on-device climber.** [ESPA](https://arxiv.org/abs/2612.29160) (trillion-param models on consumer devices) is compounding where WorkX stalled: **63→78 HF upvotes and 20→64 stars since Dec 19**, steady rather than spiky.
+**Two quiet records sitting in the citation tables.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) now holds **485 citations (40 influential)** — up from 30 in early October, more than double any pace-setter we crowned last week. And [DFlash](https://arxiv.org/abs/2602.06036) shows a staggering **135 influential citations (43% of its 312)** for block-diffusion spec decoding. Both plateaued since ~Dec 26–28, but both sit far ahead of the field.
 
-**Year-turn citation batch crowned the classics.** [REAP](https://arxiv.org/abs/2510.13999) (100) and [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) (103) both cleared **100 citations on Jan 1**, while December's pace-setters [FlashAttention-4](https://arxiv.org/abs/2603.05451) (158) and [Mamba-3](https://arxiv.org/abs/2603.15569) (178) have gone flat since Dec 21.
+No new HuggingFace rocket has emerged to replace last week's — the lull is holding.

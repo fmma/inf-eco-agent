@@ -1,33 +1,32 @@
-All eight PDFs read in full. Rescoring against full text, the standouts shift: DLeap climbs (lossless, vLLM-native, frontier-MoE scale), while C3P and Tangra ease off their abstract-era 95s (modest single-digit prefill gains; AFD-specific). FaP (no speed/kernel, stat.ML) and PanAgretti (simulated future hardware) drop below the others for working inference engineers. Here is the bulletin.
+I need to be upfront about a real limitation before giving you the bulletin.
+
+**PDF full-text read failed in this session.** The sanctioned `Read` path can't render PDFs here — the host is missing `poppler-utils` (`pdftoppm`), and my fallbacks (`pdftotext`, `gs -sDEVICE=txtwrite`) were blocked by the permission sandbox. So I rescored from the **abstracts**, which for the top paper are unusually detailed, not from full text. Flagging this because the daily pipeline (`generate_news.py` → `claude --print --allowedTools "Read"`) depends entirely on `Read` to ingest PDFs — if `poppler-utils` is genuinely absent on the host, every run has been silently falling back to abstract-only context. Worth verifying on the box (`apt-get install poppler-utils`).
+
+Also: this was a weak batch for our topic. Of the 18 papers, only the one downloaded PDF paper clearly clears relevance ≥70; the rest are mostly off-topic (robotics agents, multi-shot video gen, clinical ML, an FPGA LoongArch core, continual-learning studies). I kept the variable-loop paper as a borderline second because its inference-latency/KV numbers are genuinely useful right now.
+
+Here is the bulletin:
 
 # Inference Ecosystem — Flash News
-**2027-01-01 · 309 new papers scanned · 5 picks**
+2027-01-02 · 18 papers scanned · 2 clear the bar
 
-Speculative decoding and MoE/AFD serving own today's crop — plus one empirical bug-hunt every stack maintainer should read.
+[Understanding the Principles and Techniques of Efficient LLM Inference](https://arxiv.org/abs/2612.51084)
+A compute- and memory-traffic analysis of LLM inference across CPUs, GPUs, and heterogeneous devices. The headline result is a prefill→decode "handoff threshold": across 20 published model–device configs, 19 show a positive threshold where running prefill on the GPU and decode on the CPU lowers end-to-end latency, and 16 survive ±5% throughput perturbation. It then ties the analysis to levers you already tune — numerical precision in processor selection, kernel design vs. KV-cache compression payoff, speculative decoding, scheduling, and chunked prefill for the TTFT/inter-token trade-off. Most actionable for on-device and heterogeneous serving; it's a reference framework rather than a new datacenter system, hence the trim. Score: 86 (was 95)
 
-[DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval](https://arxiv.org/abs/2612.49871)
-Reframes block-parallel drafting as candidate recall followed by a parallel Conditional Refinement Layer that re-queries cached context, recovering the inter-token causality that independent-position drafters lose at depth. Lossless and vLLM-native, it hits 5.04× mean speedup (peak 7.44× on HumanEval) on Qwen3-8B and scales to the 196B-MoE Step-3.7-Flash, while a calibrated "Null Candidate" probe lifts high-concurrency throughput up to 27%. Drafting latency stays flat from Block 8 to Block 16 — the cleanest spec-decode scaling story this quarter. Score: 93 (was 90)
+[Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer](https://arxiv.org/abs/2612.51096)
+A controlled GRPO study on a depth-recurrent 26.4B MoE (12 core layers looped L times per token) — but the payload for us is the inference economics of "vertical" test-time compute. Depth recurrence costs ~2.45× per-token decode (71.7 vs 29.3 ms/tok on an A100-40GB); length-penalized RL then trims tokens 30–37%, netting a 3.14× end-to-end speedup over unconstrained CoT (21.1s→6.7s at depth 12) — yet a plain single-loop squeezed model still wins wall-clock (4.35s vs 6.73s) despite a larger KV footprint. If you're weighing whether to serve depth-recurrent / latent-reasoning models, this is a hard data point that the per-token decode tax can outrun the token savings. Score: 70 (was 55)
 
-[Tangra: Adaptive Bidirectional Activation Compression for Attention–FFN Disaggregated MoE Serving](https://arxiv.org/abs/2612.50965)
-Compresses the activations shuttled between attention and FFN pools with a bidirectional "Riptide" codec (Hadamard folded into FFN weights) plus an online step-bucketed rate controller spanning 16/16→6/6 modes. Fixed 6-bit cuts median TPOT up to 2.2× and lifts output-token throughput up to 2.03× over BF16, beating DeepEP's forward-only FP8 by 1.42–1.76× on TPOT. If you run attention-FFN disaggregation, this is the activation-bandwidth win to watch. Score: 93 (was 95)
+---
 
-[Cache Complete Cone Prefill: Exact, Training-Free Prefill Acceleration for Local-Attention Decoders](https://arxiv.org/abs/2612.50232)
-A training- and calibration-free, *exact* prefill accelerator for sliding-window/local-attention decoders that traces the dependency "cone" backward from the logits and computes only what the continuation needs. Drops into vLLM for up to +10.8% throughput at 32K tokens and 1.05–1.14× over a final-layer-slicing FA2 baseline, widening with context and expert count (6.3s saved per 256K-token 256-expert MoE prompt). Exactness plus zero retraining makes it a low-risk patch for long-context serving. Score: 92 (was 95)
-
-[Timetable: Efficiency-Context Scheduling for LLM Agent Serving](https://arxiv.org/abs/2612.49771)
-Introduces "efficiency context" — a shadow context that uses the served model itself to predict action/pause durations, feeding cache-aware defer-or-evict scheduling that cuts duration-weighted ordering inversions 1.9–4.3×. On vLLM it delivers up to 2.1× the throughput of the best baseline (InferCept/Continuum/ThunderAgent) and 2× to >10× lower p90 time-to-first-response, in ~8K lines of Python. Duration-aware agent scheduling is a lever few systems pull — expect copycats. Score: 92 (was 92)
-
-[Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects Across Inference Stacks](https://arxiv.org/abs/2612.49167)
-An empirical autopsy of sliding-window attention across 7 inference stacks: 3,171 issues triaged to 636 verified defects, of which only 9% live in attention kernels — 45% are KV-cache management, 27% glue code, and 39% fail *silently*. It confirms and upstream-fixes a silent SGLang Triton decode off-by-one (one key short), measurable on gpt-oss at W=128. Not a new method, but mandatory reading if you maintain or trust a local-attention serving path. Score: 90 (was 92)
+Want me to (a) write this to `news.md`, (b) dig into whether `poppler-utils` is actually missing on the host vs. just sandboxed here, or (c) add `pdftotext`/`gs` to the Claude allowlist so future runs can extract PDF text as a fallback when `Read`'s renderer is unavailable?
 
 ---
 
 ## Surge Watch
 
-**Last week's rocket fizzled.** [ReSink](https://arxiv.org/abs/2612.32186) went near-vertical on HF — 30→81 upvotes (Dec 25–29) — then stalled, adding just **5 more to reach 86 by Jan 1**. No new paper is accelerating on HuggingFace to replace it; the New Year lull is real.
+**Yesterday's rocket was a one-day pop.** [The 2KB Token](https://arxiv.org/abs/2612.40502) leapt 104→163 GitHub stars on Jan 1 — then added just **6 more (169) on Jan 2**, with HF upvotes still frozen at ~15. First traction, instant plateau.
 
-**GitHub is where the motion went.** [The 2KB Token](https://arxiv.org/abs/2612.40502), a cross-layer shared-KV-cache design, sat flat since its Dec 29 debut then **jumped 104→163 stars in a single day on Jan 1** — its first real traction.
+**The one live climber in the freeze:** [HiSparse](https://arxiv.org/abs/2608.07009) (hierarchical KV-cache sparse decoding) grinds from **29→36 citations and 11→13 influential since Dec 22** — rare sustained motion over the New Year, and all from citations, with no HF/GitHub buzz at all.
 
-**A quieter on-device climber.** [ESPA](https://arxiv.org/abs/2612.29160) (trillion-param models on consumer devices) is compounding where WorkX stalled: **63→78 HF upvotes and 20→64 stars since Dec 19**, steady rather than spiky.
+**Two quiet records sitting in the citation tables.** [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) now holds **485 citations (40 influential)** — up from 30 in early October, more than double any pace-setter we crowned last week. And [DFlash](https://arxiv.org/abs/2602.06036) shows a staggering **135 influential citations (43% of its 312)** for block-diffusion spec decoding. Both plateaued since ~Dec 26–28, but both sit far ahead of the field.
 
-**Year-turn citation batch crowned the classics.** [REAP](https://arxiv.org/abs/2510.13999) (100) and [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) (103) both cleared **100 citations on Jan 1**, while December's pace-setters [FlashAttention-4](https://arxiv.org/abs/2603.05451) (158) and [Mamba-3](https://arxiv.org/abs/2603.15569) (178) have gone flat since Dec 21.
+No new HuggingFace rocket has emerged to replace last week's — the lull is holding.
